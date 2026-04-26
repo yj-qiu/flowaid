@@ -132,3 +132,14 @@ project/
 ## 许可证
 
 本项目采用 [MIT 许可证](LICENSE)，允许自由使用、修改和分发。
+
+## 名称由来
+
+Flowaid 的命名包含多层含义：
+- **Flow** - 业务流程（Business Flow）
+- **Aid** - 辅助（Aid）
+- **AI** - AI 友好（AI-friendly）
+- **Design** - 辅助设计（Design aid）
+
+合起来，Flowaid 是一款辅助业务流程设计的 AI 友好工具。
+
