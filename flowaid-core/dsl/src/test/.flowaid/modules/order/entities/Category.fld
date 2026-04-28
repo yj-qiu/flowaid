@@ -1,0 +1,10 @@
+entity Category extends BaseEntity {
+    name: String;
+    parentId: Long;
+    level: Integer;
+    path: String;
+    sortOrder: Integer = 0;
+    icon: String;
+    children: List<Category>;
+    products: List<Product>;
+}

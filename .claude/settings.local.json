@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(javac -cp \".;../antlr-4.13.1-complete.jar\" TestGrammar.java)",
+      "Bash(java -cp \".;out2;antlr-4.13.1-complete.jar\" TestGrammar modules/order/order.fld)",
+      "Bash(java -cp \".;out2;antlr-4.13.1-complete.jar\" TestGrammar modules/order/entities/Order.fld)",
+      "Bash(java -cp \".;out2;antlr-4.13.1-complete.jar\" TestGrammar modules/order/entities/OrderStatus.fld)",
+      "Bash(java -cp \".;out2;antlr-4.13.1-complete.jar\" TestGrammar modules/order/services/OrderService.fld)",
+      "Bash(java -cp \".;out2;antlr-4.13.1-complete.jar\" TestGrammar modules/order/components/CouponCalculator.fld)",
+      "Bash(java -cp \".;out2;antlr-4.13.1-complete.jar\" TestGrammar modules/order/controllers/OrderController.fld)",
+      "Bash(java -cp \".;out2;antlr-4.13.1-complete.jar\" TestGrammar modules/order/utils/OrderUtil.fld)",
+      "Bash(java -cp \".;out2;antlr-4.13.1-complete.jar\" TestGrammar modules/order/entities/OrderItem.fld)",
+      "Bash(java -cp \".;out2;antlr-4.13.1-complete.jar\" TestGrammar modules/order/entities/RefundRequest.fld)",
+      "Bash(java -cp \".;out2;antlr-4.13.1-complete.jar\" TestGrammar modules/order/entities/RefundResponse.fld)",
+      "Bash(javac -cp \".;../antlr-4.13.1-complete.jar\" TestLexer.java)",
+      "Bash(java -cp \".;../antlr-4.13.1-complete.jar\" TestLexer ../modules/order/services/OrderService.fld)",
+      "Bash(ls -la E:/Code/flowaid/grammar/out2/*.class)",
+      "Bash(rm -rf out2)",
+      "Bash(mkdir -p out2)",
+      "Bash(java -jar antlr-4.13.1-complete.jar -o out2 FlowaidDSL.g4)",
+      "Bash(javac -cp \"../antlr-4.13.1-complete.jar\" *.java)",
+      "Bash(java -cp \".;out2;antlr-4.13.1-complete.jar\" TestLexer modules/order/services/OrderService.fld)",
+      "Bash(ls -la out2/*.class)",
+      "Bash(xxd E:/Code/flowaid/grammar/modules/order/order.fld)",
+      "Bash(javac -cp \".;../antlr-4.13.1-complete.jar\" TestLiteral.java)",
+      "Bash(java -cp \".;../antlr-4.13.1-complete.jar\" TestLiteral)",
+      "Bash(java -jar antlr-4.13.1-complete.jar FlowaidDSL.g4 -o out2 -Xexact-output-dir -message-format msgs)",
+      "Bash(java -cp out2:antlr-4.13.1-complete.jar:. TestGrammar modules/order/entities/Order.fld)",
+      "Bash(ls *.g4)",
+      "Bash(java:*)",
+      "Bash(done)",
+      "Read(//c/Users/Qme20/.claude/**)",
+      "Read(//mnt/c/**)",
+      "Bash(mkdir -p grammar/lib)",
+      "Bash(curl -L -o grammar/lib/antlr-4.13.2-complete.jar https://www.antlr.org/download/antlr-4.13.2-complete.jar)",
+      "Bash(curl -L -o grammar/lib/antlr-4.13.2-complete.jar https://www.antlr.org/download/antlr-4.13.2-complete.jar --progress-bar)"
+    ]
+  }
+}

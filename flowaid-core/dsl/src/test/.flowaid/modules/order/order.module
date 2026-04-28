@@ -1,0 +1,6 @@
+module order {
+    description: "订单模块 - 处理订单创建、支付、退款等业务流程";
+    services: [OrderService, OrderQueryService,];
+    controllers: [OrderController,];
+    entities: [Order, OrderItem, OrderStatus, RefundRequest, RefundResponse,];
+}

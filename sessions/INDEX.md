@@ -49,6 +49,9 @@ sessions/{序号}_{主题}_{日期}.md
 | [02_Phase1开发计划_20260426.md](02_Phase1开发计划_20260426.md) | Phase 1 核心引擎开发计划 | 2026-04-26 |
 | [03_Phase1_Task1完成_20260426.md](03_Phase1_Task1完成_20260426.md) | Phase 1 核心引擎 - 项目初始化 | 2026-04-26 |
 | [04_Phase1_Task2_DSL设计_20260427.md](04_Phase1_Task2_DSL设计_20260427.md) | Phase 1 Task 2 - DSL 语言设计与规范 | 2026-04-27 |
+| [05_Phase1_Task2_BNF规范_20260427.md](05_Phase1_Task2_BNF规范_20260427.md) | Phase 1 Task 2 - BNF 语法规范 | 2026-04-27 |
+| [06_Phase1_Task2_ANTLR4语法文件_20260428.md](06_Phase1_Task2_ANTLR4语法文件_20260428.md) | Phase 1 Task 2 - ANTLR4 语法文件 | 2026-04-28 |
+| [07_Phase1_Task2_语法测试覆盖_20260428.md](07_Phase1_Task2_语法测试覆盖_20260428.md) | Phase 1 Task 2 - DSL 语法测试覆盖 | 2026-04-28 |
 
 ---
 

@@ -1,0 +1,60 @@
+controller OrderController {
+    description: "订单管理接口";
+    basePath: "/api/orders";
+
+    endpoint POST /create(
+        @RequestBody request: CreateOrderRequest
+    ): Order {
+        description: "创建订单";
+        delegates: OrderService.create;
+    }
+
+    endpoint GET /{orderId}(@PathVariable orderId: Long): Order {
+        description: "查询订单详情";
+        delegates: OrderService.findById;
+    }
+
+    endpoint PUT /{orderId}/status(
+        @PathVariable orderId: Long,
+        @RequestParam status: OrderStatus
+    ): Boolean {
+        description: "更新订单状态";
+        delegates: OrderService.updateStatus;
+    }
+
+    endpoint DELETE /{orderId}(
+        @PathVariable orderId: Long,
+        @RequestParam reason: String = ""
+    ): Boolean {
+        description: "取消订单";
+        delegates: OrderService.cancel;
+    }
+
+    endpoint POST /{orderId}/refund(
+        @PathVariable orderId: Long,
+        @RequestBody request: RefundRequest
+    ): RefundResponse {
+        description: "订单退款";
+        delegates: OrderService.refund;
+    }
+
+    endpoint GET /list(
+        @RequestParam customerId: String = "",
+        @RequestParam status: OrderStatus = PENDING,
+        @RequestParam page: Integer = 1,
+        @RequestParam size: Integer = 10
+    ): List<Order> {
+        description: "查询订单列表";
+        delegates: OrderService.findByStatus;
+    }
+
+    endpoint GET /search(
+        @RequestParam customerId: String = "",
+        @RequestParam status: OrderStatus,
+        @RequestParam startDate: LocalDate,
+        @RequestParam endDate: LocalDate
+    ): List<Order> {
+        description: "搜索订单";
+        delegates: OrderService.search;
+    }
+}

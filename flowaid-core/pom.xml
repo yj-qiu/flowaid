@@ -22,7 +22,7 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <freemarker.version>2.3.32</freemarker.version>
-        <snakeyaml.version>2.2</snakeyaml.version>
+        <antlr.version>4.13.2</antlr.version>
         <commons-io.version>2.15.1</commons-io.version>
         <junit.version>4.13.2</junit.version>
     </properties>
@@ -35,9 +35,9 @@
                 <version>${freemarker.version}</version>
             </dependency>
             <dependency>
-                <groupId>org.yaml</groupId>
-                <artifactId>snakeyaml</artifactId>
-                <version>${snakeyaml.version}</version>
+                <groupId>org.antlr</groupId>
+                <artifactId>antlr4-runtime</artifactId>
+                <version>${antlr.version}</version>
             </dependency>
             <dependency>
                 <groupId>commons-io</groupId>

@@ -1,0 +1,9 @@
+entity Address {
+    province: String;
+    city: String;
+    district: String;
+    street: String;
+    zipCode: String;
+    receiverName: String;
+    receiverPhone: String;
+}
