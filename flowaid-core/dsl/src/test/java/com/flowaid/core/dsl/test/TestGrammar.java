@@ -49,7 +49,7 @@ public class TestGrammar {
 
         if (parser.getNumberOfSyntaxErrors() > 0) {
             System.out.println("\n[FAILED] Syntax errors found!");
-//            System.exit(1);
+            System.exit(1);
         } else {
             System.out.println("\n[SUCCESS] File conforms to grammar!");
         }

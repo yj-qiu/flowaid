@@ -258,18 +258,26 @@ delegateReference
 // ============ Entity 文件 (.fld) ============
 
 entityFile
-    : ENTITY Identifier (EXTENDS Identifier)? inlineEntity
+    : ENTITY Identifier (EXTENDS Identifier)? entityBody
+    ;
+
+entityBody
+    : LBRACE fieldDeclarationList? RBRACE
     ;
 
 // ============ Enum 文件 (.fld) ============
 
 enumFile
-    : ENUM Identifier inlineEnum
+    : ENUM Identifier enumBody
     ;
 
+enumBody
+    : LBRACKET enumValueList RBRACKET
+    ;
 
-
-// ============ Util 文件 (.fld) ============
+enumValueList
+    : Identifier (COMMA Identifier)* COMMA?
+    ;
 
 utilFile
     : UTIL Identifier (EXTENDS Identifier)? LBRACE utilBody? RBRACE
@@ -344,16 +352,14 @@ parameterType
     : primitiveType
     | entityType
     | genericType
-    | inlineEntity
-    | inlineEnum
+    | enumType
     ;
 
 returnType
     : primitiveType
     | entityType
     | genericType
-    | inlineEntity
-    | inlineEnum
+    | enumType
     | VOID
     ;
 
@@ -375,7 +381,15 @@ primitiveType
     ;
 
 entityType
-    : Identifier
+    : Identifier entityBody
+    | entityBody
+    | Identifier
+    ;
+
+enumType
+    : Identifier enumBody
+    | enumBody
+    | Identifier
     ;
 
 genericType
@@ -401,18 +415,6 @@ wildcard
     : QUESTION (EXTENDS | SUPER)? type
     ;
 
-inlineEntity
-    : Identifier? LBRACE fieldDeclarationList? RBRACE
-    ;
-
-inlineEnum
-    : Identifier? LBRACKET enumValueList RBRACKET
-    ;
-
-enumValueList
-    : Identifier (COMMA Identifier)* COMMA?
-    ;
-
 fieldDeclarationList
     : (fieldDeclaration SEMICOLON)+
     ;
@@ -424,17 +426,15 @@ fieldDeclaration
 fieldType
     : primitiveType
     | entityType
+    | enumType
     | genericType
-    | inlineEntity
-    | inlineEnum
     ;
 
 type
     : primitiveType
     | entityType
+    | enumType
     | genericType
-    | inlineEntity
-    | inlineEnum
     ;
 
 // ============ 属性定义 ============
@@ -452,7 +452,11 @@ callsProperty
     ;
 
 callReferenceList
-    : Identifier (COMMA Identifier)* COMMA?
+    : callReference (COMMA callReference)* COMMA?
+    ;
+
+callReference
+    : Identifier DOT Identifier (DOT Identifier)?  // 两段：本模块；三段：外部模块
     ;
 
 // ============ HTTP 路径 ============

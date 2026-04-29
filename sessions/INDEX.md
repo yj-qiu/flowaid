@@ -52,6 +52,7 @@ sessions/{序号}_{主题}_{日期}.md
 | [05_Phase1_Task2_BNF规范_20260427.md](05_Phase1_Task2_BNF规范_20260427.md) | Phase 1 Task 2 - BNF 语法规范 | 2026-04-27 |
 | [06_Phase1_Task2_ANTLR4语法文件_20260428.md](06_Phase1_Task2_ANTLR4语法文件_20260428.md) | Phase 1 Task 2 - ANTLR4 语法文件 | 2026-04-28 |
 | [07_Phase1_Task2_语法测试覆盖_20260428.md](07_Phase1_Task2_语法测试覆盖_20260428.md) | Phase 1 Task 2 - DSL 语法测试覆盖 | 2026-04-28 |
+| [08_Phase1_Task2_Model设计_20260429.md](08_Phase1_Task2_Model设计_20260429.md) | Phase 1 Task 2 - DSL Model 数据模型设计 | 2026-04-29 |
 
 ---
 

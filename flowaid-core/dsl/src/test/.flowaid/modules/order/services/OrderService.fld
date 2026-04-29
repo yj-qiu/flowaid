@@ -27,6 +27,7 @@ service OrderService {
             |更新库存|
             ||发送退款通知给用户||
         ";
+        calls: [UserService.checkRefund, pay.PayService.refund, ProductService.refreshStock, user.UserService.refundNotify];
     }
 
     method findByStatus(status: OrderStatus): List<Order>;

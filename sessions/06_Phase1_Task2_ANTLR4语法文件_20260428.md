@@ -71,23 +71,24 @@ grammar/FlowaidDSL.g4
 - 支持 `/users/{id}/orders` 格式
 
 **内联类型**：
-- inlineEntity: `Identifier? LBRACE fieldDeclarationList? RBRACE`
-  - 支持无名内联：`{id: Long; name: String}`
-  - 支持具名内联：`OrderItem: {id: Long; name: String}`
-- inlineEnum: `LBRACKET enumValueList RBRACKET`
-  - 支持内联枚举作为字段类型
+- entityType: `Identifier entityBody | entityBody | Identifier`
+  - 支持简单引用：`Coupon`
+  - 支持具名内联：`OrderItem {id: Long; name: String}`
+  - 支持匿名内联：`{id: Long; name: String}`
+- enumType: `Identifier enumBody | enumBody | Identifier`
+  - 支持简单引用：`OrderStatus`
+  - 支持具名内联：`Status [PENDING, PAID]`
+  - 支持匿名内联：`[HIGH, MEDIUM]`
 
 ### 5. 类型系统
 
 **primitiveType**：String, Long, Integer, Boolean, Double, Float, BigDecimal, LocalDate, LocalDateTime, LocalTime, Date, Object
 
-**entityType**：标识符
+**entityType**：标识符（单独或带内联实体）、或内联实体
 
 **genericType**：List<T>, Set<T>, Map<K, V>, ? extends T, ? super T
 
-**inlineEntity**：内联实体（具名或无名）
-
-**inlineEnum**：内联枚举
+**enumType**：标识符（单独或带内联枚举）、或内联枚举
 
 ### 6. 与 BNF 规范的对应关系
 
@@ -98,8 +99,8 @@ grammar/FlowaidDSL.g4
 | `<identifier-list>` | `identifierList` | 支持尾随逗号 |
 | `<parameter-annotation>*` | `parameterAnnotation?` (可重复) | 支持多个注解 |
 | `<path>` | `path` | 支持路径变量 `{id}` |
-| `<inline-entity>` | `inlineEntity` | 支持可选前缀 |
-| `<inline-enum>` | `inlineEnum` | 内联枚举 |
+| `<entity-type>` | `entityType` | 标识符可选 + entityBody |
+| `<enum-type>` | `enumType` | 标识符可选 + enumBody |
 | `<field-declaration-list>` | `fieldDeclarationList` | 分号分隔 |
 
 ---

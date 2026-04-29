@@ -12,5 +12,5 @@ component LoggingComponent extends BaseComponent {
         business: "||保存操作日志到数据库||，||异步通知审计服务||"
     }
 
-    method batchLogOperation(userIds: Long[], operation: String, result: String): Map<String, Boolean>;
+    method batchLogOperation(userIds: List<Long>, operation: String, result: String): Map<String, Boolean>;
 }
