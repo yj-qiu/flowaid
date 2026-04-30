@@ -1,0 +1,3 @@
+service TypeService {
+    method testSet(items: Set<String>): Set<Integer>;
+}

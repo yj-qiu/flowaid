@@ -1,0 +1,3 @@
+service TypeService {
+    method testEnumRef(status: OrderStatus): OrderStatus;
+}

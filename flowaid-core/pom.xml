@@ -14,7 +14,7 @@
 
     <modules>
         <module>dsl</module>
-        <module>generator</module>
+        <module>engine</module>
     </modules>
 
     <properties>
@@ -57,7 +57,7 @@
             </dependency>
             <dependency>
                 <groupId>com.flowaid</groupId>
-                <artifactId>flowaid-core-generator</artifactId>
+                <artifactId>flowaid-core-engine</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>

@@ -1,0 +1,3 @@
+component LoggingComponent extends BaseComponent {
+    method log(str: String): void;
+}

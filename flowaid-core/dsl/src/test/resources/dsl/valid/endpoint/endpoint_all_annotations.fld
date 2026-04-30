@@ -1,0 +1,11 @@
+controller TestController {
+    basePath: /api/test;
+
+    endpoint GET /{id}(@PathVariable id: Long): Order;
+
+    endpoint POST /create(@RequestBody request: CreateOrderRequest): Order;
+
+    endpoint GET /list(@RequestParam status: String): List<Order>;
+
+    endpoint GET /header(@RequestHeader token: String): Order;
+}

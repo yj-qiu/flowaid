@@ -1,0 +1,5 @@
+service OrderService extends BaseService {
+    description: "订单核心服务";
+
+    method create(request: CreateOrderRequest): Order;
+}

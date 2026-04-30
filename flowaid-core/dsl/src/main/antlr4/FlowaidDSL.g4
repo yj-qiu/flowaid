@@ -179,7 +179,7 @@ moduleBody
     ;
 
 moduleProperty
-    : DESCRIPTION COLON StringLiteral
+    : descriptionProperty
     | SERVICES COLON LBRACKET identifierList? RBRACKET
     | CONTROLLERS COLON LBRACKET identifierList? RBRACKET
     | ENTITIES COLON LBRACKET identifierList? RBRACKET
@@ -192,11 +192,11 @@ identifierList
 // ============ Service 文件 (.fld) ============
 
 serviceFile
-    : SERVICE Identifier (EXTENDS Identifier)? LBRACE serviceBody? RBRACE
+    : SERVICE Identifier (EXTENDS Identifier)? LBRACE serviceBody RBRACE
     ;
 
 serviceBody
-    : (serviceProperty | methodDeclaration)+
+    : serviceProperty? methodDeclaration*
     ;
 
 serviceProperty
@@ -227,7 +227,7 @@ controllerPropertyContent
     ;
 
 basePathProperty
-    : BASEPATH COLON StringLiteral
+    : BASEPATH COLON path
     ;
 
 endpointDeclaration
@@ -272,7 +272,7 @@ enumFile
     ;
 
 enumBody
-    : LBRACKET enumValueList RBRACKET
+    : LBRACKET enumValueList? RBRACKET
     ;
 
 enumValueList
@@ -280,11 +280,11 @@ enumValueList
     ;
 
 utilFile
-    : UTIL Identifier (EXTENDS Identifier)? LBRACE utilBody? RBRACE
+    : UTIL Identifier (EXTENDS Identifier)? LBRACE utilBody RBRACE
     ;
 
 utilBody
-    : (utilProperty | methodDeclaration)+
+    : utilProperty? methodDeclaration*
     ;
 
 utilProperty
@@ -298,11 +298,11 @@ utilPropertyContent
 // ============ Component 文件 (.fld) ============
 
 componentFile
-    : COMPONENT Identifier (EXTENDS Identifier)? LBRACE componentBody? RBRACE
+    : COMPONENT Identifier (EXTENDS Identifier)? LBRACE componentBody RBRACE
     ;
 
 componentBody
-    : (componentProperty | methodDeclaration)+
+    : componentProperty? methodDeclaration*
     ;
 
 componentProperty
@@ -351,15 +351,17 @@ parameterAnnotation
 parameterType
     : primitiveType
     | entityType
-    | genericType
     | enumType
+    | listSetGeneric
+    | mapGeneric
     ;
 
 returnType
     : primitiveType
     | entityType
-    | genericType
     | enumType
+    | listSetGeneric
+    | mapGeneric
     | VOID
     ;
 

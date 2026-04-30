@@ -1,0 +1,14 @@
+service OrderService {
+    description: "订单核心服务";
+
+    method create(request: CreateOrderRequest): Order {
+        description: "创建新订单";
+        business: "验证订单数据，创建订单记录";
+    }
+
+    method findById(orderId: Long): Order;
+
+    method updateStatus(orderId: Long, status: OrderStatus): Boolean {
+        description: "更新订单状态";
+    }
+}

@@ -1,0 +1,3 @@
+util OrderUtil extends BaseUtil {
+    method formatAmount(amount: BigDecimal): String;
+}

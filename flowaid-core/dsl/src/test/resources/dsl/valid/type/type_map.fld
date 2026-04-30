@@ -1,0 +1,3 @@
+service TypeService {
+    method testMap(data: Map<String, Integer>): Map<String, Order>;
+}

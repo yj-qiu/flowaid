@@ -1,0 +1,24 @@
+controller OrderController {
+    description: "订单管理接口";
+    basePath: /api/orders;
+
+    endpoint POST /create(
+        @RequestBody request: CreateOrderRequest
+    ): Order {
+        description: "创建订单";
+        delegates: OrderService.create;
+    }
+
+    endpoint GET /{orderId}(@PathVariable orderId: Long): Order {
+        description: "查询订单";
+        delegates: OrderService.findById;
+    }
+
+    endpoint PUT /{orderId}/status(
+        @PathVariable orderId: Long,
+        @RequestParam status: OrderStatus
+    ): Boolean {
+        description: "更新状态";
+        delegates: OrderService.updateStatus;
+    }
+}

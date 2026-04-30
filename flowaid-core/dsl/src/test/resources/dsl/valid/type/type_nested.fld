@@ -1,0 +1,3 @@
+service TypeService {
+    method testNested(data: List<Map<String, List<Integer>>>): Set<Map<String, ? extends Object>>;
+}

@@ -10,7 +10,7 @@
         <version>1.0.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>flowaid-core-generator</artifactId>
+    <artifactId>flowaid-core-engine</artifactId>
     <packaging>jar</packaging>
 
     <name>Flowaid Core Generator</name>

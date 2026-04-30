@@ -10,7 +10,6 @@ public record EndpointDeclaration(
         List<Parameter> parameterList,
         Type returnType,
         Description description,
-        String service,
-        String method
+        Delegates delegates
 ) {
 }

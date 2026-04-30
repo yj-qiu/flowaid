@@ -1,0 +1,10 @@
+entity Config {
+    name: String = "default";
+    enabled: Boolean = true;
+    maxRetries: Integer = 3;
+    timeout: Long = 5000;
+    weight: Double = 1.5;
+    rate: Float = 0.75;
+    active: Boolean = false;
+    priority: Integer = null;
+}

@@ -45,9 +45,9 @@ grammar/FlowaidDSL.g4
 
 **分号作为分隔符**：
 - moduleBody: `(moduleProperty SEMICOLON)+`
-- serviceBody: `(serviceProperty | methodDeclaration)+`
-- controllerBody: `(controllerProperty | endpointDeclaration)+`
-- endpointBody: `(endpointProperty SEMICOLON)+`
+- serviceBody: `serviceProperty? methodDeclaration*`
+- controllerBody: `controllerProperty? endpointDeclaration*`
+- endpointBody: `endpointProperty*`
 - methodBody: `methodProperty (SEMICOLON methodProperty)* SEMICOLON?`
 
 **尾随逗号支持**：
@@ -171,7 +171,7 @@ entity OrderItem: Item: {
 
 ### Enum 文件
 ```java
-enum OrderStatus: [PENDING, PAID, SHIPPED, COMPLETED,];
+enum OrderStatus [PENDING, PAID, SHIPPED, COMPLETED,];
 
 entity Order: {
     id: Long;

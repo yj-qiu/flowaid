@@ -1,0 +1,3 @@
+service TypeService {
+    method testWildcardExtends(data: ? extends Number): ? super Integer;
+}

@@ -1,0 +1,9 @@
+controller TestController {
+    basePath: /api/test;
+
+    endpoint GET /list(
+        @RequestParam page: Integer = 1,
+        @RequestParam size: Integer = 10,
+        @RequestParam status: String = "PENDING"
+    ): List<Order>;
+}

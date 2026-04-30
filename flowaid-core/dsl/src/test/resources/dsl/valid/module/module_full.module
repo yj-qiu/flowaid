@@ -1,0 +1,6 @@
+module order {
+    description: "订单模块";
+    services: [OrderService, OrderQueryService,];
+    controllers: [OrderController,];
+    entities: [Order, RefundRequest, RefundResponse,];
+}

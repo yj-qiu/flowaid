@@ -1,0 +1,4 @@
+entity Order {
+    base: BaseEntity;
+    items: List<{productId: Long; quantity: Integer;}>;
+}

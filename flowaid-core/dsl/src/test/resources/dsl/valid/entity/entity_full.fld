@@ -1,0 +1,8 @@
+entity Order extends BaseEntity {
+    id: Long;
+    orderNo: String;
+    status: OrderStatus;
+    amount: BigDecimal;
+    items: List<OrderItem>;
+    createdAt: LocalDateTime;
+}

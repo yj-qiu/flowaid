@@ -53,6 +53,8 @@ sessions/{序号}_{主题}_{日期}.md
 | [06_Phase1_Task2_ANTLR4语法文件_20260428.md](06_Phase1_Task2_ANTLR4语法文件_20260428.md) | Phase 1 Task 2 - ANTLR4 语法文件 | 2026-04-28 |
 | [07_Phase1_Task2_语法测试覆盖_20260428.md](07_Phase1_Task2_语法测试覆盖_20260428.md) | Phase 1 Task 2 - DSL 语法测试覆盖 | 2026-04-28 |
 | [08_Phase1_Task2_Model设计_20260429.md](08_Phase1_Task2_Model设计_20260429.md) | Phase 1 Task 2 - DSL Model 数据模型设计 | 2026-04-29 |
+| [09_Phase1_Task2_Visitor实现_20260430.md](09_Phase1_Task2_Visitor实现_20260430.md) | Phase 1 Task 2 - Visitor 实现与 Parser 封装 | 2026-04-30 |
+| [10_Phase1_Task2_测试覆盖_20260501.md](10_Phase1_Task2_测试覆盖_20260501.md) | Phase 1 Task 2 - 测试覆盖与语法修正 | 2026-05-01 |
 
 ---
 

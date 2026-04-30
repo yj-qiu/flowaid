@@ -1,0 +1,14 @@
+service TypeService {
+    method testString(data: String): String;
+    method testLong(data: Long): Long;
+    method testInteger(data: Integer): Integer;
+    method testBoolean(data: Boolean): Boolean;
+    method testDouble(data: Double): Double;
+    method testFloat(data: Float): Float;
+    method testBigDecimal(data: BigDecimal): BigDecimal;
+    method testLocalDate(data: LocalDate): LocalDate;
+    method testLocalDateTime(data: LocalDateTime): LocalDateTime;
+    method testLocalTime(data: LocalTime): LocalTime;
+    method testDate(data: Date): Date;
+    method testObject(data: Object): Object;
+}

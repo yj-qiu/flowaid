@@ -1,0 +1,3 @@
+service TypeService {
+    method testList(items: List<OrderItem>): List<Order>;
+}

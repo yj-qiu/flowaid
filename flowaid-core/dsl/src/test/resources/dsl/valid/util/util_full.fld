@@ -1,0 +1,7 @@
+util StringUtil {
+    description: "字符串工具类";
+
+    method trim(text: String): String;
+
+    method isBlank(text: String): Boolean;
+}

@@ -1,0 +1,5 @@
+controller OrderController {
+    basePath: /api/orders;
+
+    endpoint GET /list(@RequestParam page: Integer): List<Order>;
+}

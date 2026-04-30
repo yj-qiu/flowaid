@@ -1,0 +1,7 @@
+component CouponCalculator {
+    description: "优惠券计算组件";
+
+    method calculate(orderId: Long, couponCode: String): BigDecimal;
+
+    method validate(couponCode: String): Boolean;
+}

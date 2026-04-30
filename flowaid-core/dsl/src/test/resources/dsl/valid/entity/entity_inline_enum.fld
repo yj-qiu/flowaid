@@ -1,0 +1,6 @@
+entity Order {
+    id: Long;
+    orderNo: String;
+    status: [PENDING, PROCESSING, COMPLETED];
+    priority: [HIGH, MEDIUM, LOW];
+}

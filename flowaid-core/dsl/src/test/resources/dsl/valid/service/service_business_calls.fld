@@ -1,0 +1,9 @@
+service OrderService {
+    description: "订单核心服务";
+
+    method refund(request: RefundRequest): RefundResponse {
+        description: "处理退款";
+        business: "验证退款资格 || 调用支付服务退款 || 更新库存";
+        calls: [UserService.checkRefund, pay.PayService.refund,];
+    }
+}

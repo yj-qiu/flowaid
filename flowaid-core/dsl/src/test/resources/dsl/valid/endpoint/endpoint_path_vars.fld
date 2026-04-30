@@ -1,0 +1,7 @@
+controller TestController {
+    basePath: /api/test;
+
+    endpoint GET /{orderId}/items/{itemId}(@PathVariable orderId: Long, @PathVariable itemId: Long): OrderItem;
+
+    endpoint DELETE /{id}(@PathVariable id: Long): Boolean;
+}

@@ -1,0 +1,5 @@
+service OrderService {
+    description: "订单核心服务";
+
+    method create(request: {customerId: String; items: List<OrderItem>;}): Order;
+}
