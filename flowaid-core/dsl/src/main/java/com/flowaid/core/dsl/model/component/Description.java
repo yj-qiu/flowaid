@@ -1,0 +1,33 @@
+package com.flowaid.core.dsl.model.component;
+
+import com.flowaid.core.dsl.model.core.Node;
+import com.flowaid.core.dsl.model.core.Range;
+
+import java.nio.file.Path;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * 描述文本。
+ *
+ * 用于记录服务、方法、控制器等的描述信息。
+ */
+public class Description extends Node {
+
+    private final String value;
+
+    public Description(String value, Range range, Path filePath) {
+        super(range, filePath);
+        this.value = value;
+    }
+
+    @Override
+    public List<Node> children() {
+        return Collections.emptyList();
+    }
+
+    /** 描述文本内容 */
+    public String value() {
+        return value;
+    }
+}

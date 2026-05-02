@@ -38,12 +38,12 @@ graph LR
 
 ## 核心特性
 
-* **最低学习门槛** - 尽可能不破坏原有技术栈，保证代码可读可控
-* **业务流程建模** - 用图形或 DSL 描述模块、功能和它们之间的交互
-* **代码自动生成** - 生成 Spring Boot 的 Service、Controller、Entity 等
-* **AI 辅助开发** - 在限界上下文内，用自然语言让 AI 生成业务规则代码
-* **多端支持** - 本地 Web 应用 + IDE 插件 + CLI
-* **Git 友好** - 项目嵌入设计，与现有代码一起版本控制
+- **最低学习门槛** - 尽可能不破坏原有技术栈，保证代码可读可控
+- **业务流程建模** - 用图形或 DSL 描述模块、功能和它们之间的交互
+- **代码自动生成** - 生成 Spring Boot 的 Service、Controller、Entity 等
+- **AI 辅助开发** - 在限界上下文内，用自然语言让 AI 生成业务规则代码
+- **多端支持** - 本地 Web 应用 + IDE 插件 + CLI
+- **Git 友好** - 项目嵌入设计，与现有代码一起版本控制
 
 ## 工作流程
 
@@ -128,7 +128,26 @@ project/
 
 ## 状态
 
-当前处于**Phase 1: 核心引擎**开发阶段，已完成项目初始化。
+当前处于 **Phase 1: 核心引擎** 开发阶段。
+
+### Phase 1 进度
+
+| Task   | 内容             | 状态     |
+| ------ | -------------- | ------ |
+| Task 1 | 项目初始化          | ✅ 完成   |
+| Task 2 | DSL 解析器        | ✅ 完成   |
+| Task 3 | 代码生成器          | 🔄 进行中 |
+| Task 4 | Spring Boot 集成 | ⏳ 待开始  |
+
+### Task 2 DSL 解析器功能
+
+- **ANTLR4 语法**：支持 Service、Entity、Enum、Controller、Util、Component
+- **3-Pass Pipeline**：Discovery → Indexing → Linking
+- **类型系统**：Primitive、Entity、Enum、Generic (List/Set/Map)、Wildcard
+- **跨模块引用**：两段式/三段式 CallReference 自动解析
+- **代码生成测试**：基于 ModuleContext 的 Java 实体类生成测试
+
+详细设计见 [sessions/13\_Phase1\_Task2\_完成\_20260502.md](sessions/13_Phase1_Task2_完成_20260502.md)
 
 ## 许可证
 

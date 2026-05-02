@@ -3,7 +3,7 @@ component LoggingComponent extends BaseComponent {
 
     method info(message: String, context: String): void;
 
-    method error(message: String, stackTrace: String, e: Exception): void;
+    method error(message: String, stackTrace: String, e: String): void;
 
     method debug(message: String, context: String): void;
 

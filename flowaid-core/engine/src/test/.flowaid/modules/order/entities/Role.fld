@@ -1,0 +1,7 @@
+entity Role {
+    id: Long;
+    name: String;
+    code: String;
+    desc: String;
+    status: String;
+}

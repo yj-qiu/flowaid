@@ -1,0 +1,37 @@
+package com.flowaid.core.dsl.model.component;
+
+import com.flowaid.core.dsl.model.core.Node;
+import com.flowaid.core.dsl.model.core.Range;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * HTTP 路径。
+ *
+ * DSL 示例：
+ * <pre>
+ * /users/:id/orders/:orderId
+ * </pre>
+ *
+ * @see PathSegment
+ */
+public class Path extends Node {
+
+    private final List<PathSegment> segments;
+
+    public Path(List<PathSegment> segments, Range range, java.nio.file.Path filePath) {
+        super(range, filePath);
+        this.segments = List.copyOf(segments);
+    }
+
+    @Override
+    public List<Node> children() {
+        return new ArrayList<>(segments);
+    }
+
+    /** 路径段列表 */
+    public List<PathSegment> segments() {
+        return segments;
+    }
+}

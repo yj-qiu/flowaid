@@ -1,0 +1,10 @@
+entity OrderItem {
+    id: Long;
+    productId: String;
+    productName: String;
+    sku: String;
+    price: BigDecimal;
+    quantity: Integer;
+    subtotal: BigDecimal;
+    discount: BigDecimal = 0;
+}

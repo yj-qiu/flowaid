@@ -1,6 +1,6 @@
 controller UserController {
     description: "用户管理接口";
-    basePath: "/api/users";
+    basePath: /api/users;
 
     endpoint POST /create(
         @RequestBody request: CreateUserRequest

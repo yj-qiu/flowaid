@@ -2,4 +2,6 @@ module empty {
     services: [];
     controllers: [];
     entities: [];
+    utils: [];
+    components: [];
 }

@@ -1,0 +1,14 @@
+entity User extends BaseEntity {
+    username: String;
+    password: String;
+    email: String;
+    phone: String;
+    realName: String;
+    avatar: String;
+    gender: [MALE, FEMALE, UNKNOWN];
+    status: [ACTIVE, INACTIVE, BANNED];
+    lastLoginAt: LocalDateTime;
+    lastLoginIp: String;
+    roles: List<Role>;
+    permissions: Set<String>;
+}

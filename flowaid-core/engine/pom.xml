@@ -18,6 +18,11 @@
 
     <dependencies>
         <dependency>
+            <groupId>com.flowaid</groupId>
+            <artifactId>flowaid-core-dsl</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
             <groupId>org.freemarker</groupId>
             <artifactId>freemarker</artifactId>
         </dependency>

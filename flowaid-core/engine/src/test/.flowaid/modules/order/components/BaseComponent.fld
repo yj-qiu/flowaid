@@ -1,0 +1,9 @@
+component BaseComponent {
+    description: "基础组件 - 提供通用组件功能";
+
+    method log(message: String): void;
+
+    method getConfig(key: String): String;
+
+    method getConfigWithDefault(key: String, defaultValue: String): String;
+}

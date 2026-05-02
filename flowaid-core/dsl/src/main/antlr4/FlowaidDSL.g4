@@ -12,6 +12,8 @@ MODULE       : 'module';
 SERVICES     : 'services';
 CONTROLLERS  : 'controllers';
 ENTITIES     : 'entities';
+UTILS        : 'utils';
+COMPONENTS   : 'components';
 SERVICE      : 'service';
 CONTROLLER   : 'controller';
 ENTITY       : 'entity';
@@ -183,6 +185,8 @@ moduleProperty
     | SERVICES COLON LBRACKET identifierList? RBRACKET
     | CONTROLLERS COLON LBRACKET identifierList? RBRACKET
     | ENTITIES COLON LBRACKET identifierList? RBRACKET
+    | UTILS COLON LBRACKET identifierList? RBRACKET
+    | COMPONENTS COLON LBRACKET identifierList? RBRACKET
     ;
 
 identifierList

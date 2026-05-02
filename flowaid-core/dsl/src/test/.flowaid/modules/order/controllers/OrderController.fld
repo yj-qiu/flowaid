@@ -1,6 +1,6 @@
 controller OrderController {
     description: "订单管理接口";
-    basePath: "/api/orders";
+    basePath: /api/orders;
 
     endpoint POST /create(
         @RequestBody request: CreateOrderRequest

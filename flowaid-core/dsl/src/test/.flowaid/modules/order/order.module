@@ -1,6 +1,8 @@
 module order {
     description: "订单模块 - 处理订单创建、支付、退款等业务流程";
-    services: [OrderService, OrderQueryService,];
+    services: [OrderService, OrderQueryService, UserService, ProductService,];
     controllers: [OrderController,];
-    entities: [Order, OrderItem, OrderStatus, RefundRequest, RefundResponse,];
+    entities: [Order, OrderItem, OrderStatus, RefundRequest, RefundResponse, Address, PaymentMethod, Coupon, CreateOrderRequest, User, Role, UserStatus, Product];
+    utils: [OrderUtil, DateUtils,];
+    components: [CouponCalculator, InventoryChecker,];
 }

@@ -3,4 +3,6 @@ module order {
     services: [OrderService, OrderQueryService,];
     controllers: [OrderController,];
     entities: [Order, RefundRequest, RefundResponse,];
+    utils: [OrderUtil, DateUtils,];
+    components: [CouponCalculator, InventoryChecker,];
 }
