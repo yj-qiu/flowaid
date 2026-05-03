@@ -26,15 +26,13 @@ import java.util.List;
  */
 public class ControllerFile extends FlowaidFile {
 
-    private final String identifier;
     private final Description description;
     private final Path basePath;
     private final List<EndpointDeclaration> endpoints;
 
     public ControllerFile(String identifier, Description description, Path basePath,
                         List<EndpointDeclaration> endpoints, Range range, java.nio.file.Path filePath) {
-        super(range, filePath);
-        this.identifier = identifier;
+        super(identifier, range, filePath);
         this.description = description;
         this.basePath = basePath;
         this.endpoints = List.copyOf(endpoints);
@@ -47,11 +45,6 @@ public class ControllerFile extends FlowaidFile {
         if (basePath != null) children.add(basePath);
         children.addAll(endpoints);
         return children;
-    }
-
-    /** 控制器名称 */
-    public String identifier() {
-        return identifier;
     }
 
     /** 控制器描述 */

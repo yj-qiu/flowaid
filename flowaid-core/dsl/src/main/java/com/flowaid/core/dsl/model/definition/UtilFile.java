@@ -26,15 +26,13 @@ import java.util.Optional;
  */
 public class UtilFile extends FlowaidFile {
 
-    private final String identifier;
     private final Reference<UtilFile> extends_;
     private final Description description;
     private final List<MethodDeclaration> methods;
 
     public UtilFile(String identifier, Reference<UtilFile> extends_, Description description,
                    List<MethodDeclaration> methods, Range range, Path filePath) {
-        super(range, filePath);
-        this.identifier = identifier;
+        super(identifier, range, filePath);
         this.extends_ = extends_;
         this.description = description;
         this.methods = List.copyOf(methods);
@@ -47,11 +45,6 @@ public class UtilFile extends FlowaidFile {
         if (description != null) children.add(description);
         children.addAll(methods);
         return children;
-    }
-
-    /** 工具类名称 */
-    public String identifier() {
-        return identifier;
     }
 
     /** 父工具类引用（extends） */

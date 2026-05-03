@@ -1,4 +1,4 @@
-package com.flowaid.core.dsl.resolver;
+package com.flowaid.core.dsl.resolver.indexing;
 
 import com.flowaid.core.dsl.model.context.ModuleContext;
 import com.flowaid.core.dsl.model.core.Node;
@@ -9,7 +9,7 @@ import com.flowaid.core.dsl.model.definition.*;
  * <p>
  * 3-Pass Pipeline：
  * <ol>
- *   <li>Discovery Pass - Visitor 遍历 AST，创建节点树</li>
+ *   <li>Discovering Pass - Visitor 遍历 AST，创建节点树</li>
  *   <li>Indexing Pass（当前）- 遍历节点树，将定义注册到 ModuleContext 符号表</li>
  *   <li>Linking Pass - 遍历节点树，解析 Reference，建立连接</li>
  * </ol>
@@ -28,11 +28,11 @@ import com.flowaid.core.dsl.model.definition.*;
  *   <li>树遍历：通过 Node.children() 递归遍历</li>
  * </ul>
  */
-public class IndexingPass {
+public class DefaultIndexingPass implements IndexingPass {
 
     private final ModuleContext context;
 
-    public IndexingPass(ModuleContext context) {
+    public DefaultIndexingPass(ModuleContext context) {
         this.context = context;
     }
 

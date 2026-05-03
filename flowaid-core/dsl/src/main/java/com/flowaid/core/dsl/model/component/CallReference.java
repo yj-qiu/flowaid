@@ -3,9 +3,8 @@ package com.flowaid.core.dsl.model.component;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
+import com.flowaid.core.dsl.model.definition.FlowaidFile;
 import com.flowaid.core.dsl.model.definition.ModuleFile;
-import com.flowaid.core.dsl.model.definition.ServiceFile;
-import com.flowaid.core.dsl.resolver.LinkingPass;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -25,10 +24,10 @@ import java.util.List;
 public class CallReference extends Node {
 
     private Reference<ModuleFile> module;
-    private final Reference<ServiceFile> file;
+    private final Reference<FlowaidFile> file;
     private final Reference<MethodDeclaration> method;
 
-    public CallReference(Reference<ModuleFile> module, Reference<ServiceFile> file, Reference<MethodDeclaration> method,
+    public CallReference(Reference<ModuleFile> module, Reference<FlowaidFile> file, Reference<MethodDeclaration> method,
                          Range range, Path filePath) {
         super(range, filePath);
         this.module = module;
@@ -51,7 +50,7 @@ public class CallReference extends Node {
     }
 
     /** 服务文件引用 */
-    public Reference<ServiceFile> file() {
+    public Reference<FlowaidFile> file() {
         return file;
     }
 

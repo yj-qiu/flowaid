@@ -1,4 +1,4 @@
-package com.flowaid.core.dsl.resolver;
+package com.flowaid.core.dsl.resolver.linking;
 
 import com.flowaid.core.dsl.model.component.CallReference;
 import com.flowaid.core.dsl.model.component.Delegates;
@@ -12,12 +12,15 @@ import com.flowaid.core.dsl.model.definition.*;
 import com.flowaid.core.dsl.model.type.EntityType;
 import com.flowaid.core.dsl.model.type.EnumType;
 
+import java.util.Map;
+import java.util.function.BiFunction;
+
 /**
  * 引用链接 Pass（第三阶段）。
  *
  * <h2>3-Pass Pipeline</h2>
  * <ol>
- *   <li>Discovery Pass - Visitor 遍历 AST，创建节点树</li>
+ *   <li>Discovering Pass - Visitor 遍历 AST，创建节点树</li>
  *   <li>Indexing Pass - 遍历节点树，将定义注册到 ModuleContext 符号表</li>
  *   <li>Linking Pass（当前）- 遍历节点树，解析 Reference，建立连接</li>
  * </ol>
@@ -46,11 +49,40 @@ import com.flowaid.core.dsl.model.type.EnumType;
  *   <li>其他节点类型：返回原 currentScope</li>
  * </ul>
  */
-public class LinkingPass {
+public class DefaultLinkingPass implements LinkingPass {
+
+    /**
+     * 节点类型 → 处理函数的映射表。
+     *
+     * <h2>分派机制</h2>
+     * <ul>
+     *   <li>容器类型（EntityFile/ServiceFile 等）：进入 child scope，handler 返回新的 scope</li>
+     *   <li>叶子类型（EntityType/CallReference 等）：不进入子节点，handler 返回原 scope</li>
+     * </ul>
+     *
+     * <h2>返回值语义</h2>
+     * <ul>
+     *   <li>返回新 scope：进入下一层，递归时使用新 scope</li>
+     *   <li>返回原 scope：保持在当前层，递归时使用原 scope</li>
+     * </ul>
+     */
+    private final Map<Class<?>, BiFunction<Node, SymbolTable, SymbolTable>> HANDLERS = Map.ofEntries(
+            Map.entry(EntityFile.class,      (node, scope) -> linkFile((EntityFile) node, scope)),
+            Map.entry(ServiceFile.class,     (node, scope) -> linkFile((ServiceFile) node, scope)),
+            Map.entry(ControllerFile.class,  (node, scope) -> linkFile((ControllerFile) node, scope)),
+            Map.entry(UtilFile.class,        (node, scope) -> linkFile((UtilFile) node, scope)),
+            Map.entry(ComponentFile.class,   (node, scope) -> linkFile((ComponentFile) node, scope)),
+            Map.entry(ModuleFile.class,      (node, scope) -> linkModule((ModuleFile) node, scope)),
+            Map.entry(EntityType.class,      (node, scope) -> { linkEntityType((EntityType) node, scope); return scope; }),
+            Map.entry(EnumType.class,        (node, scope) -> { linkEnumType((EnumType) node, scope); return scope; }),
+            Map.entry(CallReference.class,   (node, scope) -> { linkCallReference((CallReference) node, scope); return scope; }),
+            Map.entry(Delegates.class,       (node, scope) -> { linkDelegates((Delegates) node, scope); return scope; }),
+            Map.entry(Literal.class,         (node, scope) -> { linkLiteral((Literal) node, scope); return scope; })
+    );
 
     private final ModuleContext context;
 
-    public LinkingPass(ModuleContext context) {
+    public DefaultLinkingPass(ModuleContext context) {
         this.context = context;
     }
 
@@ -65,38 +97,13 @@ public class LinkingPass {
      * 链接节点及其子树，带当前作用域上下文
      */
     public void link(Node node, SymbolTable currentScope) {
-        if (node == null) return;
+        if (node == null || currentScope == null) return;
 
-        if (currentScope == null)
-            return;
+        Class<?> nodeType = node.getClass();
+        BiFunction<Node, SymbolTable, SymbolTable> handler = HANDLERS.get(nodeType);
 
-        if (node instanceof EntityFile entity) {
-            currentScope = linkEntity(entity, currentScope);
-        } else if (node instanceof ServiceFile service) {
-            currentScope = linkService(service, currentScope);
-        } else if (node instanceof ControllerFile controller) {
-            currentScope = linkController(controller, currentScope);
-        } else if (node instanceof UtilFile util) {
-            currentScope = linkUtil(util, currentScope);
-        } else if (node instanceof ComponentFile component) {
-            currentScope = linkComponent(component, currentScope);
-        } else if (node instanceof ModuleFile module) {
-            currentScope = linkModule(module, currentScope);
-        } else if (node instanceof EntityType entityType) {
-            linkEntityType(entityType, currentScope);
-            return;
-        } else if (node instanceof EnumType enumType) {
-            linkEnumType(enumType, currentScope);
-            return;
-        } else if (node instanceof CallReference callRef) {
-            linkCallReference(callRef, currentScope);
-            return;
-        } else if (node instanceof Delegates delegates) {
-            linkDelegates(delegates, currentScope);
-            return;
-        } else if (node instanceof Literal literal) {
-            linkLiteral(literal, currentScope);
-            return;
+        if (handler != null) {
+            currentScope = handler.apply(node, currentScope);
         }
 
         for (Node child : node.children()) {
@@ -105,57 +112,10 @@ public class LinkingPass {
     }
 
     /**
-     * 统一解析引用方法
+     * 链接文件节点，进入其 child scope
      */
-    private <T extends Node> void resolveReference(Reference<T> ref, Class<T> expectedType) {
-        if (ref == null) return;
-
-        context.resolvePath(ref.pathSegments())
-                .filter(expectedType::isInstance)
-                .map(expectedType::cast)
-                .ifPresent(ref::resolve);
-
-        if (!ref.isResolved()) {
-            String errorMsg = String.format("Cannot resolve %s: %s",
-                    expectedType.getSimpleName(),
-                    ref.rawText());
-            ref.addError(errorMsg);
-        }
-    }
-
-    /**
-     * 链接实体文件
-     */
-    private SymbolTable linkEntity(EntityFile entity, SymbolTable currentScope) {
-        return currentScope.getChildScope(entity.identifier()).orElse(null);
-    }
-
-    /**
-     * 链接服务文件
-     */
-    private SymbolTable linkService(ServiceFile service, SymbolTable currentScope) {
-        return currentScope.getChildScope(service.identifier()).orElse(null);
-    }
-
-    /**
-     * 链接控制层
-     */
-    private SymbolTable linkController(ControllerFile controller, SymbolTable currentScope) {
-        return currentScope.getChildScope(controller.identifier()).orElse(null);
-    }
-
-    /**
-     * 链接工具文件
-     */
-    private SymbolTable linkUtil(UtilFile util, SymbolTable currentScope) {
-        return currentScope.getChildScope(util.identifier()).orElse(null);
-    }
-
-    /**
-     * 链接组件文件
-     */
-    private SymbolTable linkComponent(ComponentFile component, SymbolTable currentScope) {
-        return currentScope.getChildScope(component.identifier()).orElse(null);
+    private <T extends FlowaidFile> SymbolTable linkFile(T file, SymbolTable currentScope) {
+        return currentScope.getChildScope(file.identifier()).orElse(null);
     }
 
     /**
@@ -228,34 +188,23 @@ public class LinkingPass {
      */
     private void linkCallReference(CallReference callRef, SymbolTable currentScope) {
         Reference<ModuleFile> moduleRef = callRef.module();
-        Reference<ServiceFile> fileRef = callRef.file();
+        Reference<FlowaidFile> fileRef = callRef.file();
         Reference<MethodDeclaration> methodRef = callRef.method();
 
         if (moduleRef != null) {
+            // 3段引用：module.file.method
             resolveReference(moduleRef, ModuleFile.class);
             if (moduleRef.isResolved()) {
                 String moduleName = moduleRef.target().identifier();
                 SymbolTable moduleScope = context.getGlobalSymbols().getChildScope(moduleName).orElse(currentScope);
-                resolveInScope(fileRef, ServiceFile.class, moduleScope);
-                if (fileRef.isResolved()) {
-                    moduleScope.getChildScope(fileRef.target().identifier())
-                            .ifPresent(serviceScope -> resolveInScope(methodRef, MethodDeclaration.class, serviceScope));
-                }
+                resolveInScope(fileRef, FlowaidFile.class, moduleScope); // 解析文件
+                resolveInChildScope(fileRef, methodRef, moduleScope); // 解析方法
             }
         } else if (fileRef != null) {
-            // 2-segment 引用（如 UserService.checkRefund），从 module scope 查找
+            // 2段引用：file.method，从当前 parent scope 查找
             SymbolTable moduleScope = currentScope.getParent() != null ? currentScope.getParent() : currentScope;
-            resolveInScope(fileRef, ServiceFile.class, moduleScope);
-            if (fileRef.isResolved()) {
-                String childScopeName = fileRef.target().identifier();
-                var childScopeOpt = moduleScope.getChildScope(childScopeName);
-                if (childScopeOpt.isEmpty()) {
-                    fileRef.addError("Cannot find scope for file: " + childScopeName);
-                }
-                childScopeOpt.ifPresent(serviceScope -> {
-                    resolveInScope(methodRef, MethodDeclaration.class, serviceScope);
-                });
-            }
+            resolveInScope(fileRef, FlowaidFile.class, moduleScope); // 解析文件
+            resolveInChildScope(fileRef, methodRef, moduleScope); // 解析方法
         }
 
     }
@@ -268,17 +217,9 @@ public class LinkingPass {
         Reference<ServiceFile> serviceRef = delegates.service();
         Reference<MethodDeclaration> methodRef = delegates.method();
         if (serviceRef != null) {
+            // service.method 两段引用
             resolveInScope(serviceRef, ServiceFile.class, moduleScope);
-            if (serviceRef.isResolved()) {
-                String childScopeName = serviceRef.target().identifier();
-                var childScopeOpt = moduleScope.getChildScope(childScopeName);
-                if (childScopeOpt.isEmpty()) {
-                    serviceRef.addError("Cannot find scope for service: " + childScopeName);
-                }
-                childScopeOpt.ifPresent(serviceScope -> {
-                    resolveInScope(methodRef, MethodDeclaration.class, serviceScope);
-                });
-            }
+            resolveInChildScope(serviceRef, methodRef, moduleScope);
         } else {
             delegates.addError("Delegates has no valid service reference");
         }
@@ -292,6 +233,27 @@ public class LinkingPass {
         if (literal.enumFile() != null) {
             resolveInScope(literal.enumFile(), EnumFile.class, currentScope.getParent());
         }
+    }
+
+    /**
+     * 在 child scope 中解析 method 引用。
+     * 用于 CallReference 和 Delegates 的 method 解析
+     */
+    private void resolveInChildScope(Reference<? extends FlowaidFile> parentRef,
+                                     Reference<MethodDeclaration> methodRef,
+                                     SymbolTable parentScope) {
+        if (parentRef == null || !parentRef.isResolved()) {
+            return;
+        }
+
+        String childScopeName = parentRef.target().identifier();
+        var childScopeOpt = parentScope.getChildScope(childScopeName);
+        if (childScopeOpt.isEmpty()) {
+            parentRef.addError("Cannot find scope for: " + childScopeName);
+            return;
+        }
+        childScopeOpt.ifPresent(serviceScope ->
+                resolveInScope(methodRef, MethodDeclaration.class, serviceScope));
     }
 
     /**
@@ -310,6 +272,25 @@ public class LinkingPass {
                     expectedType.getSimpleName(),
                     ref.rawText(),
                     scope.getScopeName().orElse("unknown"));
+            ref.addError(errorMsg);
+        }
+    }
+
+    /**
+     * 在全局作用域中解析引用
+     */
+    private <T extends Node> void resolveReference(Reference<T> ref, Class<T> expectedType) {
+        if (ref == null) return;
+
+        context.resolvePath(ref.pathSegments())
+                .filter(expectedType::isInstance)
+                .map(expectedType::cast)
+                .ifPresent(ref::resolve);
+
+        if (!ref.isResolved()) {
+            String errorMsg = String.format("Cannot resolve %s: %s",
+                    expectedType.getSimpleName(),
+                    ref.rawText());
             ref.addError(errorMsg);
         }
     }

@@ -37,7 +37,7 @@ public abstract class Node {
      * <br>
      * 用于 3-Pass Pipeline 中的树遍历：
      * <ol>
-     *   <li>Discovery Pass - Visitor 创建节点</li>
+     *   <li>Discovering Pass - Visitor 创建节点</li>
      *   <li>Indexing Pass - 注册到符号表</li>
      *   <li>Linking Pass - 解析 Reference，建立连接</li>
      * </ol>

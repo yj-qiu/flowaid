@@ -18,7 +18,7 @@ service OrderService {
         business: "检查订单状态，||退回库存||，||发送取消通知||";
     }
 
-    method refund(request: RefundRequest): RefundResponse {
+    method refund(orderId: Long, request: RefundRequest): RefundResponse {
         description: "处理退款请求";
         business: "
             验证订单状态和退款金额

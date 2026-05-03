@@ -6,6 +6,10 @@ import com.flowaid.core.dsl.model.context.ModuleContext;
 import com.flowaid.core.dsl.model.core.Diagnostic;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.definition.ModuleFile;
+import com.flowaid.core.dsl.resolver.discovering.DiscoveringPass;
+import com.flowaid.core.dsl.resolver.indexing.IndexingPass;
+import com.flowaid.core.dsl.resolver.linking.LinkingPass;
+import com.flowaid.core.dsl.resolver.validating.ValidatingPass;
 import org.antlr.v4.runtime.CharStream;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
@@ -17,7 +21,7 @@ import java.nio.file.Path;
 import java.util.*;
 
 /**
- * DSL 处理器主入口，整合 3-Pass 流水线。
+ * DSL 处理器主入口，整合 4-Pass 流水线。
  *
  * <h2>处理流程</h2>
  * <pre>
@@ -30,7 +34,7 @@ import java.util.*;
  *                  │
  *                  ▼
  *     ┌─────────────────────────┐
- *     │ 2. DiscoveryPass        │  ANTLR4 解析 → AST → Node 树
+ *     │ 2. DiscoveringPass      │  ANTLR4 解析 → AST → Node 树
  *     └────────────┬────────────┘
  *                  │
  *                  ▼
@@ -41,6 +45,11 @@ import java.util.*;
  *                  ▼
  *     ┌─────────────────────────┐
  *     │ 4. LinkingPass          │  解析 Reference，建立节点间连接
+ *     └────────────┬────────────┘
+ *                  │
+ *                  ▼
+ *     ┌─────────────────────────┐
+ *     │ 5. ValidatingPass       │  语义校验
  *     └────────────┬────────────┘
  *                  │
  *                  ▼
@@ -147,7 +156,7 @@ public class FlowaidDslProcessor implements DslProcessor {
         // 步骤1: 建立空的上下文环境
         ModuleContext context = new ModuleContext();
 
-        // 步骤2: DiscoveryPass - 解析每个文件为 Node 树
+        // 步骤2: DiscoveringPass - 解析每个文件为 Node 树
         Map<Path, Node> pathToNode = new HashMap<>();
         for (FileMeta meta : moduleFiles) {
             Node node = parseFile(meta.filePath);
@@ -162,13 +171,8 @@ public class FlowaidDslProcessor implements DslProcessor {
             }
         }
 
-        List<Diagnostic> allErrors = collectAllErrors(pathToNode.values());
-        if (!allErrors.isEmpty()) {
-            throw new DslCompilationException("DSL compilation failed", allErrors);
-        }
-
         // 步骤3: IndexingPass - 先处理 .module 文件建立模块作用域，再处理其他文件
-        IndexingPass indexingPass = new IndexingPass(context);
+        IndexingPass indexingPass = IndexingPass.create(context);
         for (FileMeta meta : moduleFiles) {
             Node node = pathToNode.get(meta.filePath);
             if (node != null) {
@@ -182,13 +186,8 @@ public class FlowaidDslProcessor implements DslProcessor {
             }
         }
 
-        allErrors = collectAllErrors(pathToNode.values());
-        if (!allErrors.isEmpty()) {
-            throw new DslCompilationException("DSL compilation failed", allErrors);
-        }
-
         // 步骤4: LinkingPass - 引用链接
-        LinkingPass linkingPass = new LinkingPass(context);
+        LinkingPass linkingPass = LinkingPass.create(context);
         for (ModuleFile module : context.allModules().values()) {
             linkingPass.link(module);
             for (Node node : pathToNode.values()) {
@@ -201,15 +200,14 @@ public class FlowaidDslProcessor implements DslProcessor {
             }
         }
 
-//        debugPrintTree(pathToNode);
+        // 步骤5: ValidatingPass - 语义校验
+        ValidatingPass validationPass = ValidatingPass.create(context);
+        validationPass.validate();
+        List<Diagnostic> validationErrors = validationPass.getDiagnostics();
 
-        allErrors = collectAllErrors(pathToNode.values());
-        if (!allErrors.isEmpty()) {
-            throw new DslCompilationException("DSL compilation failed", allErrors);
-        }
-
-        // 步骤5: 收集所有错误
-        allErrors = collectAllErrors(pathToNode.values());
+        // 步骤6: 收集所有错误
+        List<Diagnostic> allErrors = collectAllErrors(pathToNode.values());
+        allErrors.addAll(validationErrors);
         if (!allErrors.isEmpty()) {
             throw new DslCompilationException("DSL compilation failed", allErrors);
         }
@@ -233,7 +231,7 @@ public class FlowaidDslProcessor implements DslProcessor {
                 throw new DslCompilationException("Syntax errors in: " + filePath);
             }
 
-            DiscoveryPass discovery = new DiscoveryPass(filePath);
+            DiscoveringPass discovery = new DiscoveringPass(filePath);
             Node root = discovery.visit(tree);
 
             for (Diagnostic error : discovery.getErrors()) {
@@ -268,51 +266,6 @@ public class FlowaidDslProcessor implements DslProcessor {
 
         for (Node child : node.children()) {
             collectErrorsRecursive(child, errors);
-        }
-    }
-
-    private void debugPrintTree(Map<Path, Node> pathToNode) {
-        System.out.println("\n=== Node Tree Debug ===");
-        for (var entry : pathToNode.entrySet()) {
-            System.out.println("\n--- File: " + entry.getKey().getFileName() + " ---");
-            debugPrintNode(entry.getValue(), 0);
-        }
-        System.out.println("\n=== End Debug ===");
-    }
-
-    private void debugPrintNode(Node node, int indent) {
-        if (node == null) return;
-
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < indent; i++) sb.append("  ");
-        String prefix = sb.toString();
-
-        String className = node.getClass().getSimpleName();
-        List<Diagnostic> errors = node.getAllErrors();
-        String errorInfo = errors.isEmpty() ? "" : " [ERRORS: " + errors.size() + "]";
-        System.out.println(prefix + className + errorInfo);
-
-        // 打印特殊字段
-        if (node instanceof com.flowaid.core.dsl.model.definition.ServiceFile service) {
-            System.out.println(prefix + "  identifier: " + service.identifier());
-            System.out.println(prefix + "  methods: " + service.methods().size());
-        } else if (node instanceof com.flowaid.core.dsl.model.definition.EntityFile entity) {
-            System.out.println(prefix + "  identifier: " + entity.identifier());
-            System.out.println(prefix + "  fields: " + entity.entityBody().size());
-        } else if (node instanceof com.flowaid.core.dsl.model.component.CallReference callRef) {
-            if (callRef.module() != null) {
-                System.out.println(prefix + "  module: " + callRef.module().rawText() + " resolved=" + callRef.module().isResolved() + " errors=" + callRef.module().getAllErrors().size());
-            }
-            if (callRef.file() != null) {
-                System.out.println(prefix + "  file: " + callRef.file().rawText() + " resolved=" + callRef.file().isResolved() + " errors=" + callRef.file().getAllErrors().size());
-            }
-            if (callRef.method() != null) {
-                System.out.println(prefix + "  method: " + callRef.method().rawText() + " resolved=" + callRef.method().isResolved() + " errors=" + callRef.method().getAllErrors().size());
-            }
-        }
-
-        for (Node child : node.children()) {
-            debugPrintNode(child, indent + 1);
         }
     }
 }

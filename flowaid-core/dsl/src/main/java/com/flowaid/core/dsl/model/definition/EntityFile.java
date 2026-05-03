@@ -26,13 +26,12 @@ import java.util.Optional;
  */
 public class EntityFile extends FlowaidFile {
 
-    private final String identifier;
+
     private final Reference<EntityFile> extends_;
     private final List<FieldDeclaration> entityBody;
 
     public EntityFile(String identifier, Reference<EntityFile> extends_, List<FieldDeclaration> entityBody, Range range, Path filePath) {
-        super(range, filePath);
-        this.identifier = identifier;
+        super(identifier, range, filePath);
         this.extends_ = extends_;
         this.entityBody = List.copyOf(entityBody);
     }
@@ -43,11 +42,6 @@ public class EntityFile extends FlowaidFile {
         if (extends_ != null) children.add(extends_);
         children.addAll(entityBody);
         return children;
-    }
-
-    /** 实体名称 */
-    public String identifier() {
-        return identifier;
     }
 
     /** 父实体引用（extends） */

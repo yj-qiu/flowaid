@@ -3,7 +3,7 @@ controller OrderController {
     basePath: /api/orders;
 
     endpoint POST /create(
-        @RequestBody request: CreateOrderRequest
+        @RequestBody request: {customerId: String; items: List<OrderItem>; paymentMethod: PaymentMethod;}
     ): Order {
         description: "创建订单";
         delegates: OrderService.create;
@@ -39,20 +39,14 @@ controller OrderController {
     }
 
     endpoint GET /list(
-        @RequestParam customerId: String = "",
-        @RequestParam status: OrderStatus = OrderStatus.PENDING,
-        @RequestParam page: Integer = 1,
-        @RequestParam size: Integer = 10
+        @RequestParam status: OrderStatus = OrderStatus.PENDING
     ): List<Order> {
         description: "查询订单列表";
         delegates: OrderService.findByStatus;
     }
 
     endpoint GET /search(
-        @RequestParam customerId: String = "",
-        @RequestParam status: OrderStatus,
-        @RequestParam startDate: LocalDate,
-        @RequestParam endDate: LocalDate
+        @RequestParam criteria: {customerId: String; status: OrderStatus; startDate: LocalDate; endDate: LocalDate;}
     ): List<Order> {
         description: "搜索订单";
         delegates: OrderService.search;

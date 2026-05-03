@@ -21,7 +21,15 @@ import java.nio.file.Path;
  */
 public abstract class FlowaidFile extends Node {
 
-    protected FlowaidFile(Range range, Path filePath) {
+    private final String identifier;
+
+    protected FlowaidFile(String identifier, Range range, Path filePath) {
         super(range, filePath);
+        this.identifier = identifier;
+    }
+
+    /** 文件名称 */
+    public String identifier() {
+        return identifier;
     }
 }

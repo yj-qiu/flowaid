@@ -58,6 +58,7 @@ sessions/{序号}_{主题}_{日期}.md
 | [11_Phase1_Task2_Model层重构_20260501.md](11_Phase1_Task2_Model层重构_20260501.md) | Phase 1 Task 2 - Model 层重构与类型消解设计 | 2026-05-01 |
 | [12_Phase1_Task2_4Pass设计_20260501.md](12_Phase1_Task2_4Pass设计_20260501.md) | Phase 1 Task 2 - 4-Pass Pipeline 与代码生成 | 2026-05-01 |
 | [13_Phase1_Task2_完成_20260502.md](13_Phase1_Task2_完成_20260502.md) | Phase 1 Task 2 - 完成总结与优化 | 2026-05-02 |
+| [14_Phase1_Task3_语义校验器_20260503.md](14_Phase1_Task3_语义校验器_20260503.md) | Phase 1 Task 3 - 语义校验器（Validation Pass） | 2026-05-03 |
 
 ---
 

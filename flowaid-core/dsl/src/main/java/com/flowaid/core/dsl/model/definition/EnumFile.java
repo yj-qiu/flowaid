@@ -17,23 +17,16 @@ import java.util.List;
  */
 public class EnumFile extends FlowaidFile {
 
-    private final String identifier;
     private final List<String> enumBody;
 
     public EnumFile(String identifier, List<String> enumBody, Range range, Path filePath) {
-        super(range, filePath);
-        this.identifier = identifier;
+        super(identifier, range, filePath);
         this.enumBody = List.copyOf(enumBody);
     }
 
     @Override
     public List<Node> children() {
         return Collections.emptyList();
-    }
-
-    /** 枚举名称 */
-    public String identifier() {
-        return identifier;
     }
 
     /** 枚举值列表 */

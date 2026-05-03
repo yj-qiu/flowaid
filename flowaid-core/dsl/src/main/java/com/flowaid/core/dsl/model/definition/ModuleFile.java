@@ -11,7 +11,6 @@ import java.util.List;
 
 public class ModuleFile extends FlowaidFile {
 
-    private final String identifier;
     private final Description description;
     private final List<Reference<ServiceFile>> services;
     private final List<Reference<ControllerFile>> controllers;
@@ -26,8 +25,7 @@ public class ModuleFile extends FlowaidFile {
                      List<Reference<UtilFile>> utils,
                      List<Reference<ComponentFile>> components,
                      Range range, Path filePath) {
-        super(range, filePath);
-        this.identifier = identifier;
+        super(identifier, range, filePath);
         this.description = description;
         this.services = List.copyOf(services);
         this.controllers = List.copyOf(controllers);
@@ -46,10 +44,6 @@ public class ModuleFile extends FlowaidFile {
         children.addAll(utils);
         children.addAll(components);
         return children;
-    }
-
-    public String identifier() {
-        return identifier;
     }
 
     public Description description() {

@@ -1,4 +1,4 @@
-package com.flowaid.core.dsl.resolver;
+package com.flowaid.core.dsl.resolver.discovering;
 
 import com.flowaid.core.dsl.antlr4.FlowaidDSLParser;
 import com.flowaid.core.dsl.model.component.*;
@@ -10,9 +10,10 @@ import org.antlr.v4.runtime.tree.TerminalNode;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Flow;
 
 /**
- * Discovery Pass - 将 ANTLR4 的 AST 转换为 Node 树。
+ * Discovering Pass - 将 ANTLR4 的 AST 转换为 Node 树。
  *
  * <h2>职责</h2>
  * <ol>
@@ -33,7 +34,7 @@ import java.util.List;
  *          ↓
  *     ParseTree (AST)
  *          ↓
- *     DiscoveryPass.visit()  ← 当前
+ *     DiscoveringPass.visit()  ← 当前
  *          ↓
  *     Node 树（Model 对象）
  *          ↓
@@ -63,9 +64,9 @@ import java.util.List;
  *   <li>位置信息：每个节点都记录 Range 用于错误定位</li>
  * </ul>
  */
-public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
+public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
 
-    public DiscoveryPass(java.nio.file.Path sourceFile) {
+    public DiscoveringPass(java.nio.file.Path sourceFile) {
         super(sourceFile);
     }
 
@@ -331,7 +332,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
     /**
      * 解析枚举文件。
      * <p>
-     * G4 语法：enumFile : ENUM Identifier enumBody
+     * G4 语法：enum_ : ENUM Identifier enumBody
      * enumBody : LBRACKET enumValueList? RBRACKET
      */
     @Override
@@ -527,7 +528,6 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
                         hasDescription = true;
                     }
                     // delegates: UserService.getUser
-                    // TODO: 修复引用
                     if (prop.delegatesProperty() != null) {
                         if (!hasDelegates) {
                             delegates = parseDelegates(prop.delegatesProperty().delegateReference());
@@ -648,7 +648,6 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
      * </ul>
      * <p>
      * G4 语法：callReference : Identifier DOT Identifier (DOT Identifier)?
-     * TODO: 修复引用
      */
     private CallReference parseCallReference(FlowaidDSLParser.CallReferenceContext ctx) {
         Range range = createRange(ctx);
@@ -658,7 +657,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
             // 两段式：file.method
             String fileText = identifiers.get(0).getText();
             String methodText = identifiers.get(1).getText();
-            Reference<ServiceFile> fileRef = createSingleReference(fileText, identifiers.get(0), ServiceFile.class);
+            Reference<FlowaidFile> fileRef = createSingleReference(fileText, identifiers.get(0), FlowaidFile.class);
             Reference<MethodDeclaration> methodRef = createSingleReference(methodText, identifiers.get(1), MethodDeclaration.class);
             return new CallReference(null, fileRef, methodRef, range, sourceFile);
         } else if (identifiers.size() == 3) {
@@ -667,7 +666,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
             String fileText = identifiers.get(1).getText();
             String methodText = identifiers.get(2).getText();
             Reference<ModuleFile> moduleRef = createSingleReference(moduleText, identifiers.get(0), ModuleFile.class);
-            Reference<ServiceFile> fileRef = createSingleReference(fileText, identifiers.get(1), ServiceFile.class);
+            Reference<FlowaidFile> fileRef = createSingleReference(fileText, identifiers.get(1), FlowaidFile.class);
             Reference<MethodDeclaration> methodRef = createSingleReference(methodText, identifiers.get(2), MethodDeclaration.class);
             return new CallReference(moduleRef, fileRef, methodRef, range, sourceFile);
         }
@@ -680,7 +679,6 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
      * <p>
      * G4 语法：delegateReference : Identifier DOT Identifier
      * 形式：service.method（如 UserService.getUser）
-     * TODO: 修复引用
      */
     private Delegates parseDelegates(FlowaidDSLParser.DelegateReferenceContext ctx) {
         Range range = createRange(ctx);

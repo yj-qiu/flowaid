@@ -29,15 +29,13 @@ import java.util.Optional;
  */
 public class ServiceFile extends FlowaidFile {
 
-    private final String identifier;
     private final Reference<ServiceFile> extends_;
     private final Description description;
     private final List<MethodDeclaration> methods;
 
     public ServiceFile(String identifier, Reference<ServiceFile> extends_, Description description,
                        List<MethodDeclaration> methods, Range range, Path filePath) {
-        super(range, filePath);
-        this.identifier = identifier;
+        super(identifier, range, filePath);
         this.extends_ = extends_;
         this.description = description;
         this.methods = List.copyOf(methods);
@@ -50,11 +48,6 @@ public class ServiceFile extends FlowaidFile {
         if (description != null) children.add(description);
         children.addAll(methods);
         return children;
-    }
-
-    /** 服务名称 */
-    public String identifier() {
-        return identifier;
     }
 
     /** 父服务引用（extends） */

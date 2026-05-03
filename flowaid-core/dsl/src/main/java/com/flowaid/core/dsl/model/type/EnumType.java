@@ -24,7 +24,7 @@ public class EnumType extends Type {
 
     private final String identifier;
     private final Reference<EnumFile> reference;
-    private final List<String> inlineValues; // TODO: 修复默认值引用
+    private final List<String> inlineValues;
 
     public EnumType(String identifier, Range range, Path filePath) {
         super(range, filePath);
