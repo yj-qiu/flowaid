@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * HTTP 路径。
- *
+ * </br>
  * DSL 示例：
  * <pre>
  * /users/:id/orders/:orderId
@@ -33,5 +33,18 @@ public class Path extends Node {
     /** 路径段列表 */
     public List<PathSegment> segments() {
         return segments;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (PathSegment segment : segments) {
+            if (segment.isVariable()) {
+                sb.append("/{").append(segment.value()).append("}");
+            } else {
+                sb.append("/").append(segment.value());
+            }
+        }
+        return sb.toString();
     }
 }

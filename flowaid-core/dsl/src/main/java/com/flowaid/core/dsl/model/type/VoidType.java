@@ -6,7 +6,7 @@ import java.nio.file.Path;
 
 /**
  * void 类型。
- *
+ * </br>
  * 用于表示方法没有返回值。
  */
 public class VoidType extends Type {

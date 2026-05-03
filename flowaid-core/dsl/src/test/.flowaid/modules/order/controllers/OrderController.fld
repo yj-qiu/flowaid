@@ -40,7 +40,7 @@ controller OrderController {
 
     endpoint GET /list(
         @RequestParam customerId: String = "",
-        @RequestParam status: OrderStatus = PENDING,
+        @RequestParam status: OrderStatus = OrderStatus.PENDING,
         @RequestParam page: Integer = 1,
         @RequestParam size: Integer = 10
     ): List<Order> {

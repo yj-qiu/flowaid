@@ -15,12 +15,12 @@ import java.util.List;
  * DSL 示例：
  * <pre>
  * controller OrderController {
- *     "订单控制器"
- *     basePath: /api/v1/orders
+ *     description: "订单控制器";
+ *     basePath: /api/v1/orders;
  *
- *     endpoint GET /:id : Order
- *     endpoint POST / : Order
- *     endpoint PUT /:id/status : void
+ *     endpoint GET /:id : Order;
+ *     endpoint POST / : Order {}
+ *     endpoint PUT /:id/status : void;
  * }
  * </pre>
  */

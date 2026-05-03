@@ -10,7 +10,7 @@ import java.util.Optional;
 
 /**
  * HTTP 端点声明。
- *
+ * </br>
  * DSL 示例：
  * <pre>
  * endpoint GET /users/:id : User{}
@@ -78,5 +78,10 @@ public class EndpointDeclaration extends Node {
     /** 委托的服务方法 */
     public Optional<Delegates> delegates() {
         return Optional.ofNullable(delegates);
+    }
+
+    /** 端点标识符：HTTP方法_路径 */
+    public String identifier() {
+        return httpMethod + "_" + path;
     }
 }

@@ -41,4 +41,14 @@ service UserService extends BaseService {
         description: "批量导出用户";
         business: "||查询符合条件的用户||，||转换为导出格式||";
     }
+
+    method checkRefund(orderId: Long): Boolean {
+        description: "检查退款资格";
+        business: "||验证订单状态||，||检查退款期限||";
+    }
+
+    method refundNotify(orderId: Long, status: String): Boolean {
+        description: "退款通知回调";
+        business: "||更新订单退款状态||，||发送通知给用户||";
+    }
 }

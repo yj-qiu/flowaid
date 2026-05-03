@@ -46,6 +46,13 @@ public class EntityType extends Type {
         this.identifier = reference.rawText();
         this.reference = reference;
         this.inlineFields = List.of();
+}
+
+    public EntityType(List<FieldDeclaration> inlineFields, Range range, Path filePath) {
+        super(range, filePath);
+        this.identifier = null;
+        this.reference = null;
+        this.inlineFields = List.copyOf(inlineFields);
     }
 
     @Override

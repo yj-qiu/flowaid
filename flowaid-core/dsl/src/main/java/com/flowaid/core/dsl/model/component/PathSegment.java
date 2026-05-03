@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * HTTP 路径段。
- *
+ * </br>
  * 分为普通路径段和变量路径段：
  * <ul>
  *   <li>普通路径段：如 "users", "orders"</li>
@@ -18,7 +18,7 @@ import java.util.List;
  *
  * DSL 示例：
  * <pre>
- * /users/:id/orders/:orderId
+ * /users/{id}/orders/{orderId}
  *        ^^^          ^^^^
  *        变量段        变量段
  * </pre>
@@ -44,7 +44,7 @@ public class PathSegment extends Node {
         return value;
     }
 
-    /** 是否为路径变量（如 :id） */
+    /** 是否为路径变量（如 {id}） */
     public boolean isVariable() {
         return isVariable;
     }

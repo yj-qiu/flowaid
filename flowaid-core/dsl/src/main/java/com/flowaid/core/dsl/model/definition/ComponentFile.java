@@ -43,6 +43,7 @@ public class ComponentFile extends FlowaidFile {
     @Override
     public List<Node> children() {
         List<Node> children = new ArrayList<>();
+        if (extends_ != null) children.add(extends_);
         if (description != null) children.add(description);
         children.addAll(methods);
         return children;

@@ -1,11 +1,11 @@
 package com.flowaid.core.dsl.resolver;
 
 import com.flowaid.core.dsl.antlr4.FlowaidDSLParser;
-import com.flowaid.core.dsl.model.definition.*;
 import com.flowaid.core.dsl.model.component.*;
-import com.flowaid.core.dsl.model.type.*;
-import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.core.Range;
+import com.flowaid.core.dsl.model.core.Reference;
+import com.flowaid.core.dsl.model.definition.*;
+import com.flowaid.core.dsl.model.type.*;
 import org.antlr.v4.runtime.tree.TerminalNode;
 
 import java.util.ArrayList;
@@ -71,7 +71,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 入口方法：根据文件类型分发到对应的 visit 方法。
-     *
+     * <br>
      * G4 语法：flowaidFile : moduleFile | serviceFile | entityFile | ...
      */
     @Override
@@ -95,16 +95,18 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析模块文件。
-     *
+     * <br>
      * G4 语法：moduleFile : MODULE Identifier LBRACE moduleBody? RBRACE
-     *
+     * <br>
      * moduleBody 包含：
-     * - description: 描述
-     * - services: [ Service1, Service2, ... ]
-     * - controllers: [ Controller1, ... ]
-     * - entities: [ Entity1, ... ]
-     * - utils: [ Util1, ... ]
-     * - components: [ Component1, ... ]
+     * <ul>
+     *   <li>description: 描述</li>
+     *   <li>services: [ Service1, Service2, ... ]</li>
+     *   <li>controllers: [ Controller1, ... ]</li>
+     *   <li>entities: [ Entity1, ... ]</li>
+     *   <li>utils: [ Util1, ... ]</li>
+     *   <li>components: [ Component1, ... ]</li>
+     * </ul>
      */
     @Override
     public ModuleFile visitModuleFile(FlowaidDSLParser.ModuleFileContext ctx) {
@@ -114,8 +116,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
         Description description = null;
         List<Reference<ServiceFile>> services = new ArrayList<>();
         List<Reference<ControllerFile>> controllers = new ArrayList<>();
-        List<Reference<EntityFile>> entities = new ArrayList<>();
-        List<Reference<EnumFile>> enums = new ArrayList<>();
+        List<Reference<FlowaidFile>> entities = new ArrayList<>();
         List<Reference<UtilFile>> utils = new ArrayList<>();
         List<Reference<ComponentFile>> components = new ArrayList<>();
 
@@ -141,7 +142,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
                 if (prop.SERVICES() != null && prop.identifierList() != null) {
                     if (!hasServices) {
                         for (var id : prop.identifierList().Identifier()) {
-                            Reference<ServiceFile> ref = createSingleReference(id.getText(), id);
+                            Reference<ServiceFile> ref = createSingleReference(id.getText(), id, ServiceFile.class);
                             services.add(ref);
                         }
                     }
@@ -153,7 +154,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
                 if (prop.CONTROLLERS() != null && prop.identifierList() != null) {
                     if (!hasControllers) {
                         for (var id : prop.identifierList().Identifier()) {
-                            Reference<ControllerFile> ref = createSingleReference(id.getText(), id);
+                            Reference<ControllerFile> ref = createSingleReference(id.getText(), id, ControllerFile.class);
                             controllers.add(ref);
                         }
                     }
@@ -165,7 +166,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
                 if (prop.ENTITIES() != null && prop.identifierList() != null) {
                     if (!hasEntities) {
                         for (var id : prop.identifierList().Identifier()) {
-                            Reference<EntityFile> ref = createSingleReference(id.getText(), id);
+                            Reference<FlowaidFile> ref = createSingleReference(id.getText(), id, FlowaidFile.class);
                             entities.add(ref);
                         }
                     }
@@ -177,7 +178,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
                 if (prop.UTILS() != null && prop.identifierList() != null) {
                     if (!hasUtils) {
                         for (var id : prop.identifierList().Identifier()) {
-                            Reference<UtilFile> ref = createSingleReference(id.getText(), id);
+                            Reference<UtilFile> ref = createSingleReference(id.getText(), id, UtilFile.class);
                             utils.add(ref);
                         }
                     }
@@ -189,7 +190,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
                 if (prop.COMPONENTS() != null && prop.identifierList() != null) {
                     if (!hasComponents) {
                         for (var id : prop.identifierList().Identifier()) {
-                            Reference<ComponentFile> ref = createSingleReference(id.getText(), id);
+                            Reference<ComponentFile> ref = createSingleReference(id.getText(), id, ComponentFile.class);
                             components.add(ref);
                         }
                     }
@@ -199,17 +200,19 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
             }
         }
 
-        return new ModuleFile(identifier, description, services, controllers, entities, enums, utils, components, range, sourceFile);
+        return new ModuleFile(identifier, description, services, controllers, entities, utils, components, range, sourceFile);
     }
 
     /**
      * 解析服务文件。
-     *
+     * </br>
      * G4 语法：serviceFile : SERVICE Identifier (EXTENDS Identifier)? LBRACE serviceBody RBRACE
-     *
+     * </br>
      * serviceBody 包含：
-     * - description: "服务描述"
-     * - method 方法列表
+     * <ul>
+     *  <li>description: "服务描述"</li>
+     *  <li>method 方法列表</li>
+     * </ul>
      */
     @Override
     public ServiceFile visitServiceFile(FlowaidDSLParser.ServiceFileContext ctx) {
@@ -220,7 +223,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
         Reference<ServiceFile> extends_ = null;
         if (ctx.EXTENDS() != null && ctx.Identifier().size() > 1) {
             String extendsText = ctx.Identifier(1).getText();
-            extends_ = createSingleReference(extendsText, ctx.Identifier(1));
+            extends_ = createSingleReference(extendsText, ctx.Identifier(1), ServiceFile.class);
         }
 
         Description description = null;
@@ -228,7 +231,10 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
         var body = ctx.serviceBody();
         if (body != null) {
             if (body.serviceProperty() != null) {
-                description = createDescription(body.serviceProperty());
+                description = createDescription(body.serviceProperty()
+                        .servicePropertyContent()
+                        .descriptionProperty()
+                );
             }
             if (body.methodDeclaration() != null) {
                 for (var method : body.methodDeclaration()) {
@@ -242,13 +248,15 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析控制器文件。
-     *
+     * <p>
      * G4 语法：controllerFile : CONTROLLER Identifier LBRACE controllerBody? RBRACE
-     *
+     * <p>
      * controllerBody 包含：
-     * - description: "描述"
-     * - basePath: /api/v1
-     * - endpoint 端点列表
+     * <ul>
+     *   <li>description: "描述"</li>
+     *   <li>basePath: /api/v1</li>
+     *   <li>endpoint 端点列表</li>
+     * </ul>
      */
     @Override
     public ControllerFile visitControllerFile(FlowaidDSLParser.ControllerFileContext ctx) {
@@ -294,9 +302,9 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析实体文件。
-     *
+     * <p>
      * G4 语法：entityFile : ENTITY Identifier (EXTENDS Identifier)? entityBody
-     *
+     * <p>
      * entityBody : LBRACE fieldDeclarationList? RBRACE
      */
     @Override
@@ -308,7 +316,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
         Reference<EntityFile> extends_ = null;
         if (ctx.EXTENDS() != null && ctx.Identifier().size() > 1) {
             String extendsText = ctx.Identifier(1).getText();
-            extends_ = createSingleReference(extendsText, ctx.Identifier(1));
+            extends_ = createSingleReference(extendsText, ctx.Identifier(1), EntityFile.class);
         }
 
         List<FieldDeclaration> entityBody = new ArrayList<>();
@@ -322,7 +330,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析枚举文件。
-     *
+     * <p>
      * G4 语法：enumFile : ENUM Identifier enumBody
      * enumBody : LBRACKET enumValueList? RBRACKET
      */
@@ -344,7 +352,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析工具文件。
-     *
+     * <p>
      * G4 语法：utilFile : UTIL Identifier (EXTENDS Identifier)? LBRACE utilBody RBRACE
      */
     @Override
@@ -356,7 +364,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
         Reference<UtilFile> extends_ = null;
         if (ctx.EXTENDS() != null && ctx.Identifier().size() > 1) {
             String extendsText = ctx.Identifier(1).getText();
-            extends_ = createSingleReference(extendsText, ctx.Identifier(1));
+            extends_ = createSingleReference(extendsText, ctx.Identifier(1), UtilFile.class);
         }
 
         Description description = null;
@@ -364,7 +372,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
         var body = ctx.utilBody();
         if (body != null) {
             if (body.utilProperty() != null) {
-                description = createDescription(body.utilProperty());
+                description = createDescription(body.utilProperty().utilPropertyContent().descriptionProperty());
             }
             if (body.methodDeclaration() != null) {
                 for (var method : body.methodDeclaration()) {
@@ -378,7 +386,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析组件文件。
-     *
+     * <p>
      * G4 语法：componentFile : COMPONENT Identifier (EXTENDS Identifier)? LBRACE componentBody RBRACE
      */
     @Override
@@ -390,7 +398,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
         Reference<ComponentFile> extends_ = null;
         if (ctx.EXTENDS() != null && ctx.Identifier().size() > 1) {
             String extendsText = ctx.Identifier(1).getText();
-            extends_ = createSingleReference(extendsText, ctx.Identifier(1));
+            extends_ = createSingleReference(extendsText, ctx.Identifier(1), ComponentFile.class);
         }
 
         Description description = null;
@@ -398,7 +406,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
         var body = ctx.componentBody();
         if (body != null) {
             if (body.componentProperty() != null) {
-                description = createDescription(body.componentProperty());
+                description = createDescription(body.componentProperty().componentPropertyContent().descriptionProperty());
             }
             if (body.methodDeclaration() != null) {
                 for (var method : body.methodDeclaration()) {
@@ -414,12 +422,13 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析方法声明。
-     *
-     * G4 语法：methodDeclaration : METHOD Identifier LPAREN parameterList? RPAREN COLON returnType (methodBlock | SEMICOLON)
-     *
-     * methodBlock : LBRACE methodBody? RBRACE
-     * methodBody : methodProperty (SEMICOLON methodProperty)* SEMICOLON?
+     * <p>
+     * G4 语法：</br>
+     * methodDeclaration : METHOD Identifier LPAREN parameterList? RPAREN COLON returnType (methodBlock | SEMICOLON) </br>
+     * methodBlock : LBRACE methodBody? RBRACE </br>
+     * methodBody : methodProperty (SEMICOLON methodProperty)* SEMICOLON? </br>
      * methodProperty : descriptionProperty | businessProperty | callsProperty
+     * <p>
      */
     private MethodDeclaration parseMethodDeclaration(FlowaidDSLParser.MethodDeclarationContext ctx) {
         String identifier = ctx.Identifier().getText();
@@ -482,7 +491,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析端点声明。
-     *
+     * <p>
      * G4 语法：endpointDeclaration : ENDPOINT HTTP_METHOD path LPAREN parameterList? RPAREN COLON returnType (endpointBlock | SEMICOLON)
      */
     private EndpointDeclaration parseEndpointDeclaration(FlowaidDSLParser.EndpointDeclarationContext ctx) {
@@ -518,6 +527,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
                         hasDescription = true;
                     }
                     // delegates: UserService.getUser
+                    // TODO: 修复引用
                     if (prop.delegatesProperty() != null) {
                         if (!hasDelegates) {
                             delegates = parseDelegates(prop.delegatesProperty().delegateReference());
@@ -534,7 +544,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析参数列表。
-     *
+     * <p>
      * G4 语法：parameterList : parameter (COMMA parameter)* COMMA?
      * parameter : parameterAnnotation? Identifier COLON parameterType (ASSIGN literal)?
      */
@@ -553,7 +563,20 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
             // 参数默认值，如 name: String = "default"
             Literal defaultValue = null;
             if (param.ASSIGN() != null && param.literal() != null) {
-                defaultValue = new Literal(param.literal().getText(), createRange(param.literal()), sourceFile);
+                String text = null;
+                Reference<EnumFile> enumFileRef = null;
+                if (param.literal().enumReference() != null) {
+                    FlowaidDSLParser.EnumReferenceContext enumRef = param.literal().enumReference();
+                    text = enumRef.Identifier(1).getText();
+                    enumFileRef = createSingleReference(
+                            enumRef.Identifier(0).getText(),
+                            enumRef.Identifier(0),
+                            EnumFile.class
+                    );
+                } else {
+                    text = param.literal().getText();
+                }
+                defaultValue = new Literal(enumFileRef, text, createRange(param.literal()), sourceFile);
             }
 
             Parameter p = new Parameter(parameterAnnotation, identifier, parameterType, defaultValue, createRange(param), sourceFile);
@@ -564,7 +587,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析字段声明列表。
-     *
+     * <p>
      * G4 语法：fieldDeclarationList : (fieldDeclaration SEMICOLON)+
      * fieldDeclaration : Identifier COLON fieldType (ASSIGN literal)?
      */
@@ -577,7 +600,20 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
             // 字段默认值
             Literal defaultValue = null;
             if (field.ASSIGN() != null && field.literal() != null) {
-                defaultValue = new Literal(field.literal().getText(), createRange(field.literal()), sourceFile);
+                String text = null;
+                Reference<EnumFile> enumFileRef = null;
+                if (field.literal().enumReference() != null) {
+                    FlowaidDSLParser.EnumReferenceContext enumRef = field.literal().enumReference();
+                    text = enumRef.Identifier(1).getText();
+                    enumFileRef = createSingleReference(
+                            enumRef.Identifier(0).getText(),
+                            enumRef.Identifier(0),
+                            EnumFile.class
+                    );
+                } else {
+                    text = field.literal().getText();
+                }
+                defaultValue = new Literal(enumFileRef, text, createRange(field.literal()), sourceFile);
             }
 
             FieldDeclaration fd = new FieldDeclaration(identifier, fieldType, defaultValue, createRange(field), sourceFile);
@@ -590,7 +626,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析方法调用引用列表。
-     *
+     * <p>
      * G4 语法：callsProperty : CALLS COLON LBRACKET callReferenceList? RBRACKET
      */
     private List<CallReference> parseCallReferenceList(FlowaidDSLParser.CallReferenceListContext ctx) {
@@ -604,14 +640,15 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析单个方法调用引用。
-     *
+     * <p>
      * 支持两种形式：
      * <ul>
      *   <li>两段式：file.method（如 UserService.getUser）</li>
      *   <li>三段式：module.file.method（如 order.UserService.getUser）</li>
      * </ul>
-     *
+     * <p>
      * G4 语法：callReference : Identifier DOT Identifier (DOT Identifier)?
+     * TODO: 修复引用
      */
     private CallReference parseCallReference(FlowaidDSLParser.CallReferenceContext ctx) {
         Range range = createRange(ctx);
@@ -621,16 +658,18 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
             // 两段式：file.method
             String fileText = identifiers.get(0).getText();
             String methodText = identifiers.get(1).getText();
-            Reference<ServiceFile> fileRef = createSingleReference(fileText, identifiers.get(0));
-            return new CallReference(null, fileRef, methodText, range, sourceFile);
+            Reference<ServiceFile> fileRef = createSingleReference(fileText, identifiers.get(0), ServiceFile.class);
+            Reference<MethodDeclaration> methodRef = createSingleReference(methodText, identifiers.get(1), MethodDeclaration.class);
+            return new CallReference(null, fileRef, methodRef, range, sourceFile);
         } else if (identifiers.size() == 3) {
             // 三段式：module.file.method
             String moduleText = identifiers.get(0).getText();
             String fileText = identifiers.get(1).getText();
             String methodText = identifiers.get(2).getText();
-            Reference<ModuleFile> moduleRef = createSingleReference(moduleText, identifiers.get(0));
-            Reference<ServiceFile> fileRef = createSingleReference(fileText, identifiers.get(1));
-            return new CallReference(moduleRef, fileRef, methodText, range, sourceFile);
+            Reference<ModuleFile> moduleRef = createSingleReference(moduleText, identifiers.get(0), ModuleFile.class);
+            Reference<ServiceFile> fileRef = createSingleReference(fileText, identifiers.get(1), ServiceFile.class);
+            Reference<MethodDeclaration> methodRef = createSingleReference(methodText, identifiers.get(2), MethodDeclaration.class);
+            return new CallReference(moduleRef, fileRef, methodRef, range, sourceFile);
         }
 
         throw new IllegalStateException("Invalid call reference at " + ctx.getStart().getLine());
@@ -638,27 +677,31 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析委托引用。
-     *
+     * <p>
      * G4 语法：delegateReference : Identifier DOT Identifier
      * 形式：service.method（如 UserService.getUser）
+     * TODO: 修复引用
      */
     private Delegates parseDelegates(FlowaidDSLParser.DelegateReferenceContext ctx) {
         Range range = createRange(ctx);
         String serviceText = ctx.Identifier(0).getText();
         String methodText = ctx.Identifier(1).getText();
-        Reference<ServiceFile> serviceRef = createSingleReference(serviceText, ctx.Identifier(0));
-        return new Delegates(serviceRef, methodText, range, sourceFile);
+        Reference<ServiceFile> serviceRef = createSingleReference(serviceText, ctx.Identifier(0), ServiceFile.class);
+        Reference<MethodDeclaration> methodRef = createSingleReference(methodText, ctx.Identifier(1), MethodDeclaration.class);
+        return new Delegates(serviceRef, methodRef, range, sourceFile);
     }
 
     /**
      * 解析 HTTP 路径。
-     *
+     * <p>
      * G4 语法：path : SLASH (Identifier | pathSegment) (SLASH (Identifier | pathSegment))*
      * pathSegment : LBRACE Identifier RBRACE
-     *
+     * <p>
      * 示例：/users/:id/orders/:orderId
-     * - "users" → 普通路径段
-     * - ":id" → 路径变量段（isVariable = true）
+     * <ul>
+     *   <li>"users" → 普通路径段</li>
+     *   <li>":id" → 路径变量段（isVariable = true）</li>
+     * </ul>
      */
     private Path parsePath(FlowaidDSLParser.PathContext ctx) {
         List<PathSegment> segments = new ArrayList<>();
@@ -685,26 +728,11 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
         return new Description(text, createRange(ctx), sourceFile);
     }
 
-    private Description createDescription(FlowaidDSLParser.UtilPropertyContext ctx) {
-        String text = ctx.getText();
-        return new Description(text, createRange(ctx), sourceFile);
-    }
-
-    private Description createDescription(FlowaidDSLParser.ComponentPropertyContext ctx) {
-        String text = ctx.getText();
-        return new Description(text, createRange(ctx), sourceFile);
-    }
-
-    private Description createDescription(FlowaidDSLParser.ServicePropertyContext ctx) {
-        String text = ctx.getText();
-        return new Description(text, createRange(ctx), sourceFile);
-    }
-
     // ============================== 类型系统解析 ==============================
 
     /**
      * 解析通用类型（用于字段类型）。
-     *
+     * <p>
      * G4 语法：type : primitiveType | entityType | enumType | genericType
      */
     private Type parseType(FlowaidDSLParser.TypeContext ctx) {
@@ -721,7 +749,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析参数类型。
-     *
+     * <p>
      * G4 语法：parameterType : primitiveType | entityType | enumType | listSetGeneric | mapGeneric
      */
     private Type parseParameterType(FlowaidDSLParser.ParameterTypeContext ctx) {
@@ -740,7 +768,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析返回类型。
-     *
+     * <p>
      * G4 语法：returnType : primitiveType | entityType | enumType | listSetGeneric | mapGeneric | VOID
      */
     private Type parseReturnType(FlowaidDSLParser.ReturnTypeContext ctx) {
@@ -761,7 +789,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析字段类型。
-     *
+     * <p>
      * G4 语法：fieldType : primitiveType | entityType | enumType | genericType
      */
     private Type parseFieldType(FlowaidDSLParser.FieldTypeContext ctx) {
@@ -778,7 +806,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析基础类型。
-     *
+     * <p>
      * G4 语法：primitiveType : TSTRING | TLONG | TINTEGER | ...
      */
     private PrimitiveType parsePrimitiveType(FlowaidDSLParser.PrimitiveTypeContext ctx) {
@@ -788,9 +816,9 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析实体类型。
-     *
+     * <p>
      * G4 语法：entityType : Identifier entityBody | entityBody | Identifier
-     *
+     * <p>
      * 三种形式：
      * <ol>
      *   <li>具名内联：UserEntity { name: String }</li>
@@ -814,15 +842,15 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
         // 具名内联：UserEntity { name: String }
         if (identifier != null && !fieldDeclarationList.isEmpty()) {
-            return new InlineNamedEntity(identifier, fieldDeclarationList, createRange(ctx), sourceFile);
+            return new EntityType(identifier, fieldDeclarationList, createRange(ctx), sourceFile);
         }
         // 匿名内联：{ name: String }
         else if (!fieldDeclarationList.isEmpty()) {
-            return new AnonymousEntity(fieldDeclarationList, createRange(ctx), sourceFile);
+            return new EntityType(fieldDeclarationList, createRange(ctx), sourceFile);
         }
         // 类型引用：User（后续 LinkingPass 解析）
         else if (identifier != null) {
-            return new UnresolvedTypeName(identifier, createRange(ctx), sourceFile);
+            return new EntityType(createSingleReference(identifier, ctx, EntityFile.class), createRange(ctx), sourceFile);
         }
 
         throw new IllegalStateException("Invalid entity type at " + ctx.getStart().getLine());
@@ -830,9 +858,9 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析枚举类型。
-     *
+     * <p>
      * G4 语法：enumType : Identifier enumBody | enumBody | Identifier
-     *
+     * <p>
      * 三种形式：
      * <ol>
      *   <li>具名内联：Status [ ACTIVE, INACTIVE ]</li>
@@ -858,15 +886,15 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
         // 具名内联：Status [ ACTIVE, INACTIVE ]
         if (identifier != null && !enumValueList.isEmpty()) {
-            return new InlineNamedEnum(identifier, enumValueList, createRange(ctx), sourceFile);
+            return new EnumType(identifier, enumValueList, createRange(ctx), sourceFile);
         }
         // 匿名内联：[ ACTIVE, INACTIVE ]
         else if (!enumValueList.isEmpty()) {
-            return new AnonymousEnum(enumValueList, createRange(ctx), sourceFile);
+            return new EnumType(enumValueList, createRange(ctx), sourceFile);
         }
         // 类型引用：OrderStatus（后续 LinkingPass 解析）
         else if (identifier != null) {
-            return new UnresolvedTypeName(identifier, createRange(ctx), sourceFile);
+            return new EnumType(createSingleReference(identifier, ctx, EnumFile.class), createRange(ctx), sourceFile);
         }
 
         throw new IllegalStateException("Invalid enum type at " + ctx.getStart().getLine());
@@ -874,7 +902,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析泛型类型。
-     *
+     * <p>
      * G4 语法：genericType : listSetGeneric | mapGeneric | wildcard
      */
     private Type parseGenericType(FlowaidDSLParser.GenericTypeContext ctx) {
@@ -889,7 +917,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析 List 或 Set 类型。
-     *
+     * <p>
      * G4 语法：listSetGeneric : (LIST | SET) LT typeArgument GT
      * 示例：List&lt;User&gt;, Set&lt;Integer&gt;
      */
@@ -901,7 +929,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析 Map 类型。
-     *
+     * <p>
      * G4 语法：mapGeneric : MAP LT typeArgument COMMA typeArgument GT
      * 示例：Map&lt;String, User&gt;
      */
@@ -913,7 +941,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析通配符类型。
-     *
+     * <p>
      * G4 语法：wildcard : QUESTION (EXTENDS | SUPER)? type
      * 示例：? extends Number, ? super Integer
      */
@@ -935,7 +963,7 @@ public class DiscoveryPass extends BaseDiscoveryPass<FlowaidFile> {
 
     /**
      * 解析类型参数。
-     *
+     * <p>
      * G4 语法：typeArgument : type | wildcard
      */
     private Type parseTypeArgument(FlowaidDSLParser.TypeArgumentContext ctx) {

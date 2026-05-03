@@ -39,7 +39,10 @@ public class EntityFile extends FlowaidFile {
 
     @Override
     public List<Node> children() {
-        return new ArrayList<>(entityBody);
+        List<Node> children = new ArrayList<>();
+        if (extends_ != null) children.add(extends_);
+        children.addAll(entityBody);
+        return children;
     }
 
     /** 实体名称 */

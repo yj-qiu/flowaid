@@ -1,30 +1,32 @@
 package com.flowaid.core.dsl.resolver;
 
 import com.flowaid.core.dsl.model.context.ModuleContext;
-import com.flowaid.core.dsl.model.context.SymbolTable;
-import com.flowaid.core.dsl.model.definition.*;
 import com.flowaid.core.dsl.model.core.Node;
-import com.flowaid.core.dsl.model.core.Reference;
-
-import java.nio.file.Path;
+import com.flowaid.core.dsl.model.definition.*;
 
 /**
  * 索引构建 Pass（第二阶段）。
- *
+ * <p>
  * 3-Pass Pipeline：
- * 1. Discovery Pass - Visitor 遍历 AST，创建节点树
- * 2. Indexing Pass（当前）- 遍历节点树，将定义注册到 ModuleContext 符号表
- * 3. Linking Pass - 遍历节点树，解析 Reference，建立连接
- *
+ * <ol>
+ *   <li>Discovery Pass - Visitor 遍历 AST，创建节点树</li>
+ *   <li>Indexing Pass（当前）- 遍历节点树，将定义注册到 ModuleContext 符号表</li>
+ *   <li>Linking Pass - 遍历节点树，解析 Reference，建立连接</li>
+ * </ol>
+ * <p>
  * 职责：
- * - 遍历整个节点树
- * - 识别文件级定义（Module, Service, Controller, Entity, Enum, Util, Component）
- * - 将定义注册到 ModuleContext 的对应映射中
- * - 将 module 内部的定义注册到 module 子作用域
- *
+ * <ul>
+ *   <li>遍历整个节点树</li>
+ *   <li>识别文件级定义（Module, Service, Controller, Entity, Enum, Util, Component）</li>
+ *   <li>将定义注册到 ModuleContext 的对应映射中</li>
+ *   <li>将 module 内部的定义注册到 module 子作用域</li>
+ * </ul>
+ * <p>
  * 设计原则：
- * - 非中断式：即使某个节点处理失败，也继续遍历整棵树
- * - 树遍历：通过 Node.children() 递归遍历
+ * <ul>
+ *   <li>非中断式：即使某个节点处理失败，也继续遍历整棵树</li>
+ *   <li>树遍历：通过 Node.children() 递归遍历</li>
+ * </ul>
  */
 public class IndexingPass {
 
@@ -35,111 +37,105 @@ public class IndexingPass {
     }
 
     /**
-     * 索引节点及其子树
+     * 索引节点
+     *
+     * @param node       节点
+     * @param moduleName 模块名称（由父目录确定）
      */
-    public void index(Node node) {
+    public void index(Node node, String moduleName) {
         if (node == null) return;
 
         if (node instanceof ModuleFile module) {
-            indexModule(module);
-            return;
+            indexModule(module, moduleName);
         } else if (node instanceof ServiceFile service) {
-            indexService(service);
+            indexService(service, moduleName);
         } else if (node instanceof ControllerFile controller) {
-            indexController(controller);
+            indexController(controller, moduleName);
         } else if (node instanceof EntityFile entity) {
-            indexEntity(entity);
+            indexEntity(entity, moduleName);
         } else if (node instanceof EnumFile enumFile) {
-            indexEnum(enumFile);
+            indexEnum(enumFile, moduleName);
         } else if (node instanceof UtilFile util) {
-            indexUtil(util);
+            indexUtil(util, moduleName);
         } else if (node instanceof ComponentFile component) {
-            indexComponent(component);
-        }
-
-        for (Node child : node.children()) {
-            index(child);
+            indexComponent(component, moduleName);
         }
     }
 
-    private void indexModule(ModuleFile module) {
+    private void indexModule(ModuleFile module, String moduleName) {
         context.addModule(module);
-        String moduleName = module.identifier();
-        SymbolTable moduleScope = context.getGlobalSymbols().getChildScope(moduleName).orElse(null);
 
-        for (Reference<ServiceFile> ref : module.services()) {
-            context.getService(ref.rawText()).ifPresent(service -> {
-                if (moduleScope != null) {
-                    moduleScope.define(service.identifier(), service);
-                }
-            });
-        }
-        for (Reference<ControllerFile> ref : module.controllers()) {
-            context.getController(ref.rawText()).ifPresent(controller -> {
-                if (moduleScope != null) {
-                    moduleScope.define(controller.identifier(), controller);
-                }
-            });
-        }
-        for (Reference<EntityFile> ref : module.entities()) {
-            context.getEntity(ref.rawText()).ifPresent(entity -> {
-                if (moduleScope != null) {
-                    moduleScope.define(entity.identifier(), entity);
-                }
-            });
-        }
-        for (Reference<EnumFile> ref : module.enums()) {
-            context.getEnum(ref.rawText()).ifPresent(enumFile -> {
-                if (moduleScope != null) {
-                    moduleScope.define(enumFile.identifier(), enumFile);
-                }
-            });
-        }
-        for (Reference<UtilFile> ref : module.utils()) {
-            context.getUtil(ref.rawText()).ifPresent(util -> {
-                if (moduleScope != null) {
-                    moduleScope.define(util.identifier(), util);
-                }
-            });
-        }
-        for (Reference<ComponentFile> ref : module.components()) {
-            context.getComponent(ref.rawText()).ifPresent(component -> {
-                if (moduleScope != null) {
-                    moduleScope.define(component.identifier(), component);
-                }
-            });
-        }
-
-        for (Node child : module.children()) {
-            index(child);
-        }
+//        for (Node child : module.children()) {
+//            index(child, moduleName);
+//        }
     }
 
-    private void indexService(ServiceFile service) {
-        context.addService(service);
+    private void indexService(ServiceFile service, String moduleName) {
+        context.addService(service, moduleName);
+
+        String scopeKey = service.identifier();
+        context.getGlobalSymbols().getChildScope(moduleName)
+                .flatMap(moduleScope -> moduleScope.getChildScope(scopeKey))
+                .ifPresent(serviceScope -> {
+                    for (var method : service.methods()) {
+                        serviceScope.define(method.identifier(), method);
+                    }
+                });
     }
 
-    private void indexController(ControllerFile controller) {
-        context.addController(controller);
+    private void indexController(ControllerFile controller, String moduleName) {
+        context.addController(controller, moduleName);
+
+        String scopeKey = controller.identifier();
+        context.getGlobalSymbols().getChildScope(moduleName)
+                .flatMap(moduleScope -> moduleScope.getChildScope(scopeKey))
+                .ifPresent(controllerScope -> {
+                    for (var endpoint : controller.endpoints()) {
+                        controllerScope.define(endpoint.identifier(), endpoint);
+                    }
+                });
     }
 
-    private void indexEntity(EntityFile entity) {
-        context.addEntity(entity);
+    private void indexEntity(EntityFile entity, String moduleName) {
+        context.addEntity(entity, moduleName);
+
+        String scopeKey = entity.identifier();
+        context.getGlobalSymbols().getChildScope(moduleName)
+                .flatMap(moduleScope -> moduleScope.getChildScope(scopeKey))
+                .ifPresent(entityScope -> {
+                    for (var field : entity.entityBody()) {
+                        entityScope.define(field.identifier(), field);
+                    }
+                });
     }
 
-    private void indexEnum(EnumFile enumFile) {
-        context.addEnum(enumFile);
+    private void indexEnum(EnumFile enumFile, String moduleName) {
+        context.addEnum(enumFile, moduleName);
     }
 
-    private void indexUtil(UtilFile util) {
-        context.addUtil(util);
+    private void indexUtil(UtilFile util, String moduleName) {
+        context.addUtil(util, moduleName);
+
+        String scopeKey = util.identifier();
+        context.getGlobalSymbols().getChildScope(moduleName)
+                .flatMap(moduleScope -> moduleScope.getChildScope(scopeKey))
+                .ifPresent(utilScope -> {
+                    for (var method : util.methods()) {
+                        utilScope.define(method.identifier(), method);
+                    }
+                });
     }
 
-    private void indexComponent(ComponentFile component) {
-        context.addComponent(component);
-    }
+    private void indexComponent(ComponentFile component, String moduleName) {
+        context.addComponent(component, moduleName);
 
-    public ModuleContext getContext() {
-        return context;
+        String scopeKey = component.identifier();
+        context.getGlobalSymbols().getChildScope(moduleName)
+                .flatMap(moduleScope -> moduleScope.getChildScope(scopeKey))
+                .ifPresent(componentScope -> {
+                    for (var method : component.methods()) {
+                        componentScope.define(method.identifier(), method);
+                    }
+                });
     }
 }

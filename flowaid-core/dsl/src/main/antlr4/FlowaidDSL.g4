@@ -255,10 +255,6 @@ delegatesProperty
     : DELEGATES COLON delegateReference
     ;
 
-delegateReference
-    : Identifier DOT Identifier
-    ;
-
 // ============ Entity 文件 (.fld) ============
 
 entityFile
@@ -461,9 +457,7 @@ callReferenceList
     : callReference (COMMA callReference)* COMMA?
     ;
 
-callReference
-    : Identifier DOT Identifier (DOT Identifier)?  // 两段：本模块；三段：外部模块
-    ;
+
 
 // ============ HTTP 路径 ============
 
@@ -475,6 +469,20 @@ pathSegment
     : LBRACE Identifier RBRACE
     ;
 
+// ============ 引用类型 ============
+
+delegateReference
+    : Identifier DOT Identifier
+    ;
+
+callReference
+    : Identifier DOT Identifier (DOT Identifier)?  // 两段：本模块；三段：外部模块
+    ;
+
+enumReference
+    : Identifier DOT Identifier
+    ;
+
 // ============ 字面量 ============
 
 literal
@@ -482,7 +490,7 @@ literal
     | NumberLiteral
     | booleanLiteral
     | nullLiteral
-    | Identifier
+    | enumReference
     ;
 
 booleanLiteral

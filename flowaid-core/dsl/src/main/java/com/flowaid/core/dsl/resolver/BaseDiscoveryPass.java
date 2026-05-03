@@ -15,20 +15,26 @@ import java.util.List;
 /**
  * Discovery Pass 基类。
  *
- * 3-Pass Pipeline：
- * 1. Discovery Pass（当前）- Visitor 遍历 AST，创建节点树
- * 2. Indexing Pass - 遍历节点树，将定义注册到 ModuleContext 符号表
- * 3. Linking Pass - 遍历节点树，解析 Reference，建立连接
+ * <h2>3-Pass Pipeline</h2>
+ * <ol>
+ *   <li>Discovery Pass（当前）- Visitor 遍历 AST，创建节点树</li>
+ *   <li>Indexing Pass - 遍历节点树，将定义注册到 ModuleContext 符号表</li>
+ *   <li>Linking Pass - 遍历节点树，解析 Reference，建立连接</li>
+ * </ol>
  *
- * Discovery Pass 职责：
- * - 从 AST 创建 Node 对象
- * - 使用 Reference 封装所有引用（而非 String）
- * - 收集位置信息（Range, filePath）
- * - 不进行即时 Linking（由后续 LinkingPass 负责）
+ * <h2>Discovery Pass 职责</h2>
+ * <ul>
+ *   <li>从 AST 创建 Node 对象</li>
+ *   <li>使用 Reference 封装所有引用（而非 String）</li>
+ *   <li>收集位置信息（Range, filePath）</li>
+ *   <li>不进行即时 Linking（由后续 LinkingPass 负责）</li>
+ * </ul>
  *
- * 设计原则：
- * - 非中断式：遇到错误记录到 Node.diagnostics()，不抛异常
- * - 延迟 Linking：Reference.target 在 LinkingPass 时才被设置
+ * <h2>设计原则</h2>
+ * <ul>
+ *   <li>非中断式：遇到错误记录到 Node.diagnostics()，不抛异常</li>
+ *   <li>延迟 Linking：Reference.target 在 LinkingPass 时才被设置</li>
+ * </ul>
  *
  * @param <R> 返回类型（如 FlowaidFile）
  */
@@ -46,7 +52,7 @@ public abstract class BaseDiscoveryPass<R extends Node> extends FlowaidDSLBaseVi
      */
     protected void addError(ParserRuleContext ctx, String message) {
         if (ctx != null) {
-            errors.add(Diagnostic.error(message, createRange(ctx)));
+            errors.add(Diagnostic.error(message, createRange(ctx), sourceFile.getFileName().toString()));
         }
     }
 
@@ -55,7 +61,7 @@ public abstract class BaseDiscoveryPass<R extends Node> extends FlowaidDSLBaseVi
      */
     protected void addError(TerminalNode node, String message) {
         if (node != null) {
-            errors.add(Diagnostic.error(message, createRange(node)));
+            errors.add(Diagnostic.error(message, createRange(node), sourceFile.getFileName().toString()));
         }
     }
 
@@ -63,7 +69,7 @@ public abstract class BaseDiscoveryPass<R extends Node> extends FlowaidDSLBaseVi
      * 添加错误信息（使用指定 Range）
      */
     protected void addError(Range range, String message) {
-        errors.add(Diagnostic.error(message, range));
+        errors.add(Diagnostic.error(message, range, sourceFile.getFileName().toString()));
     }
 
     /**
@@ -124,67 +130,56 @@ public abstract class BaseDiscoveryPass<R extends Node> extends FlowaidDSLBaseVi
     /**
      * 创建单段引用（用于单段路径如 "UserEntity"）
      */
-    protected <T extends Node> Reference<T> createSingleReference(String text, ParserRuleContext ctx) {
+    protected <T extends Node> Reference<T> createSingleReference(String text, ParserRuleContext ctx, Class<T> expectedType) {
         Range range = createRange(ctx);
         if (text == null || text.isEmpty()) {
             return null;
         }
-        return Reference.single(text, sourceFile, range);
+        return Reference.single(text, sourceFile, range, expectedType);
     }
 
     /**
      * 创建单段引用（用于单段路径如 "UserEntity"，从 TerminalNode 获取位置）
      */
-    protected <T extends Node> Reference<T> createSingleReference(String text, TerminalNode terminalNode) {
+    protected <T extends Node> Reference<T> createSingleReference(String text, TerminalNode terminalNode, Class<T> expectedType) {
         Range range = createRange(terminalNode);
         if (text == null || text.isEmpty()) {
             return null;
         }
-        return Reference.single(text, sourceFile, range);
+        return Reference.single(text, sourceFile, range, expectedType);
     }
 
     /**
      * 创建两段引用（用于两段路径如 "module.Entity"）
      */
-    protected <T extends Node> Reference<T> createTwoSegmentReference(String text, ParserRuleContext ctx) {
+    protected <T extends Node> Reference<T> createTwoSegmentReference(String text, ParserRuleContext ctx, Class<T> expectedType) {
         Range range = createRange(ctx);
         if (text == null || text.isEmpty()) {
             return null;
         }
-        return Reference.twoSegment(text, sourceFile, range);
+        return Reference.twoSegment(text, sourceFile, range, expectedType);
     }
 
     /**
      * 创建两段引用（用于两段路径如 "module.Entity"，从 TerminalNode 获取位置）
      */
-    protected <T extends Node> Reference<T> createTwoSegmentReference(String text, TerminalNode terminalNode) {
+    protected <T extends Node> Reference<T> createTwoSegmentReference(String text, TerminalNode terminalNode, Class<T> expectedType) {
         Range range = createRange(terminalNode);
         if (text == null || text.isEmpty()) {
             return null;
         }
-        return Reference.twoSegment(text, sourceFile, range);
+        return Reference.twoSegment(text, sourceFile, range, expectedType);
     }
 
     /**
      * 创建两到三段引用（用于两到三段路径如 "module.service.Entity"）
      */
-    protected <T extends Node> Reference<T> createTwoOrThreeSegmentReference(String text, ParserRuleContext ctx) {
+    protected <T extends Node> Reference<T> createTwoOrThreeSegmentReference(String text, ParserRuleContext ctx, Class<T> expectedType) {
         Range range = createRange(ctx);
         if (text == null || text.isEmpty()) {
             return null;
         }
-        return Reference.twoOrThreeSegment(text, sourceFile, range);
-    }
-
-    /**
-     * 创建通用引用（按 "." 分割任意段数）
-     */
-    protected <T extends Node> Reference<T> createReference(String text, ParserRuleContext ctx) {
-        Range range = createRange(ctx);
-        if (text == null || text.isEmpty()) {
-            return null;
-        }
-        return Reference.of(text, sourceFile, range);
+        return Reference.twoOrThreeSegment(text, sourceFile, range, expectedType);
     }
 
     /**

@@ -1,11 +1,18 @@
 package com.flowaid.core.dsl.resolver;
 
 import com.flowaid.core.dsl.model.component.CallReference;
+import com.flowaid.core.dsl.model.component.Delegates;
+import com.flowaid.core.dsl.model.component.EndpointDeclaration;
+import com.flowaid.core.dsl.model.component.Parameter;
 import com.flowaid.core.dsl.model.context.ModuleContext;
+import com.flowaid.core.dsl.model.core.Reference;
+import com.flowaid.core.dsl.model.definition.ControllerFile;
 import com.flowaid.core.dsl.model.definition.ServiceFile;
+import com.flowaid.core.dsl.model.type.Type;
 import org.junit.Test;
 
 import java.io.File;
+import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.Assert.*;
@@ -14,12 +21,9 @@ public class CrossModuleReferenceTest {
 
     @Test
     public void shouldResolveCrossModuleCallReference() {
-        File modulePath = new File("src/test/.flowaid/modules/order/order.module");
+        Path modulePath = Path.of("src/test/.flowaid");
         DslProcessor processor = new FlowaidDslProcessor();
         ModuleContext context = processor.process(modulePath);
-
-        ServiceFile orderService = context.getService("OrderService").orElse(null);
-        assertNotNull("OrderService should exist", orderService);
 
         System.out.println("=== Module Context ===");
         System.out.println("Modules: " + context.allModules().keySet());
@@ -28,9 +32,10 @@ public class CrossModuleReferenceTest {
 
         var moduleScope = context.getGlobalSymbols().getChildScope("order");
         System.out.println("Module 'order' scope exists: " + moduleScope.isPresent());
-        if (moduleScope.isPresent()) {
-            System.out.println("Module 'order' scope symbols: " + moduleScope.get().allSymbols().keySet());
-        }
+        moduleScope.ifPresent(symbolTable -> System.out.println("Module 'order' scope symbols: " + symbolTable.allSymbols().keySet()));
+
+        ServiceFile orderService = context.getService("OrderService", "order").orElse(null);
+        assertNotNull("OrderService should exist", orderService);
 
         List<CallReference> allCalls = orderService.methods().stream()
                 .flatMap(m -> m.callReferenceList().stream())
@@ -53,5 +58,29 @@ public class CrossModuleReferenceTest {
         }
 
         assertFalse("Should have call references", allCalls.isEmpty());
+
+        ControllerFile orderController = context.getController("OrderController", "order").orElse(null);
+        assertNotNull("OrderController should exist", orderController);
+
+        List<Delegates> allDeles = orderController.endpoints().stream()
+                .flatMap(endpoint -> endpoint.delegates().stream())
+                .toList();
+
+        System.out.println("=== All Delegates in OrderController ===");
+        for (Delegates dele : allDeles) {
+            System.out.println("Delegates: " + dele.service().rawText() + "." + dele.method());
+
+            System.out.println("  service: " + (dele.service() != null ? dele.service().rawText() + " resolved=" + dele.service().isResolved() : "null"));
+            System.out.println("  method: " + dele.method());
+
+            if (dele.service() != null && dele.service().isResolved()) {
+                System.out.println("  -> Resolved to: " + dele.service().target().identifier());
+            }
+        }
+
+        System.out.println("=== All Enums in OrderController ===");
+        List<Parameter> parameters = orderController.endpoints().stream().flatMap(endpoint -> endpoint.parameterList().stream()).toList();
+        parameters.forEach(p -> p.defaultValue().filter(v -> v.enumFile() != null).ifPresent(v -> System.out.println(v.enumFile().rawText() + " isResolved: " + v.enumFile().isResolved())));
+
     }
 }

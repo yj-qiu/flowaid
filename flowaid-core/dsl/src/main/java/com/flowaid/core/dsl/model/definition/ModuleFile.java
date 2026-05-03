@@ -15,16 +15,14 @@ public class ModuleFile extends FlowaidFile {
     private final Description description;
     private final List<Reference<ServiceFile>> services;
     private final List<Reference<ControllerFile>> controllers;
-    private final List<Reference<EntityFile>> entities;
-    private final List<Reference<EnumFile>> enums;
+    private final List<Reference<FlowaidFile>> entities;
     private final List<Reference<UtilFile>> utils;
     private final List<Reference<ComponentFile>> components;
 
     public ModuleFile(String identifier, Description description,
                      List<Reference<ServiceFile>> services,
                      List<Reference<ControllerFile>> controllers,
-                     List<Reference<EntityFile>> entities,
-                     List<Reference<EnumFile>> enums,
+                     List<Reference<FlowaidFile>> entities,
                      List<Reference<UtilFile>> utils,
                      List<Reference<ComponentFile>> components,
                      Range range, Path filePath) {
@@ -34,7 +32,6 @@ public class ModuleFile extends FlowaidFile {
         this.services = List.copyOf(services);
         this.controllers = List.copyOf(controllers);
         this.entities = List.copyOf(entities);
-        this.enums = List.copyOf(enums);
         this.utils = List.copyOf(utils);
         this.components = List.copyOf(components);
     }
@@ -42,11 +39,10 @@ public class ModuleFile extends FlowaidFile {
     @Override
     public List<Node> children() {
         List<Node> children = new ArrayList<>();
-        if (description != null) children.add(description);
+        if (description != null) children.add(description); // 可以不包含description
         children.addAll(services);
         children.addAll(controllers);
         children.addAll(entities);
-        children.addAll(enums);
         children.addAll(utils);
         children.addAll(components);
         return children;
@@ -68,12 +64,8 @@ public class ModuleFile extends FlowaidFile {
         return controllers;
     }
 
-    public List<Reference<EntityFile>> entities() {
+    public List<Reference<FlowaidFile>> entities() {
         return entities;
-    }
-
-    public List<Reference<EnumFile>> enums() {
-        return enums;
     }
 
     public List<Reference<UtilFile>> utils() {

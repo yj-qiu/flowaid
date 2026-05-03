@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * 描述文本。
- *
+ * </br>
  * 用于记录服务、方法、控制器等的描述信息。
  */
 public class Description extends Node {

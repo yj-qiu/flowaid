@@ -21,4 +21,9 @@ service ProductService extends BaseService {
         description: "查询热销商品";
         business: "||按销量排序||，||返回前N条||";
     }
+
+    method refreshStock(orderId: Long): Boolean {
+        description: "刷新库存";
+        business: "||查询订单商品||，||更新库存状态||";
+    }
 }

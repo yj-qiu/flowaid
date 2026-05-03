@@ -17,12 +17,12 @@ import java.util.Optional;
  * DSL 示例：
  * <pre>
  * service OrderService extends BaseService {
- *     "订单核心服务"
+ *     description: "订单核心服务";
  *
  *     method create(request: CreateOrderRequest): Order {
- *         description: "创建新订单"
- *         business: "验证库存，创建订单记录"
- *         calls: [InventoryService.checkStock, UserService.validate]
+ *         description: "创建新订单";
+ *         business: "验证库存，创建订单记录";
+ *         calls: [InventoryService.checkStock, UserService.validate];
  *     }
  * }
  * </pre>
@@ -46,9 +46,7 @@ public class ServiceFile extends FlowaidFile {
     @Override
     public List<Node> children() {
         List<Node> children = new ArrayList<>();
-        if (extends_ != null && extends_.isResolved()) {
-            children.add(extends_.target());
-        }
+        if (extends_ != null) children.add(extends_);
         if (description != null) children.add(description);
         children.addAll(methods);
         return children;

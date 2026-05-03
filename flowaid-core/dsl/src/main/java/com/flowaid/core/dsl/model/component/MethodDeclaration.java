@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * 方法声明。
- *
+ * </br>
  * DSL 示例：
  * <pre>
  * method create(request: CreateOrderRequest): Order {
@@ -44,9 +44,7 @@ public class MethodDeclaration extends Node {
     @Override
     public List<Node> children() {
         List<Node> children = new ArrayList<>(parameterList);
-        if (returnType != null) {
-            children.add(returnType);
-        }
+        if (returnType != null) children.add(returnType);
         if (description != null) children.add(description);
         if (business != null) children.add(business);
         children.addAll(callReferenceList);

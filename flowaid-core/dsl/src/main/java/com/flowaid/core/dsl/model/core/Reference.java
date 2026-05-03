@@ -7,14 +7,18 @@ import java.util.List;
 /**
  * 引用封装类，用于表示对其他节点的引用。
  *
- * 设计模式：Lazy Resolution（延迟解析）
- * - 解析态：Reference 创建后，target 为 null，仅包含原始文本和路径分段
- * - 消解态：Linking Pass 后，target 被设置，引用被解析
+ * <h2>设计模式：Lazy Resolution（延迟解析）</h2>
+ * <ul>
+ *   <li>解析态：Reference 创建后，target 为 null，仅包含原始文本和路径分段</li>
+ *   <li>消解态：Linking Pass 后，target 被设置，引用被解析</li>
+ * </ul>
  *
- * 核心字段：
- * - rawText：原始引用文本，如 "module.service.Entity"
- * - pathSegments：按 "." 分割的路径段
- * - target：解析后的目标节点（Linking Pass 时设置）
+ * <h2>核心字段</h2>
+ * <ul>
+ *   <li>rawText：原始引用文本，如 "module.service.Entity"</li>
+ *   <li>pathSegments：按 "." 分割的路径段</li>
+ *   <li>target：解析后的目标节点（Linking Pass 时设置）</li>
+ * </ul>
  *
  * @param <T> 引用的目标节点类型
  */
@@ -22,47 +26,47 @@ public class Reference<T extends Node> extends Node {
 
     private final String rawText;
     private final List<String> pathSegments;
+    private final Class<T> expectedType;
     private T target;
 
-    protected Reference(String rawText, Path sourceFile, Range sourceRange, List<String> pathSegments) {
+    protected Reference(String rawText, Path sourceFile, Range sourceRange, List<String> pathSegments, Class<T> expectedType) {
         super(sourceRange, sourceFile);
         this.rawText = rawText;
         this.pathSegments = List.copyOf(pathSegments);
+        this.expectedType = expectedType;
     }
 
     @Override
     public List<Node> children() {
-        if (target != null) {
-            return List.of(target);
-        }
         return Collections.emptyList();
     }
 
-    /**
-     * 创建通用引用（任意路径段数量）
-     */
-    public static <T extends Node> Reference<T> of(String rawText, Path sourceFile, Range sourceRange) {
-        if (rawText.endsWith(".")) {
-            throw new IllegalArgumentException("Reference cannot end with '.': '" + rawText + "'");
-        }
-        List<String> segments = List.of(rawText.split("\\."));
-        return new Reference<>(rawText, sourceFile, sourceRange, segments);
-    }
+//    危险的API，可能导致段数不正确
+//    /**
+//     * 创建通用引用（任意路径段数量）
+//     */
+//    public static <T extends Node> Reference<T> of(String rawText, Path sourceFile, Range sourceRange) {
+//        if (rawText.endsWith(".")) {
+//            throw new IllegalArgumentException("Reference cannot end with '.': '" + rawText + "'");
+//        }
+//        List<String> segments = List.of(rawText.split("\\."));
+//        return new Reference<>(rawText, sourceFile, sourceRange, segments);
+//    }
 
     /**
      * 创建单段引用（如仅一个标识符）
      */
-    public static <T extends Node> Reference<T> single(String rawText, Path sourceFile, Range sourceRange) {
+    public static <T extends Node> Reference<T> single(String rawText, Path sourceFile, Range sourceRange, Class<T> expectedType) {
         if (rawText.contains(".")) {
             throw new IllegalArgumentException("Expected single segment but got '.' in: '" + rawText + "'");
         }
-        return new Reference<>(rawText, sourceFile, sourceRange, List.of(rawText));
+        return new Reference<>(rawText, sourceFile, sourceRange, List.of(rawText), expectedType);
     }
 
     /**
      * 创建两段引用（如 "module.Entity"）
      */
-    public static <T extends Node> Reference<T> twoSegment(String rawText, Path sourceFile, Range sourceRange) {
+    public static <T extends Node> Reference<T> twoSegment(String rawText, Path sourceFile, Range sourceRange, Class<T> expectedType) {
         if (rawText.endsWith(".")) {
             throw new IllegalArgumentException("Reference cannot end with '.': '" + rawText + "'");
         }
@@ -70,13 +74,13 @@ public class Reference<T extends Node> extends Node {
         if (segments.size() != 2) {
             throw new IllegalArgumentException("Expected 2 segments but got " + segments.size() + " in '" + rawText + "'");
         }
-        return new Reference<>(rawText, sourceFile, sourceRange, segments);
+        return new Reference<>(rawText, sourceFile, sourceRange, segments, expectedType);
     }
 
     /**
      * 创建两到三段引用（如 "module.service.Entity"）
      */
-    public static <T extends Node> Reference<T> twoOrThreeSegment(String rawText, Path sourceFile, Range sourceRange) {
+    public static <T extends Node> Reference<T> twoOrThreeSegment(String rawText, Path sourceFile, Range sourceRange, Class<T> expectedType) {
         if (rawText.endsWith(".")) {
             throw new IllegalArgumentException("Reference cannot end with '.': '" + rawText + "'");
         }
@@ -84,7 +88,7 @@ public class Reference<T extends Node> extends Node {
         if (segments.size() < 2 || segments.size() > 3) {
             throw new IllegalArgumentException("Expected 2-3 segments but got " + segments.size() + " in '" + rawText + "'");
         }
-        return new Reference<>(rawText, sourceFile, sourceRange, segments);
+        return new Reference<>(rawText, sourceFile, sourceRange, segments, expectedType);
     }
 
     /**
@@ -113,6 +117,13 @@ public class Reference<T extends Node> extends Node {
      */
     public boolean isResolved() {
         return target != null;
+    }
+
+    /**
+     * 获取期望的类型
+     */
+    public Class<T> expectedType() {
+        return expectedType;
     }
 
     /**

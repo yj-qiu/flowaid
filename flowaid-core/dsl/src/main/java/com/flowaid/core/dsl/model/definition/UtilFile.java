@@ -17,10 +17,10 @@ import java.util.Optional;
  * DSL 示例：
  * <pre>
  * util IdGenerator {
- *     "ID生成工具"
+ *     description: "ID生成工具";
  *
- *     method generate(type: String): String
- *     method generateSnowflake(): Long
+ *     method generate(type: String): String {}
+ *     method generateSnowflake(): Long;
  * }
  * </pre>
  */
@@ -43,9 +43,7 @@ public class UtilFile extends FlowaidFile {
     @Override
     public List<Node> children() {
         List<Node> children = new ArrayList<>();
-        if (extends_ != null && extends_.isResolved()) {
-            children.add(extends_.target());
-        }
+        if (extends_ != null) children.add(extends_);
         if (description != null) children.add(description);
         children.addAll(methods);
         return children;

@@ -9,14 +9,18 @@ import java.util.List;
 /**
  * DSL 核心处理接口，解耦解析逻辑与渲染引擎。
  *
- * 职责：
- * 1. 隐藏复杂的 3-Pass 内部细节
- * 2. 暴露"输入 DSL，输出语义化模型"的契约
- * 3. engine 模块只需关心 ModuleContext 提供的查询接口
+ * <h2>职责</h2>
+ * <ol>
+ *   <li>隐藏复杂的 3-Pass 内部细节</li>
+ *   <li>暴露"输入 DSL，输出语义化模型"的契约</li>
+ *   <li>engine 模块只需关心 ModuleContext 提供的查询接口</li>
+ * </ol>
  *
- * 设计原则：
- * - 单一职责：只负责解析和链接，不负责代码生成
- * - 异常透明：编译错误通过 DslCompilationException 传递
+ * <h2>设计原则</h2>
+ * <ul>
+ *   <li>单一职责：只负责解析和链接，不负责代码生成</li>
+ *   <li>异常透明：编译错误通过 DslCompilationException 传递</li>
+ * </ul>
  */
 public interface DslProcessor {
 
@@ -45,22 +49,4 @@ public interface DslProcessor {
      * @throws DslCompilationException 如果编译过程中出现无法恢复的错误
      */
     ModuleContext process(Path flowaidDir) throws DslCompilationException;
-
-    /**
-     * 从多个模块文件解析（测试用）。
-     *
-     * @param moduleFiles 模块文件列表
-     * @return 包含所有已解析文件的 ModuleContext
-     * @throws DslCompilationException 如果编译过程中出现无法恢复的错误
-     */
-    ModuleContext process(List<File> moduleFiles) throws DslCompilationException;
-
-    /**
-     * 从单个模块文件解析（测试用）。
-     *
-     * @param moduleFile 模块文件
-     * @return 包含所有已解析文件的 ModuleContext
-     * @throws DslCompilationException 如果编译过程中出现无法恢复的错误
-     */
-    ModuleContext process(File moduleFile) throws DslCompilationException;
 }

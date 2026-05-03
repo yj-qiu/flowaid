@@ -8,7 +8,7 @@ import java.util.List;
 
 /**
  * List 或 Set 泛型类型。
- *
+ * </br>
  * DSL 示例：
  * <pre>
  * List&lt;User&gt;

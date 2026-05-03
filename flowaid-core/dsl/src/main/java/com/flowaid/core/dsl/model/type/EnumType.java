@@ -12,7 +12,7 @@ import java.util.Optional;
 
 /**
  * 枚举类型（Enum Type）。
- *
+ * </br>
  * 表示对枚举的引用，有三种形态：
  * <ul>
  *   <li>引用：{@code OrderStatus} → 引用已定义的枚举（需 LinkingPass 消解）</li>
@@ -24,7 +24,7 @@ public class EnumType extends Type {
 
     private final String identifier;
     private final Reference<EnumFile> reference;
-    private final List<String> inlineValues;
+    private final List<String> inlineValues; // TODO: 修复默认值引用
 
     public EnumType(String identifier, Range range, Path filePath) {
         super(range, filePath);
@@ -47,9 +47,11 @@ public class EnumType extends Type {
         this.inlineValues = List.of();
     }
 
-    @Override
-    public List<Node> children() {
-        return Collections.emptyList();
+    public EnumType(List<String> inlineValues, Range range, Path filePath) {
+        super(range, filePath);
+        this.identifier = null;
+        this.reference = null;
+        this.inlineValues = inlineValues;
     }
 
     @Override

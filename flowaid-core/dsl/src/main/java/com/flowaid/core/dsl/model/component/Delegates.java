@@ -11,9 +11,9 @@ import java.util.List;
 
 /**
  * 委托声明。
- *
+ * </br>
  * 表示控制器端点委托给服务方法处理。
- *
+ * </br>
  * DSL 示例：
  * <pre>
  * delegates: UserService.getUser
@@ -22,9 +22,9 @@ import java.util.List;
 public class Delegates extends Node {
 
     private final Reference<ServiceFile> service;
-    private final String method;
+    private final Reference<MethodDeclaration> method;
 
-    public Delegates(Reference<ServiceFile> service, String method, Range range, Path filePath) {
+    public Delegates(Reference<ServiceFile> service, Reference<MethodDeclaration> method, Range range, Path filePath) {
         super(range, filePath);
         this.service = service;
         this.method = method;
@@ -32,7 +32,10 @@ public class Delegates extends Node {
 
     @Override
     public List<Node> children() {
-        return new ArrayList<>();
+        List<Node> children = new ArrayList<>();
+        if (service != null) children.add(service);
+        if (method != null) children.add(method);
+        return children;
     }
 
     /** 服务引用 */
@@ -41,7 +44,7 @@ public class Delegates extends Node {
     }
 
     /** 方法名称 */
-    public String method() {
+    public Reference<MethodDeclaration> method() {
         return method;
     }
 }

@@ -11,7 +11,7 @@ import java.util.Optional;
 
 /**
  * 字段声明。
- *
+ * </br>
  * DSL 示例：
  * <pre>
  * entity Order {
@@ -37,12 +37,8 @@ public class FieldDeclaration extends Node {
     @Override
     public List<Node> children() {
         List<Node> children = new ArrayList<>();
-        if (type != null) {
-            children.add(type);
-        }
-        if (defaultValue != null) {
-            children.add(defaultValue);
-        }
+        if (type != null) children.add(type);
+        if (defaultValue != null) children.add(defaultValue);
         return children;
     }
 
