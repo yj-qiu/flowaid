@@ -23,7 +23,7 @@ import java.util.Optional;
 public class EnumType extends Type {
 
     private final String identifier;
-    private final Reference<EnumFile> reference;
+    private Reference<EnumFile> reference;
     private final List<String> inlineValues;
 
     public EnumType(String identifier, Range range, Path filePath) {
@@ -73,6 +73,11 @@ public class EnumType extends Type {
     /** 枚举引用（引用形态时，LinkingPass 后有值） */
     public Optional<Reference<EnumFile>> reference() {
         return Optional.ofNullable(reference);
+    }
+
+    /** 用于内联枚举自动提升 */
+    public void setReference(Reference<EnumFile> reference) {
+        this.reference = reference;
     }
 
     /** 内联值列表（内联形态时） */

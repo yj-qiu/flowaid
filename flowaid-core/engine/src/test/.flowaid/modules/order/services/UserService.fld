@@ -1,6 +1,8 @@
 service UserService extends BaseService {
     description: "用户服务 - 继承 BaseService 并扩展用户相关业务";
 
+    method findById(id: Long): User;
+
     method findByUsername(username: String): User;
 
     method findByEmail(email: String): User;

@@ -7,12 +7,15 @@ import com.flowaid.core.dsl.model.component.MethodDeclaration;
 import com.flowaid.core.dsl.model.context.ModuleContext;
 import com.flowaid.core.dsl.model.context.SymbolTable;
 import com.flowaid.core.dsl.model.core.Node;
+import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.*;
 import com.flowaid.core.dsl.model.type.EntityType;
 import com.flowaid.core.dsl.model.type.EnumType;
 
+import java.nio.file.Path;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.BiFunction;
 
 /**
@@ -67,17 +70,32 @@ public class DefaultLinkingPass implements LinkingPass {
      * </ul>
      */
     private final Map<Class<?>, BiFunction<Node, SymbolTable, SymbolTable>> HANDLERS = Map.ofEntries(
-            Map.entry(EntityFile.class,      (node, scope) -> linkFile((EntityFile) node, scope)),
-            Map.entry(ServiceFile.class,     (node, scope) -> linkFile((ServiceFile) node, scope)),
-            Map.entry(ControllerFile.class,  (node, scope) -> linkFile((ControllerFile) node, scope)),
-            Map.entry(UtilFile.class,        (node, scope) -> linkFile((UtilFile) node, scope)),
-            Map.entry(ComponentFile.class,   (node, scope) -> linkFile((ComponentFile) node, scope)),
-            Map.entry(ModuleFile.class,      (node, scope) -> linkModule((ModuleFile) node, scope)),
-            Map.entry(EntityType.class,      (node, scope) -> { linkEntityType((EntityType) node, scope); return scope; }),
-            Map.entry(EnumType.class,        (node, scope) -> { linkEnumType((EnumType) node, scope); return scope; }),
-            Map.entry(CallReference.class,   (node, scope) -> { linkCallReference((CallReference) node, scope); return scope; }),
-            Map.entry(Delegates.class,       (node, scope) -> { linkDelegates((Delegates) node, scope); return scope; }),
-            Map.entry(Literal.class,         (node, scope) -> { linkLiteral((Literal) node, scope); return scope; })
+            Map.entry(EntityFile.class, (node, scope) -> linkFile((EntityFile) node, scope)),
+            Map.entry(ServiceFile.class, (node, scope) -> linkFile((ServiceFile) node, scope)),
+            Map.entry(ControllerFile.class, (node, scope) -> linkFile((ControllerFile) node, scope)),
+            Map.entry(UtilFile.class, (node, scope) -> linkFile((UtilFile) node, scope)),
+            Map.entry(ComponentFile.class, (node, scope) -> linkFile((ComponentFile) node, scope)),
+            Map.entry(ModuleFile.class, (node, scope) -> linkModule((ModuleFile) node, scope)),
+            Map.entry(EntityType.class, (node, scope) -> {
+                linkEntityType((EntityType) node, scope);
+                return scope;
+            }),
+            Map.entry(EnumType.class, (node, scope) -> {
+                linkEnumType((EnumType) node, scope);
+                return scope;
+            }),
+            Map.entry(CallReference.class, (node, scope) -> {
+                linkCallReference((CallReference) node, scope);
+                return scope;
+            }),
+            Map.entry(Delegates.class, (node, scope) -> {
+                linkDelegates((Delegates) node, scope);
+                return scope;
+            }),
+            Map.entry(Literal.class, (node, scope) -> {
+                linkLiteral((Literal) node, scope);
+                return scope;
+            })
     );
 
     private final ModuleContext context;
@@ -145,42 +163,64 @@ public class DefaultLinkingPass implements LinkingPass {
      * 链接实体类型引用
      */
     private void linkEntityType(EntityType entityType, SymbolTable currentScope) {
-        if (entityType.isInline() || entityType.isAnonymous()) {
-            return;
-        }
+        SymbolTable moduleScope = currentScope.getParent();
+        if (entityType.isInline()) {
+            // 内联实体自动提升
+            // 1. 创建一个虚拟实体文件，用于存储内联字段
+            Range range = entityType.range();
+            Path filePath = entityType.filePath();
+            String moduleName = moduleScope.getScopeName()
+                    .orElseThrow(() -> new IllegalStateException("Module scope must have a name"));
+            String identifier = moduleName + "$"
+                    + entityType.identifier().orElse(String.valueOf(Math.abs(
+                            Objects.hash(range, range.line(), range.column()) // 基于range对象和行列号哈希
+                    ))
+            );
+            EntityFile entityFile = new EntityFile(identifier, null, entityType.inlineFields(), range, filePath);
 
-        if (entityType.identifier().isPresent()) {
-            String name = entityType.identifier().get();
-            currentScope.getScopeName().flatMap(moduleName -> context.getEntity(name, moduleName)).ifPresent(entity -> {
-                entityType.reference().ifPresent(ref -> ref.resolve(entity));
-            });
-        }
+            // 2. 注册到Module Context
+            context.addEntity(entityFile, moduleName);
 
-        if (entityType.isReference()) {
-            entityType.reference().ifPresent(ref -> resolveReference(ref, EntityFile.class));
+            // 3. 更新实体引用，指向虚拟实体文件
+            Reference<EntityFile> ref = Reference.single(identifier, filePath, range, EntityFile.class);
+            ref.resolve(entityFile);
+            entityType.setReference(ref);
+        } else {
+            entityType.reference().ifPresent(ref ->
+                    resolveInScope(ref, EntityFile.class, moduleScope));
         }
-
     }
 
     /**
      * 链接枚举类型引用
      */
     private void linkEnumType(EnumType enumType, SymbolTable currentScope) {
-        if (enumType.isInline() || enumType.isAnonymous()) {
-            return;
-        }
+        SymbolTable moduleScope = currentScope.getParent();
+        if (enumType.isInline()) {
+            // 内联枚举自动提升
+            // 1. 创建一个虚拟枚举文件，用于存储内联值
+            Range range = enumType.range();
+            Path filePath = enumType.filePath();
+            String moduleName = moduleScope.getScopeName()
+                    .orElseThrow(() -> new IllegalStateException("Module scope must have a name"));
+            String identifier = moduleName + "$"
+                    + enumType.identifier().orElse(String.valueOf(Math.abs(
+                            Objects.hash(range, range.line(), range.column())
+                    ))
+            );
+            EnumFile enumFile = new EnumFile(identifier, enumType.inlineValues(), range, filePath);
 
-        if (enumType.identifier().isPresent()) {
-            String name = enumType.identifier().get();
-            currentScope.getScopeName().flatMap(moduleName -> context.getEnum(name, moduleName)).ifPresent(enumFile -> {
-                enumType.reference().ifPresent(ref -> ref.resolve(enumFile));
-            });
-        }
+            // 2. 注册到Module Context
+            context.addEnum(enumFile, moduleName);
 
-        if (enumType.isReference()) {
-            enumType.reference().ifPresent(ref -> resolveReference(ref, EnumFile.class));
+            // 3. 更新枚举引用，指向虚拟枚举文件
+            Reference<EnumFile> ref = Reference.single(identifier, filePath, range, EnumFile.class);
+            ref.resolve(enumFile);
+            enumType.setReference(ref);
+        } else {
+            enumType.reference().ifPresent(ref ->
+                    resolveInScope(ref, EnumFile.class, moduleScope));
         }
-
     }
 
     /**

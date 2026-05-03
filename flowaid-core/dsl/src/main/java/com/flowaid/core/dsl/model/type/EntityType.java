@@ -24,7 +24,7 @@ import java.util.Optional;
 public class EntityType extends Type {
 
     private final String identifier;
-    private final Reference<EntityFile> reference;
+    private Reference<EntityFile> reference;
     private final List<FieldDeclaration> inlineFields;
 
     public EntityType(String identifier, Range range, Path filePath) {
@@ -79,6 +79,11 @@ public class EntityType extends Type {
     /** 实体引用（引用形态时，LinkingPass 后有值） */
     public Optional<Reference<EntityFile>> reference() {
         return Optional.ofNullable(reference);
+    }
+
+    /** 用于内联对象的自动提升 */
+    public void setReference(Reference<EntityFile> reference) {
+        this.reference = reference;
     }
 
     /** 内联字段（内联形态时） */
