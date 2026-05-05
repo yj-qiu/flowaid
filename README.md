@@ -134,6 +134,7 @@ entity RefundRequest {
 ```
 
 **DSL 说明**：
+
 - `module` - 定义模块边界和依赖的服务、实体
 - `service` - 定义服务方法，`business` 块描述业务规则（`||` 包含的部分由 AI 实现）
 - `entity` - 定义数据结构
@@ -177,16 +178,80 @@ AI:  已在限界上下文内生成对应的校验逻辑
 - **不引入运行时依赖**：生成的代码就是普通代码
 - **代码必须可读**：可以牺牲一定复用性
 
-## 项目结构
+## 项目架构
+
+Flowaid 采用模块化架构，各模块分工明确：
+
+```mermaid
+graph TB
+    subgraph Core["flowaid-core"]
+        DSL["DSL 解析"]
+        Gen["代码生成"]
+        Rev["Java 反向解析"]
+    end
+
+    subgraph AI["flowaid-ai"]
+        LLM["LLM 调用"]
+        Prompt["Prompt 工程"]
+    end
+
+    subgraph Server["flowaid-server"]
+        API["REST API"]
+        File["文件管理"]
+        Collab["多人协作"]
+        Modeling["建模服务"]
+    end
+
+    Web["flowaid-web<br/>浏览器前端"]
+    IDE["flowaid-ide<br/>IDE 插件（WebView + DSL语言高亮）"]
+    CLI["flowaid-cli<br/>命令行工具"]
+
+    Web --> Server
+    IDE --> Server
+    CLI --> Server
+    Server --> Core
+    Server --> AI
+```
+
+| 模块             | 主要技术栈       | 职责                         |
+| -------------- | ----------- | -------------------------- |
+| flowaid-core   | Java        | DSL 解析、代码生成、Java 代码反向解析    |
+| flowaid-ai     | LangChain   | LLM 调用、Prompt 工程、对话管理      |
+| flowaid-server | Spring Boot | 核心服务：API、文件管理、多人协作、建模服务    |
+| flowaid-web    | Vue.js      | 浏览器前端                      |
+| flowaid-ide    | WebView     | IDE 插件（IntelliJ / VS Code） |
+| flowaid-cli    | Node.js     | 命令行工具                      |
+
+**flowaid-server** 可暴露为网络服务，支持多人协作建模。
+
+## 项目自身结构
+
+Flowaid 工具本身的代码结构：
+
+```
+flowaid/
+├── flowaid-core/      # DSL 解析、代码生成（Java）
+├── flowaid-ai/        # AI 相关操作（Python）
+├── flowaid-server/    # 核心服务
+├── flowaid-web/       # 浏览器前端
+├── flowaid-ide/       # IDE 插件
+└── flowaid-cli/       # CLI 工具
+```
+
+## DSL 文件结构
+
+用户项目中的 `.flowaid/` 目录由 Flowaid 工具管理，用于存放 DSL 定义：
 
 ```
 project/
 ├── .flowaid/           # Flowaid 工作目录（版本控制）
-│   ├── modules/        # 模块定义（DSL 文件）
-│   ├── sessions/       # AI 对话历史
+│   ├── modules/        # 模块定义（.fld 文件）
+│   ├── sessions/       # AI 会话记录
 │   └── config.yaml     # 项目配置
-└── src/               # 源代码
+└── src/               # 源代码（用户手写 + AI 补全）
 ```
+
+**注意**：`.flowaid/` 是 Flowaid 工具生成的，与 Flowaid 工具本身是两个不同的东西。
 
 ## 工具形态
 
