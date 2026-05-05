@@ -4,18 +4,54 @@
 
 ## 它是什么
 
-Flowaid 是一款**业务逻辑建模与代码生成工具**。
+Flowaid 是一款**业务逻辑 Harness 工具**——通过 DSL 建模明确业务流程结构，由 AI 在限界上下文内补全模糊的业务规则。
 
-简单来说：你在工具里描述业务流程，它帮你生成清晰可维护的 Spring Boot 代码。
+简单来说：**明确的事机器做，模糊的事 AI 做。**
 
 ```mermaid
 graph LR
-    A[业务流程建模] --> B[DSL / 图形化]
+    A[明确结构] --> B[DSL 建模]
     B --> C[代码生成]
-    C --> D[Spring Boot 代码]
-    D --> E[具体业务规则]
-    E --> F[AI 辅助生成]
+    C --> D[清晰可维护]
+    E[模糊规则] --> F[AI 补全]
+    F --> D
 ```
+
+**核心理念**：清晰大于复用，可读优于简洁
+
+## Harness Engineering
+
+Flowaid 是另一种 **Harness Engineering** 架构的实现，核心区别在于：**明确的事不依赖不精确的 AI。**
+
+### 与传统 Harness 的区别
+
+| 传统开发      | 传统 Harness     | Flowaid Harness                |
+| --------- | -------------- | ------------------------------ |
+| 人类写所有代码   | 人类定义结构，AI 执行一切 | 人类定义结构，**程序处理明确的事，AI 只处理模糊的事** |
+| 无结构约束     | 依赖 AI 理解结构     | 明确的事由程序处理，不依赖不精确的 AI           |
+| AI 可能误解意图 | AI 可能误解结构      | 结构由代码解析，类型安全，无歧义               |
+
+### 分工原则
+
+- **明确的事 → 程序做**：类型检查、代码生成、结构验证
+- **模糊的事 → AI 做**：业务规则实现、边界情况处理、自然语言补全
+
+### 关键差异
+
+现在的很多 Harness 方案（如 AGENTS.md）虽然定义了结构，但最终还是**依靠 AI** 去理解和执行。
+
+Flowaid 的设计哲学是：**能程序做的就不交给 AI。**
+
+- DSL 由程序解析，不是 AI 理解
+- 类型由程序校验，不是 AI 推断
+- 代码框架由程序生成，不是 AI 补全
+- AI 只在**限界上下文内**处理模糊的业务规则
+
+这样做的好处：
+
+- 节省 AI 上下文窗口，维持Smart Zone
+- 消除 AI 误解结构的风险
+- 明确的事稳定可靠，模糊的事由 AI 发挥
 
 ## 解决什么问题
 
@@ -30,18 +66,16 @@ graph LR
 
 ### Flowaid 的思路
 
-1. **先建模，再写代码** - 用 DSL 或图形化工具把业务流程画出来
-2. **生成清晰的代码框架** - 自动生成 Service 层骨架和实体类
-3. **AI 辅助实现业务规则** - 用自然语言描述规则，AI 生成代码
-
-**核心理念**：清晰大于复用，可读优于简洁；确定的事程序做，模糊的事AI做
+1. **DSL 建模** - 用领域特定语言描述模块、功能和交互关系
+2. **代码生成** - 自动生成 Service 层骨架、Entity、DTO
+3. **AI 补全** - 在限界上下文内，用自然语言让 AI 生成业务规则
 
 ## 核心特性
 
-- **最低学习门槛** - 尽可能不破坏原有技术栈，保证代码可读可控
-- **业务流程建模** - 用图形或 DSL 描述模块、功能和它们之间的交互
-- **代码自动生成** - 生成 Spring Boot 的 Service、Controller、Entity 等
-- **AI 辅助开发** - 在限界上下文内，用自然语言让 AI 生成业务规则代码
+- **Harness 架构** - 明确的结构由机器处理，模糊的规则由 AI 生成
+- **DSL 建模** - 用文本或图形化描述模块边界和交互关系
+- **限界上下文约束** - AI 在预设的边界内生成代码
+- **代码可控可读** - 生成的代码就是普通代码，无运行时依赖
 - **多端支持** - 本地 Web 应用 + IDE 插件 + CLI
 - **Git 友好** - 项目嵌入设计，与现有代码一起版本控制
 
@@ -52,54 +86,88 @@ graph TB
     A[1. 创建模块] --> B[2. 定义功能]
     B --> C[3. 描述交互关系]
     C --> D[4. 生成代码框架]
-    D --> E[5. AI 实现业务规则]
+    D --> E[5. AI 补全业务规则]
     E --> F[6. 完善与迭代]
 ```
 
 ### 示例：订单退款流程
 
-**Step 1: 建模**
+**Step 1: DSL 建模**
 
-```mermaid
-flowchart LR
-    Start([开始]) --> CheckStatus{验证订单状态}
-    CheckStatus -->|已发货| Return[退货处理]
-    CheckStatus -->|其他| Refund[退款处理]
-    Return --> Refund
-    Refund --> UpdateStock[更新库存]
-    UpdateStock --> SendNotice[发送通知]
-    SendNotice --> End([结束])
+```fld
+module order {
+    description: "订单模块 - 处理订单创建、支付、退款等业务流程";
+    services: [OrderService, OrderQueryService];
+    entities: [Order, OrderItem, OrderStatus, RefundRequest, RefundResponse];
+    components: [CouponCalculator, InventoryChecker];
+}
+
+service OrderService {
+    method refund(orderId: Long, request: RefundRequest): RefundResponse {
+        description: "处理退款请求";
+        business: "
+            验证订单状态和退款金额
+            |检查退款资格|
+            ||调用支付服务退款||
+            |更新库存|
+            ||发送退款通知给用户||
+        ";
+        calls: [pay.PayService.refund, ProductService.refreshStock];
+    }
+}
+
+entity Order {
+    id: Long;
+    orderNo: String;
+    status: OrderStatus;
+    totalAmount: BigDecimal;
+    items: List<OrderItem>;
+}
+
+entity RefundRequest {
+    orderId: Long;
+    amount: BigDecimal;
+    reason: String;
+}
 ```
+
+**DSL 说明**：
+- `module` - 定义模块边界和依赖的服务、实体
+- `service` - 定义服务方法，`business` 块描述业务规则（`||` 包含的部分由 AI 实现）
+- `entity` - 定义数据结构
+- `calls` - 定义方法间调用关系
 
 **Step 2: 生成代码框架**
 
 ```java
 @Service
-public class OrderRefundService {
+public class OrderService {
 
-    public RefundResponse refund(RefundRequest request) {
-        // TODO: 验证订单状态
-        // TODO: 退款处理
-        // TODO: 更新库存
-        // TODO: 发送通知
+    public RefundResponse refund(Long orderId, RefundRequest request) {
+        // 验证订单状态和退款金额
+        // 检查退款资格
+        // 调用支付服务退款
+        // 更新库存
+        // 发送退款通知给用户
     }
 }
 ```
 
-**Step 3: AI 实现业务规则**
+**Step 3: AI 补全业务规则**
 
 ```
-你: 如果订单金额大于500就免运费
-AI:  已生成对应的运费计算逻辑
+你: 退款金额不能超过订单支付金额，且只有已支付的订单才能退款
+AI:  已在限界上下文内生成对应的校验逻辑
 ```
 
 ## 与其他工具的区别
 
-| 工具        | 定位                   | Flowaid 的差异                 |
-| --------- | -------------------- | --------------------------- |
-| 低代码平台     | 拖拽生成完整应用，代码被完全接管     | 不直接生成 Service 层，代码可控可读      |
-| 工作流引擎     | 运行时的流程执行，学习成本高       | 纯代码生成，无运行时依赖，图形化操作 + AI辅助生成 |
-| Copilot 类 | AI 代码补全，不理解业务上下文胡乱生成 | 专注业务流程建模，AI 在限界上下文中生成       |
+| 工具        | 定位               | Flowaid 的差异           |
+| --------- | ---------------- | --------------------- |
+| 低代码平台     | 拖拽生成完整应用，代码被完全接管 | 只生成框架，代码可控可读          |
+| 工作流引擎     | 运行时的流程执行，学习成本高   | 纯代码生成，无运行时依赖          |
+| Copilot 类 | AI 代码补全，不理解业务上下文 | AI 在限界上下文内工作，有结构约束    |
+| 纯 Harness | 仅定义边界，不生成代码      | DSL 建模 + 代码生成 + AI 补全 |
 
 ## 约束
 
@@ -139,15 +207,7 @@ project/
 | Task 3 | 代码生成器          | 🔄 进行中 |
 | Task 4 | Spring Boot 集成 | ⏳ 待开始  |
 
-### Task 2 DSL 解析器功能
-
-- **ANTLR4 语法**：支持 Service、Entity、Enum、Controller、Util、Component
-- **3-Pass Pipeline**：Discovery → Indexing → Linking
-- **类型系统**：Primitive、Entity、Enum、Generic (List/Set/Map)、Wildcard
-- **跨模块引用**：两段式/三段式 CallReference 自动解析
-- **代码生成测试**：基于 ModuleContext 的 Java 实体类生成测试
-
-详细设计见 [sessions/13\_Phase1\_Task2\_完成\_20260502.md](sessions/13_Phase1_Task2_完成_20260502.md)
+详细进度见 [sessions/INDEX.md](sessions/INDEX.md)
 
 ## 许可证
 
@@ -158,12 +218,7 @@ project/
 Flowaid 的命名包含多层含义：
 
 - **Flow** - 业务流程（Business Flow）
-- **Aid** - 辅助（Aid）
-- **AI** - AI 友好（AI-friendly）
-- **Design** - 辅助设计（Design aid）
+- **Aid** - 辅助（Tool-aiding）
+- **AI** - AI 驱动（AI-powered）
 
-合起来，Flowaid 是一款辅助业务流程设计的 AI 友好工具。
-
-## 一些友情提示
-
-github代码更新可能延迟
+合起来，Flowaid 是一款**以 AI 为驱动、辅助业务流程设计的 Harness 工具**。
