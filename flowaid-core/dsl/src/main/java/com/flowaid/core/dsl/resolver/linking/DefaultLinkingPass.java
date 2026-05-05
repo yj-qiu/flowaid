@@ -15,7 +15,6 @@ import com.flowaid.core.dsl.model.type.EnumType;
 
 import java.nio.file.Path;
 import java.util.Map;
-import java.util.Objects;
 import java.util.function.BiFunction;
 
 /**
@@ -166,20 +165,21 @@ public class DefaultLinkingPass implements LinkingPass {
         SymbolTable moduleScope = currentScope.getParent();
         if (entityType.isInline()) {
             // 内联实体自动提升
-            // 1. 创建一个虚拟实体文件，用于存储内联字段
-            Range range = entityType.range();
-            Path filePath = entityType.filePath();
+            // 1. 计算提升后的标识符
             String moduleName = moduleScope.getScopeName()
                     .orElseThrow(() -> new IllegalStateException("Module scope must have a name"));
-            String identifier = moduleName + "$"
-                    + entityType.identifier().orElse(String.valueOf(Math.abs(
-                            Objects.hash(range, range.line(), range.column()) // 基于range对象和行列号哈希
-                    ))
-            );
-            EntityFile entityFile = new EntityFile(identifier, null, entityType.inlineFields(), range, filePath);
+            String identifier = entityType.promotedIdentifier(moduleName);
 
-            // 2. 注册到Module Context
-            context.addEntity(entityFile, moduleName);
+            Range range = entityType.range();
+            Path filePath = entityType.filePath();
+
+            // 2. 查找是否已存在，存在则复用，不存在则创建并注册
+            EntityFile entityFile = context.getEntity(identifier, moduleName)
+                    .orElseGet(() -> {
+                        EntityFile newFile = new EntityFile(identifier, null, entityType.inlineFields(), range, filePath);
+                        context.addEntity(newFile, moduleName);
+                        return newFile;
+                    });
 
             // 3. 更新实体引用，指向虚拟实体文件
             Reference<EntityFile> ref = Reference.single(identifier, filePath, range, EntityFile.class);
@@ -198,20 +198,21 @@ public class DefaultLinkingPass implements LinkingPass {
         SymbolTable moduleScope = currentScope.getParent();
         if (enumType.isInline()) {
             // 内联枚举自动提升
-            // 1. 创建一个虚拟枚举文件，用于存储内联值
-            Range range = enumType.range();
-            Path filePath = enumType.filePath();
+            // 1. 计算提升后的标识符
             String moduleName = moduleScope.getScopeName()
                     .orElseThrow(() -> new IllegalStateException("Module scope must have a name"));
-            String identifier = moduleName + "$"
-                    + enumType.identifier().orElse(String.valueOf(Math.abs(
-                            Objects.hash(range, range.line(), range.column())
-                    ))
-            );
-            EnumFile enumFile = new EnumFile(identifier, enumType.inlineValues(), range, filePath);
+            String identifier = enumType.promotedIdentifier(moduleName);
 
-            // 2. 注册到Module Context
-            context.addEnum(enumFile, moduleName);
+            Range range = enumType.range();
+            Path filePath = enumType.filePath();
+
+            // 2. 查找是否已存在，存在则复用，不存在则创建并注册
+            EnumFile enumFile = context.getEnum(identifier, moduleName)
+                    .orElseGet(() -> {
+                        EnumFile newFile = new EnumFile(identifier, enumType.inlineValues(), range, filePath);
+                        context.addEnum(newFile, moduleName);
+                        return newFile;
+                    });
 
             // 3. 更新枚举引用，指向虚拟枚举文件
             Reference<EnumFile> ref = Reference.single(identifier, filePath, range, EnumFile.class);

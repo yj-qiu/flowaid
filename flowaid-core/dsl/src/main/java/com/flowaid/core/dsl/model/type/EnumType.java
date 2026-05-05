@@ -1,12 +1,10 @@
 package com.flowaid.core.dsl.model.type;
 
-import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.EnumFile;
 
 import java.nio.file.Path;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -98,5 +96,28 @@ public class EnumType extends Type {
     /** 是否为匿名内联 */
     public boolean isAnonymous() {
         return identifier == null && reference == null;
+    }
+
+    /**
+     * 生成用于提升的标识符
+     * 具名内联：moduleName$名称
+     * 匿名内联：基于内联值语义内容的哈希
+     */
+    public String promotedIdentifier(String moduleName) {
+        if (isReference()) {
+            return reference.rawText();
+        }
+        if (identifier != null) {
+            return moduleName + "$" + identifier;
+        }
+        return moduleName + "$" + valuesSignature();
+    }
+
+    private String valuesSignature() {
+        int hash = 17;
+        for (String value : inlineValues) {
+            hash = 31 * hash + value.hashCode();
+        }
+        return String.valueOf(Math.abs(hash));
     }
 }

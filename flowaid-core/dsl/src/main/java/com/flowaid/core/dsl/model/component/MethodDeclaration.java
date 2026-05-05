@@ -7,6 +7,7 @@ import com.flowaid.core.dsl.model.type.Type;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * 方法声明。
@@ -67,8 +68,8 @@ public class MethodDeclaration extends Node {
     }
 
     /** 方法描述 */
-    public Description description() {
-        return description;
+    public Optional<Description> description() {
+        return Optional.ofNullable(description);
     }
 
     /** 业务逻辑描述 */

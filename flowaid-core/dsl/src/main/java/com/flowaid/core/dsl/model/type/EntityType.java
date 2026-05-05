@@ -9,6 +9,7 @@ import com.flowaid.core.dsl.model.core.Reference;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -62,13 +63,13 @@ public class EntityType extends Type {
 
     @Override
     public String getTypeName() {
+        if (isReference()) {
+            return reference.rawText();
+        }
         if (identifier != null) {
             return identifier;
         }
-        if (reference != null) {
-            return reference.rawText();
-        }
-        return "anonymousEntity";
+        return fieldsSignature();
     }
 
     /** 实体名称（具名内联时） */
@@ -104,5 +105,39 @@ public class EntityType extends Type {
     /** 是否为匿名内联 */
     public boolean isAnonymous() {
         return identifier == null && reference == null;
+    }
+
+    /**
+     * 生成用于提升的标识符
+     * 具名内联：直接使用名称
+     * 匿名内联：基于字段语义内容的哈希
+     */
+    public String promotedIdentifier(String moduleName) {
+        return moduleName + "$" + Objects.requireNonNullElseGet(identifier, this::fieldsSignature);
+    }
+
+    /**
+     * 字段签名：用于计算匿名内联类型的唯一标识
+     */
+    private String fieldsSignature() {
+        int hash = 17;
+        for (FieldDeclaration field : inlineFields) {
+            hash = 31 * hash + field.identifier().hashCode();
+            hash = 31 * hash + typeSignature(field.type());
+        }
+        return String.valueOf(Math.abs(hash));
+    }
+
+    private int typeSignature(Type type) {
+        if (type == null) {
+            return 0;
+        }
+        if (type instanceof EntityType entityType) {
+            return entityType.getTypeName().hashCode();
+        }
+        if (type instanceof EnumType enumType) {
+            return enumType.getTypeName().hashCode();
+        }
+        return type.getTypeName().hashCode();
     }
 }

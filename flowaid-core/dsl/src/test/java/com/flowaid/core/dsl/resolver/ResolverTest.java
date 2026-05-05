@@ -2,13 +2,10 @@ package com.flowaid.core.dsl.resolver;
 
 import com.flowaid.core.dsl.model.component.CallReference;
 import com.flowaid.core.dsl.model.component.Delegates;
-import com.flowaid.core.dsl.model.component.EndpointDeclaration;
 import com.flowaid.core.dsl.model.component.Parameter;
 import com.flowaid.core.dsl.model.context.ModuleContext;
-import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.ControllerFile;
 import com.flowaid.core.dsl.model.definition.ServiceFile;
-import com.flowaid.core.dsl.model.type.Type;
 import org.junit.Test;
 
 import java.io.File;
@@ -17,10 +14,10 @@ import java.util.List;
 
 import static org.junit.Assert.*;
 
-public class CrossModuleReferenceTest {
+public class ResolverTest {
 
     @Test
-    public void shouldResolveCrossModuleCallReference() {
+    public void shouldResolveCrossModuleAndInlineTypes() {
         Path modulePath = Path.of("src/test/.flowaid");
         DslProcessor processor = new FlowaidDslProcessor();
         ModuleContext context = processor.process(modulePath);
@@ -28,6 +25,7 @@ public class CrossModuleReferenceTest {
         System.out.println("=== Module Context ===");
         System.out.println("Modules: " + context.allModules().keySet());
         System.out.println("Services: " + context.allServices().keySet());
+        System.out.println("Entities: " + context.allEntities().keySet());
         System.out.println("Global scope symbols: " + context.getGlobalSymbols().allSymbols().keySet());
 
         var moduleScope = context.getGlobalSymbols().getChildScope("order");
@@ -81,6 +79,26 @@ public class CrossModuleReferenceTest {
         System.out.println("=== All Enums in OrderController ===");
         List<Parameter> parameters = orderController.endpoints().stream().flatMap(endpoint -> endpoint.parameterList().stream()).toList();
         parameters.forEach(p -> p.defaultValue().filter(v -> v.enumFile() != null).ifPresent(v -> System.out.println(v.enumFile().rawText() + " isResolved: " + v.enumFile().isResolved())));
+
+        System.out.println("=== Promoted Inline Entities ===");
+        context.allEntities().forEach((key, entity) -> {
+            if (key.contains("$")) {
+                System.out.println("Inline entity: " + key);
+                if (entity.entityBody() != null) {
+                    entity.entityBody().forEach(field ->
+                            System.out.println("  - " + field.identifier() + ": " + (field.type() != null ? field.type().getTypeName() : "unknown"))
+                    );
+                }
+            }
+        });
+
+        System.out.println("=== Promoted Inline Enums ===");
+        context.allEnums().forEach((key, enumFile) -> {
+            if (key.contains("$")) {
+                System.out.println("Inline enum: " + key);
+                System.out.println("  values: " + enumFile.enumBody());
+            }
+        });
 
     }
 }
