@@ -73,8 +73,8 @@ public class MethodDeclaration extends Node {
     }
 
     /** 业务逻辑描述 */
-    public Business business() {
-        return business;
+    public Optional<Business> business() {
+        return Optional.ofNullable(business);
     }
 
     /** 调用的其他服务方法列表 */

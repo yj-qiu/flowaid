@@ -4,11 +4,9 @@ import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.EnumFile;
-import com.flowaid.core.dsl.model.type.EnumType;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -40,8 +38,21 @@ public class Literal extends Node {
         return children;
     }
 
-    /** 字面量文本值 */
+    /** 字面量文本值（原始值，含引号） */
     public String value() {
+        return value;
+    }
+
+    /** 字面量文本值（去掉引号） */
+    public String unquotedValue() {
+        if (value == null || value.length() < 2) {
+            return value;
+        }
+        char first = value.charAt(0);
+        char last = value.charAt(value.length() - 1);
+        if ((first == '"' && last == '"') || (first == '\'' && last == '\'')) {
+            return value.substring(1, value.length() - 1);
+        }
         return value;
     }
 

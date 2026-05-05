@@ -50,16 +50,16 @@
                 <version>${junit.version}</version>
                 <scope>test</scope>
             </dependency>
-            <dependency>
-                <groupId>com.flowaid</groupId>
-                <artifactId>flowaid-core-dsl</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.flowaid</groupId>
-                <artifactId>flowaid-core-engine</artifactId>
-                <version>${project.version}</version>
-            </dependency>
+<!--            <dependency>-->
+<!--                <groupId>com.flowaid</groupId>-->
+<!--                <artifactId>flowaid-core-dsl</artifactId>-->
+<!--                <version>${project.version}</version>-->
+<!--            </dependency>-->
+<!--            <dependency>-->
+<!--                <groupId>com.flowaid</groupId>-->
+<!--                <artifactId>flowaid-core-engine</artifactId>-->
+<!--                <version>${project.version}</version>-->
+<!--            </dependency>-->
         </dependencies>
     </dependencyManagement>
 

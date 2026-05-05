@@ -8,6 +8,7 @@ import com.flowaid.core.dsl.model.core.Range;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * 控制器文件，对应 DSL 中的 controller 关键字。
@@ -48,8 +49,8 @@ public class ControllerFile extends FlowaidFile {
     }
 
     /** 控制器描述 */
-    public Description description() {
-        return description;
+    public Optional<Description> description() {
+        return Optional.ofNullable(description);
     }
 
     /** 基础路径 */

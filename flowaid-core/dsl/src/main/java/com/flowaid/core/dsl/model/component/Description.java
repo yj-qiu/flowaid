@@ -26,8 +26,21 @@ public class Description extends Node {
         return Collections.emptyList();
     }
 
-    /** 描述文本内容 */
+    /** 描述文本内容（原始值，含引号） */
     public String value() {
+        return value;
+    }
+
+    /** 描述文本内容（去掉引号） */
+    public String unquotedValue() {
+        if (value == null || value.length() < 2) {
+            return value;
+        }
+        char first = value.charAt(0);
+        char last = value.charAt(value.length() - 1);
+        if ((first == '"' && last == '"') || (first == '\'' && last == '\'')) {
+            return value.substring(1, value.length() - 1);
+        }
         return value;
     }
 }

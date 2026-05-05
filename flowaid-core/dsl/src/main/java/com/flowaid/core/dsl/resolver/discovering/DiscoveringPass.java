@@ -466,7 +466,7 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
                     // business: "自然语言描述的业务逻辑"
                     if (prop.businessProperty() != null) {
                         if (!hasBusiness) {
-                            String text = prop.businessProperty().getText();
+                            String text = prop.businessProperty().StringLiteral().getText();
                             business = new Business(text, createRange(prop.businessProperty()), sourceFile);
                         }
                         checkDuplicate(hasBusiness, "method business", prop.businessProperty());
