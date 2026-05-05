@@ -92,7 +92,9 @@ graph TB
 
 ### 示例：订单退款流程
 
-**Step 1: DSL 建模**
+**Step 1: 建模**
+
+图形化建模或直接修改DSL，形成唯一真理
 
 ```fld
 module order {
