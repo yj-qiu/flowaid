@@ -1,40 +1,30 @@
-<#-- ServiceImpl.ftl -->
+<#-- serviceImpl.ftl -->
 <#-- 生成 Service 实现类骨架 -->
-<#-- 由 Flowaid Code Generator 生成 -->
-<#-- 生成时间: ${.now?string("yyyy-MM-dd HH:mm:ss")} -->
-/*
- * 由 Flowaid Code Generator 生成
- * 生成时间: ${.now?string("yyyy-MM-dd HH:mm:ss")}
- */
-package ${packageName};
+<#include "shared/header.ftl" />
+package ${data.packageName};
 
-<#list imports as import>
-import ${import};
-</#list>
+<#include "shared/imports.ftl" />
 
-<#if description??>
-/**
-<#list description?split("\n") as line>
- * ${line?trim}
-</#list>
- */
-</#if>
+<#assign description = data.description!"" />
+<#include "shared/classJavadoc.ftl" />
 @Service
-public class ${serviceNameImpl} implements ${serviceName} {
+public class ${data.serviceNameImpl} extends ${data.extendsType} implements ${data.implementsType} {
 
-<#list dependencies as dep>
+<#list data.dependencies as dep>
     @Autowired
     private ${dep.typeName} ${dep.variableName};
 
 </#list>
-<#list methods as method>
-<#if method.description??>
+<#list data.methods as method>
     /**
-<#list method.description?split("\n") as line>
-     * ${line?trim}
+     * ${method.description?trim}
+<#list method.parameters as param>
+     * @param ${param.name} ${param.description!''}
 </#list>
-     */
+<#if method.returnType.typeName?? && method.returnType.typeName != 'void'>
+     * @return
 </#if>
+     */
     @Override
     public ${method.returnType.typeName} ${method.name}(<#list method.parameters as param>${param.type.typeName} ${param.name}<#sep>, </#sep></#list>) {
 <#if method.business??>

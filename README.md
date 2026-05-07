@@ -203,7 +203,7 @@ graph TB
     end
 
     Web["flowaid-web<br/>浏览器前端"]
-    IDE["flowaid-ide<br/>IDE 插件（WebView + DSL语言高亮）"]
+    IDE["flowaid-ide<br/>IDE 插件（WebView + DSL语法高亮）"]
     CLI["flowaid-cli<br/>命令行工具"]
 
     Web --> Server
@@ -215,7 +215,7 @@ graph TB
 
 | 模块             | 主要技术栈       | 职责                         |
 | -------------- | ----------- | -------------------------- |
-| flowaid-core   | Java        | DSL 解析、代码生成、Java 代码反向解析    |
+| flowaid-core   | Antlr + FreeMaker        | DSL 解析、代码生成、Java 代码反向解析    |
 | flowaid-ai     | LangChain   | LLM 调用、Prompt 工程、对话管理      |
 | flowaid-server | Spring Boot | 核心服务：API、文件管理、多人协作、建模服务    |
 | flowaid-web    | Vue.js      | 浏览器前端                      |

@@ -1,0 +1,38 @@
+<#-- component.ftl -->
+<#-- 生成 Component 组件类 -->
+<#include "shared/header.ftl" />
+package ${data.packageName};
+
+<#include "shared/imports.ftl" />
+
+<#assign description = data.description!"" />
+<#include "shared/classJavadoc.ftl" />
+@Component
+public class ${data.className} {
+
+<#list data.dependencies as dep>
+    @Autowired
+    private ${dep.typeName} ${dep.variableName};
+
+</#list>
+<#list data.methods as method>
+    /**
+     * ${method.description?trim}
+<#list method.parameters as param>
+     * @param ${param.name} ${param.description!''}
+</#list>
+<#if method.returnType.typeName?? && method.returnType.typeName != 'void'>
+     * @return
+</#if>
+     */
+    public ${method.returnType.typeName} ${method.name}(<#list method.parameters as param>${param.type.typeName} ${param.name}<#sep>, </#sep></#list>) {
+<#if method.business??>
+<#list method.business?split("\n") as line>
+        // TODO: ${line?trim}
+</#list>
+</#if>
+        throw new UnsupportedOperationException("Not implemented yet");
+    }
+
+</#list>
+}

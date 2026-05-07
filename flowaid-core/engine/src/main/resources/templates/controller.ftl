@@ -1,41 +1,31 @@
-<#-- Controller.ftl -->
+<#-- controller.ftl -->
 <#-- 生成 Controller 骨架 -->
-<#-- 由 Flowaid Code Generator 生成 -->
-<#-- 生成时间: ${.now?string("yyyy-MM-dd HH:mm:ss")} -->
-/*
- * 由 Flowaid Code Generator 生成
- * 生成时间: ${.now?string("yyyy-MM-dd HH:mm:ss")}
- */
-package ${packageName};
+<#include "shared/header.ftl" />
+package ${data.packageName};
 
-<#list imports as import>
-import ${import};
-</#list>
+<#include "shared/imports.ftl" />
 
-<#if description??>
-/**
-<#list description?split("\n") as line>
- * ${line?trim}
-</#list>
- */
-</#if>
+<#assign description = data.description!"" />
+<#include "shared/classJavadoc.ftl" />
 @RestController
-@RequestMapping("${basePath}")
-public class ${className} {
+@RequestMapping("${data.basePath}")
+public class ${data.className} {
 
-<#list dependencies as dep>
+<#list data.dependencies as dep>
     @Autowired
     private ${dep.typeName} ${dep.variableName};
 </#list>
 
-<#list endpoints as endpoint>
-<#if endpoint.description??>
+<#list data.endpoints as endpoint>
     /**
-<#list endpoint.description?split("\n") as line>
-     * ${line?trim}
+     * ${endpoint.description?trim}
+<#list endpoint.parameters as param>
+     * @param ${param.name} ${param.description!''}
 </#list>
-     */
+<#if endpoint.returnType.typeName?? && endpoint.returnType.typeName != 'void'>
+     * @return
 </#if>
+     */
     @${endpoint.httpMethod}Mapping("${endpoint.path.path}")
     public ${endpoint.returnType.typeName} ${endpoint.identifier}(<#list endpoint.parameters as param>${param.type.typeName} ${param.name}<#sep>, </#sep></#list>) {
 <#if endpoint.delegates??>

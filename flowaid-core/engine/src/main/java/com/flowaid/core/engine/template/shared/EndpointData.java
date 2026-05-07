@@ -1,11 +1,11 @@
-package com.flowaid.core.engine.template;
+package com.flowaid.core.engine.template.shared;
 
 import java.util.List;
 
 public record EndpointData(
     String identifier,
     String httpMethod,
-    PathData path,
+    String path,
     TypeData returnType,
     List<ParameterData> parameters,
     String description,
