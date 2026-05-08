@@ -8,11 +8,11 @@ package ${data.packageName};
 <#assign description = data.description!"" />
 <#include "shared/classJavadoc.ftl" />
 @Service
-public class ${data.serviceNameImpl} extends ${data.extendsType} implements ${data.implementsType} {
+public class ${data.serviceNameImpl} extends ${data.extendsType.typeName} implements ${data.implementsType.typeName} {
 
 <#list data.dependencies as dep>
     @Autowired
-    private ${dep.typeName} ${dep.variableName};
+    private ${dep.type.typeName} ${dep.variableName};
 
 </#list>
 <#list data.methods as method>

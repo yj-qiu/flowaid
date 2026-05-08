@@ -1,15 +1,16 @@
 package com.flowaid.core.engine.template;
 
-import com.flowaid.core.engine.template.shared.MethodData;
-import com.flowaid.core.engine.template.shared.TypeData;
 import java.util.List;
+
+import com.flowaid.core.engine.template.component.MethodData;
+import com.flowaid.core.engine.template.component.TypeData;
 
 public record ServiceData(
     String packageName,
     String className,
     String description,
     TypeData extendsType,
-    String entityTypeName,
+    TypeData entityType,
     List<MethodData> methods,
     List<String> imports
 ) {

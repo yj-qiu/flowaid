@@ -73,7 +73,9 @@ public class EnumType extends Type {
         return Optional.ofNullable(reference);
     }
 
-    /** 用于内联枚举自动提升 */
+    /**
+     * 用于内联枚举自动提升，仅供 LinkingPass 在模块内调用，禁止在其他位置使用
+     */
     public void setReference(Reference<EnumFile> reference) {
         this.reference = reference;
     }

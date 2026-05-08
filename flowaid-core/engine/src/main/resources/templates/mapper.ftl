@@ -8,6 +8,6 @@ package ${data.packageName};
 <#assign description = data.description!"" />
 <#include "shared/classJavadoc.ftl" />
 @Mapper
-public interface ${data.className} extends BaseMapper<${data.entityTypeName}> {
+public interface ${data.className} extends BaseMapper<${data.entityType.typeName}> {
 
 }

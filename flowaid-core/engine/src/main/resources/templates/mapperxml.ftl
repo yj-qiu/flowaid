@@ -4,7 +4,7 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="${data.namespace}">
 
-    <resultMap id="BaseResultMap" type="${data.entityType}">
+    <resultMap id="BaseResultMap" type="${data.entityType.importPath}">
         <id column="${data.idColumn}" property="id" />
 <#list data.fields as field>
 <#if field.name != 'id'>

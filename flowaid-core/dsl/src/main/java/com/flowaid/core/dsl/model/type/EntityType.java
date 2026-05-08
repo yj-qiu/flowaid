@@ -82,7 +82,9 @@ public class EntityType extends Type {
         return Optional.ofNullable(reference);
     }
 
-    /** 用于内联对象的自动提升 */
+    /**
+     * 用于内联对象的自动提升，仅供 LinkingPass 在模块内调用，禁止在其他位置使用
+     */
     public void setReference(Reference<EntityFile> reference) {
         this.reference = reference;
     }

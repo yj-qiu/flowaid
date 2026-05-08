@@ -13,14 +13,13 @@
     <artifactId>flowaid-core-engine</artifactId>
     <packaging>jar</packaging>
 
-    <name>Flowaid Core Generator</name>
+    <name>Flowaid Core Engine</name>
     <description>代码生成模块</description>
 
     <dependencies>
         <dependency>
             <groupId>com.flowaid</groupId>
             <artifactId>flowaid-core-dsl</artifactId>
-            <version>${project.version}</version>
         </dependency>
         <dependency>
             <groupId>org.freemarker</groupId>

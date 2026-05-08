@@ -61,6 +61,7 @@ public class CallReference extends Node {
 
     /**
      * 在{@link LinkingPass}，两段式引用会升级为三段式引用，此时会设置模块引用
+     * 仅供 LinkingPass 在模块内调用，禁止在其他位置使用
      * @param module 模块引用
      */
     public void setModule(Reference<ModuleFile> module) {

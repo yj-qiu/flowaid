@@ -202,9 +202,9 @@ graph TB
         Modeling["建模服务"]
     end
 
-    Web["flowaid-web<br/>浏览器前端"]
-    IDE["flowaid-ide<br/>IDE 插件（WebView + DSL语法高亮）"]
-    CLI["flowaid-cli<br/>命令行工具"]
+    Web["flowaid-web (浏览器前端)"]
+    IDE["flowaid-ide (IDE 插件)"]
+    CLI["flowaid-cli (命令行工具)"]
 
     Web --> Server
     IDE --> Server

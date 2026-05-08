@@ -7,7 +7,7 @@ package ${data.packageName};
 
 <#assign description = data.description!"" />
 <#include "shared/classJavadoc.ftl" />
-public interface ${data.className} extends ${data.extendsType.typeName}<${data.entityTypeName}> {
+public interface ${data.className} extends ${data.extendsType.typeName}<${data.entityType.typeName}> {
 
 <#list data.methods as method>
     /**

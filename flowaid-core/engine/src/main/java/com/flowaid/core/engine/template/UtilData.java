@@ -1,7 +1,8 @@
 package com.flowaid.core.engine.template;
 
-import com.flowaid.core.engine.template.shared.MethodData;
 import java.util.List;
+
+import com.flowaid.core.engine.template.component.MethodData;
 
 public record UtilData(
     String packageName,

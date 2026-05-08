@@ -1,7 +1,8 @@
 package com.flowaid.core.engine.template;
 
-import com.flowaid.core.engine.template.shared.FieldData;
 import java.util.List;
+
+import com.flowaid.core.engine.template.component.FieldData;
 
 public record EntityData(
     String packageName,

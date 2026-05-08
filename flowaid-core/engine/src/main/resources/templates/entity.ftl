@@ -7,6 +7,7 @@ package ${data.packageName};
 
 <#assign description = data.description!"" />
 <#include "shared/classJavadoc.ftl" />
+@Data
 @TableName("${data.tableName}")
 public class ${data.className} extends BaseEntity {
 
@@ -15,7 +16,7 @@ public class ${data.className} extends BaseEntity {
      * ${field.description?trim}
      */
     @TableField("${field.columnName}")
-    private ${field.typeName} ${field.name}<#if field.defaultValue??> = ${field.defaultValue}</#if>;
+    private ${field.type.typeName} ${field.name}<#if field.defaultValue??> = ${field.defaultValue}</#if>;
 
 </#list>
 }

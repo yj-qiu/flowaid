@@ -1,15 +1,15 @@
 package com.flowaid.core.engine.template;
 
-import com.flowaid.core.engine.template.shared.FieldData;
 import java.util.List;
+
+import com.flowaid.core.engine.template.component.FieldData;
+import com.flowaid.core.engine.template.component.TypeData;
 
 public record MapperData(
     String packageName,
     String className,
     String namespace,
-    String entityType,
-    String entityTypeName,
-    String idColumn,
+    TypeData entityType,
     List<FieldData> fields,
     List<String> imports
 ) {

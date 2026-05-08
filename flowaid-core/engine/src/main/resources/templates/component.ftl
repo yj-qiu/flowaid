@@ -12,7 +12,7 @@ public class ${data.className} {
 
 <#list data.dependencies as dep>
     @Autowired
-    private ${dep.typeName} ${dep.variableName};
+    private ${dep.type.typeName} ${dep.variableName};
 
 </#list>
 <#list data.methods as method>
