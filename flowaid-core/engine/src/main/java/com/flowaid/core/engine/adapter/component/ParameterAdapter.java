@@ -5,21 +5,21 @@ import com.flowaid.core.engine.adapter.AdapterRegistry;
 import com.flowaid.core.engine.adapter.TemplateAdapter;
 import com.flowaid.core.engine.template.component.ParameterData;
 
-public class ParameterDataAdapter implements TemplateAdapter<Parameter, ParameterData> {
+public class ParameterAdapter implements TemplateAdapter<Parameter, ParameterData> {
 
     private final AdapterRegistry registry;
-    private final TypeDataAdapter typeDataAdapter;
+    private final TypeAdapter typeAdapter;
 
-    public ParameterDataAdapter(AdapterRegistry registry) {
+    public ParameterAdapter(AdapterRegistry registry) {
         this.registry = registry;
-        this.typeDataAdapter = registry.get(TypeDataAdapter.class);
+        this.typeAdapter = registry.get(TypeAdapter.class);
     }
 
     @Override
     public ParameterData adapt(String moduleName, Parameter param) {
         return new ParameterData(
                 param.identifier(),
-                typeDataAdapter.adapt(moduleName, param.parameterType()),
+                typeAdapter.adapt(moduleName, param.parameterType()),
                 null
         );
     }

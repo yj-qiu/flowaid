@@ -1,14 +1,14 @@
 package com.flowaid.core.engine.adapter;
 
+import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.definition.ComponentFile;
-import com.flowaid.core.engine.adapter.component.CallReferenceDependencyDataAdapter;
-import com.flowaid.core.engine.adapter.component.MethodDataAdapter;
+import com.flowaid.core.engine.adapter.component.MethodAdapter;
 import com.flowaid.core.engine.template.ComponentData;
 import com.flowaid.core.engine.template.component.DependencyData;
 import com.flowaid.core.engine.template.component.MethodData;
-import com.flowaid.core.engine.util.ImportsCollector;
+import com.flowaid.core.engine.util.DependencyCollector;
+import com.flowaid.core.engine.util.ImportCollector;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ComponentAdapter implements TemplateAdapter<ComponentFile, ComponentData> {
@@ -22,21 +22,23 @@ public class ComponentAdapter implements TemplateAdapter<ComponentFile, Componen
     @Override
     public ComponentData adapt(String moduleName, ComponentFile component) {
         String basePackage = registry.config().basePackage();
-
         String packageName = basePackage + "." + moduleName + ".component";
         String className = component.identifier();
 
         String description = component.description()
-                .map(d -> d.unquotedValue())
+                .map(Description::unquotedValue)
                 .orElse(null);
 
-        MethodDataAdapter methodDataAdapter = registry.get(MethodDataAdapter.class);
+        MethodAdapter methodAdapter = registry.get(MethodAdapter.class);
         List<MethodData> methods = component.methods().stream()
-                .map(m -> methodDataAdapter.adapt(moduleName, m))
+                .map(m -> methodAdapter.adapt(moduleName, m))
                 .toList();
 
-        List<DependencyData> dependencies = collectDependencies(moduleName, component);
-        List<String> imports = ImportsCollector.stream()
+        List<DependencyData> dependencies = DependencyCollector.stream()
+                .collectMethods(methods)
+                .toList();
+
+        List<String> imports = ImportCollector.stream()
                 .collectMethods(methods)
                 .collectDependencies(dependencies)
                 .toList();
@@ -49,17 +51,5 @@ public class ComponentAdapter implements TemplateAdapter<ComponentFile, Componen
                 dependencies,
                 imports
         );
-    }
-
-    private List<DependencyData> collectDependencies(String moduleName, ComponentFile component) {
-        List<DependencyData> dependencies = new ArrayList<>();
-        CallReferenceDependencyDataAdapter dependencyAdapter = registry.get(CallReferenceDependencyDataAdapter.class);
-        for (var dep : component.dependencies()) {
-            DependencyData dependency = dependencyAdapter.adapt(moduleName, dep);
-            if (!dependencies.contains(dependency)) {
-                dependencies.add(dependency);
-            }
-        }
-        return dependencies;
     }
 }

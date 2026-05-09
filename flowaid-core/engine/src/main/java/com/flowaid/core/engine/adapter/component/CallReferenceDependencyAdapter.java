@@ -8,11 +8,11 @@ import com.flowaid.core.engine.template.component.DependencyData;
 import com.flowaid.core.engine.template.component.TypeData;
 import com.flowaid.core.engine.util.StringUtils;
 
-public class CallReferenceDependencyDataAdapter implements TemplateAdapter<CallReference, DependencyData> {
+public class CallReferenceDependencyAdapter implements TemplateAdapter<CallReference, DependencyData> {
 
     private final AdapterRegistry registry;
 
-    public CallReferenceDependencyDataAdapter(AdapterRegistry registry) {
+    public CallReferenceDependencyAdapter(AdapterRegistry registry) {
         this.registry = registry;
     }
 

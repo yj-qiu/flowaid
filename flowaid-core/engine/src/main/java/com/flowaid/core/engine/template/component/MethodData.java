@@ -7,6 +7,7 @@ public record MethodData(
     String description,
     TypeData returnType,
     List<ParameterData> parameters,
-    String business
+    String business,
+    List<DependencyData> dependencies
 ) {
 }

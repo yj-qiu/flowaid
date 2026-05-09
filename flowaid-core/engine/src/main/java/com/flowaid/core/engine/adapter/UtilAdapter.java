@@ -1,10 +1,11 @@
 package com.flowaid.core.engine.adapter;
 
+import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.definition.UtilFile;
 import com.flowaid.core.engine.template.UtilData;
 import com.flowaid.core.engine.template.component.MethodData;
-import com.flowaid.core.engine.adapter.component.MethodDataAdapter;
-import com.flowaid.core.engine.util.ImportsCollector;
+import com.flowaid.core.engine.adapter.component.MethodAdapter;
+import com.flowaid.core.engine.util.ImportCollector;
 
 import java.util.List;
 
@@ -24,15 +25,15 @@ public class UtilAdapter implements TemplateAdapter<UtilFile, UtilData> {
         String className = util.identifier();
 
         String description = util.description()
-                .map(d -> d.unquotedValue())
+                .map(Description::unquotedValue)
                 .orElse(null);
 
-        MethodDataAdapter methodDataAdapter = registry.get(MethodDataAdapter.class);
+        MethodAdapter methodAdapter = registry.get(MethodAdapter.class);
         List<MethodData> methods = util.methods().stream()
-                .map(m -> methodDataAdapter.adapt(moduleName, m))
+                .map(m -> methodAdapter.adapt(moduleName, m))
                 .toList();
 
-        List<String> imports = ImportsCollector.stream()
+        List<String> imports = ImportCollector.stream()
                 .collectMethods(methods)
                 .toList();
 

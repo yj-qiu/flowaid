@@ -7,11 +7,11 @@ import com.flowaid.core.engine.template.component.DependencyData;
 import com.flowaid.core.engine.template.component.TypeData;
 import com.flowaid.core.engine.util.StringUtils;
 
-public class DelegatesDependencyDataAdapter implements TemplateAdapter<Delegates, DependencyData> {
+public class DelegatesDependencyAdapter implements TemplateAdapter<Delegates, DependencyData> {
 
     private final AdapterRegistry registry;
 
-    public DelegatesDependencyDataAdapter(AdapterRegistry registry) {
+    public DelegatesDependencyAdapter(AdapterRegistry registry) {
         this.registry = registry;
     }
 

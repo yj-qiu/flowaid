@@ -4,17 +4,19 @@ import com.flowaid.core.dsl.model.definition.EntityFile;
 import com.flowaid.core.engine.template.MapperData;
 import com.flowaid.core.engine.template.component.FieldData;
 import com.flowaid.core.engine.template.component.TypeData;
-import com.flowaid.core.engine.util.ImportsCollector;
-import com.flowaid.core.engine.adapter.component.FieldDataAdapter;
+import com.flowaid.core.engine.util.ImportCollector;
+import com.flowaid.core.engine.adapter.component.FieldAdapter;
 
 import java.util.List;
 
 public class MapperAdapter implements TemplateAdapter<EntityFile, MapperData> {
 
     private final AdapterRegistry registry;
+    private final FieldAdapter fieldAdapter;
 
     public MapperAdapter(AdapterRegistry registry) {
         this.registry = registry;
+        this.fieldAdapter = registry.get(FieldAdapter.class);
     }
 
     @Override
@@ -24,7 +26,6 @@ public class MapperAdapter implements TemplateAdapter<EntityFile, MapperData> {
         String baseName = entity.identifier();
         String entityTypeName = baseName + "Entity";
         String className = baseName + "Mapper";
-
         String packageName = basePackage + "." + moduleName + ".mapper";
         String namespace = packageName + "." + className;
 
@@ -33,12 +34,11 @@ public class MapperAdapter implements TemplateAdapter<EntityFile, MapperData> {
                 basePackage + "." + moduleName + ".model." + entityTypeName
         );
 
-        FieldDataAdapter fieldDataAdapter = registry.get(FieldDataAdapter.class);
         List<FieldData> fields = entity.entityBody().stream()
-                .map(f -> fieldDataAdapter.adapt(moduleName, f))
+                .map(f -> fieldAdapter.adapt(moduleName, f))
                 .toList();
 
-        List<String> imports = ImportsCollector.stream()
+        List<String> imports = ImportCollector.stream()
                 .collectType(entityType)
                 .toList();
 

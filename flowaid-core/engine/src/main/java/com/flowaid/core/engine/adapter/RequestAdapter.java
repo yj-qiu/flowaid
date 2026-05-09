@@ -3,7 +3,8 @@ package com.flowaid.core.engine.adapter;
 import com.flowaid.core.dsl.model.definition.EntityFile;
 import com.flowaid.core.engine.template.RequestData;
 import com.flowaid.core.engine.template.component.FieldData;
-import com.flowaid.core.engine.adapter.component.FieldDataAdapter;
+import com.flowaid.core.engine.adapter.component.FieldAdapter;
+import com.flowaid.core.engine.util.ImportCollector;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,12 +24,14 @@ public class RequestAdapter implements TemplateAdapter<EntityFile, RequestData> 
         String packageName = basePackage + "." + moduleName + ".model.request";
         String className = entity.identifier();
 
-        FieldDataAdapter fieldDataAdapter = registry.get(FieldDataAdapter.class);
+        FieldAdapter fieldAdapter = registry.get(FieldAdapter.class);
         List<FieldData> fields = entity.entityBody().stream()
-                .map(f -> fieldDataAdapter.adapt(moduleName, f))
+                .map(f -> fieldAdapter.adapt(moduleName, f))
                 .toList();
 
-        List<String> imports = collectImports(fields);
+        List<String> imports = ImportCollector.stream()
+                .collectFields(fields)
+                .toList();
 
         return new RequestData(
                 packageName,
@@ -37,17 +40,5 @@ public class RequestAdapter implements TemplateAdapter<EntityFile, RequestData> 
                 fields,
                 imports
         );
-    }
-
-    private List<String> collectImports(List<FieldData> fields) {
-        List<String> imports = new ArrayList<>();
-        imports.add("lombok.Data");
-        for (FieldData field : fields) {
-            String importPath = field.type().importPath();
-            if (importPath != null && !imports.contains(importPath)) {
-                imports.add(importPath);
-            }
-        }
-        return imports;
     }
 }

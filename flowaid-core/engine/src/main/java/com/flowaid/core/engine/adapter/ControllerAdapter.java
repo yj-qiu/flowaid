@@ -1,47 +1,50 @@
 package com.flowaid.core.engine.adapter;
 
+import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.definition.ControllerFile;
 import com.flowaid.core.engine.template.ControllerData;
-import com.flowaid.core.engine.template.component.DelegatesData;
 import com.flowaid.core.engine.template.component.DependencyData;
 import com.flowaid.core.engine.template.component.EndpointData;
-import com.flowaid.core.engine.template.component.ParameterData;
-import com.flowaid.core.engine.adapter.component.EndpointDataAdapter;
-import com.flowaid.core.engine.util.ImportsCollector;
+import com.flowaid.core.engine.adapter.component.EndpointAdapter;
+import com.flowaid.core.engine.util.DependencyCollector;
+import com.flowaid.core.engine.util.ImportCollector;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class ControllerAdapter implements TemplateAdapter<ControllerFile, ControllerData> {
 
     private final AdapterRegistry registry;
+    private final EndpointAdapter endpointAdapter;
 
     public ControllerAdapter(AdapterRegistry registry) {
         this.registry = registry;
+        this.endpointAdapter = new EndpointAdapter(registry);
     }
 
     @Override
     public ControllerData adapt(String moduleName, ControllerFile controller) {
         String basePackage = registry.config().basePackage();
-
-        String identifier = controller.identifier();
-        String className = identifier;
+        String className = controller.identifier();
         String packageName = basePackage + "." + moduleName + ".controller";
+
         String basePath = controller.basePath().toString();
 
         String description = controller.description()
-                .map(d -> d.unquotedValue())
+                .map(Description::unquotedValue)
                 .orElse(null);
 
-        EndpointDataAdapter endpointDataAdapter = registry.get(EndpointDataAdapter.class);
         List<EndpointData> endpoints = controller.endpoints().stream()
-                .map(e -> endpointDataAdapter.adapt(moduleName, e))
+                .map(e -> endpointAdapter.adapt(moduleName, e))
                 .toList();
 
-        List<DependencyData> dependencies = collectDependencies(endpoints);
+        List<DependencyData> dependencies = DependencyCollector.stream()
+                .collectEndpoints(endpoints)
+                .toList();
 
-        List<String> imports = ImportsCollector.stream()
+        List<String> imports = ImportCollector.stream()
+                .collectEndpoints(endpoints)
                 .collectDependencies(dependencies)
+                .collect(basePackage + ".common.util.R")
                 .toList();
 
         return new ControllerData(
@@ -54,19 +57,5 @@ public class ControllerAdapter implements TemplateAdapter<ControllerFile, Contro
                 imports,
                 dependencies
         );
-    }
-
-    private List<DependencyData> collectDependencies(List<EndpointData> endpoints) {
-        List<DependencyData> dependencies = new ArrayList<>();
-        for (EndpointData endpoint : endpoints) {
-            DelegatesData delegates = endpoint.delegates();
-            if (delegates != null) {
-                DependencyData dependency = delegates.dependency();
-                if (!dependencies.contains(dependency)) {
-                    dependencies.add(dependency);
-                }
-            }
-        }
-        return dependencies;
     }
 }

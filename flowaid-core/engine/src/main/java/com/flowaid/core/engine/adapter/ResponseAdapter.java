@@ -3,7 +3,7 @@ package com.flowaid.core.engine.adapter;
 import com.flowaid.core.dsl.model.definition.EntityFile;
 import com.flowaid.core.engine.template.ResponseData;
 import com.flowaid.core.engine.template.component.FieldData;
-import com.flowaid.core.engine.adapter.component.FieldDataAdapter;
+import com.flowaid.core.engine.adapter.component.FieldAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,9 +23,9 @@ public class ResponseAdapter implements TemplateAdapter<EntityFile, ResponseData
         String packageName = basePackage + "." + moduleName + ".model.response";
         String className = entity.identifier();
 
-        FieldDataAdapter fieldDataAdapter = registry.get(FieldDataAdapter.class);
+        FieldAdapter fieldAdapter = registry.get(FieldAdapter.class);
         List<FieldData> fields = entity.entityBody().stream()
-                .map(f -> fieldDataAdapter.adapt(moduleName, f))
+                .map(f -> fieldAdapter.adapt(moduleName, f))
                 .toList();
 
         List<String> imports = collectImports(fields);

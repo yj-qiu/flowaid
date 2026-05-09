@@ -22,7 +22,7 @@ public class AdapterRegistry {
     public <T extends TemplateAdapter<?, ?>> T get(Class<T> adapterClass) {
         return (T) instances.computeIfAbsent(adapterClass, clazz -> {
             try {
-                return (TemplateAdapter<?, ?>) clazz.getDeclaredConstructor(AdapterRegistry.class).newInstance(this);
+                return (T) clazz.getDeclaredConstructor(AdapterRegistry.class).newInstance(this);
             } catch (Exception e) {
                 throw new RuntimeException("Failed to create adapter: " + clazz.getName(), e);
             }

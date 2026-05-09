@@ -1,11 +1,12 @@
 package com.flowaid.core.engine.adapter;
 
+import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.definition.ServiceFile;
 import com.flowaid.core.engine.template.ServiceData;
 import com.flowaid.core.engine.template.component.MethodData;
 import com.flowaid.core.engine.template.component.TypeData;
-import com.flowaid.core.engine.adapter.component.MethodDataAdapter;
-import com.flowaid.core.engine.util.ImportsCollector;
+import com.flowaid.core.engine.adapter.component.MethodAdapter;
+import com.flowaid.core.engine.util.ImportCollector;
 import com.flowaid.core.engine.util.StringUtils;
 
 import java.util.List;
@@ -15,20 +16,21 @@ public class ServiceAdapter implements TemplateAdapter<ServiceFile, ServiceData>
     private static final String ISERVICE_IMPORT = "com.baomidou.mybatisplus.extension.service.IService";
 
     private final AdapterRegistry registry;
+    private final MethodAdapter methodAdapter;
 
     public ServiceAdapter(AdapterRegistry registry) {
         this.registry = registry;
+        this.methodAdapter = registry.get(MethodAdapter.class);
     }
 
     @Override
     public ServiceData adapt(String moduleName, ServiceFile service) {
         String basePackage = registry.config().basePackage();
-
         String packageName = basePackage + "." + moduleName + ".service";
         String className = service.identifier();
 
         String description = service.description()
-                .map(d -> d.unquotedValue())
+                .map(Description::unquotedValue)
                 .orElse(null);
 
         String baseName = StringUtils.removeSuffix(service.identifier(), "Service");
@@ -47,14 +49,15 @@ public class ServiceAdapter implements TemplateAdapter<ServiceFile, ServiceData>
                 ISERVICE_IMPORT
         );
 
-        MethodDataAdapter methodDataAdapter = registry.get(MethodDataAdapter.class);
         List<MethodData> methods = service.methods().stream()
-                .map(m -> methodDataAdapter.adapt(moduleName, m))
+                .map(m -> methodAdapter.adapt(moduleName, m))
                 .toList();
 
-        List<String> imports = ImportsCollector.stream()
+        List<String> imports = ImportCollector.stream()
                 .collectMethods(methods)
-                .collect(ISERVICE_IMPORT, entityImport, mapperImport)
+                .collectType(extendsType)
+                .collectType(entityType)
+                .collect(mapperImport)
                 .toList();
 
         return new ServiceData(

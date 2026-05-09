@@ -5,16 +5,17 @@
 <mapper namespace="${data.namespace}">
 
     <resultMap id="BaseResultMap" type="${data.entityType.importPath}">
-        <id column="${data.idColumn}" property="id" />
+        <id column="id" property="id" />
 <#list data.fields as field>
-<#if field.name != 'id'>
         <result column="${field.columnName}" property="${field.name}" />
-</#if>
 </#list>
+        <result column="created_at" property="createdAt" />
+        <result column="updated_at" property="updatedAt" />
+        <result column="deleted" property="deleted" />
     </resultMap>
 
     <sql id="Base_Column_List">
-        ${data.idColumn}<#list data.fields as field>, ${field.columnName}</#list>
+        id, created_at, updated_at, deleted<#list data.fields as field>, ${field.columnName}</#list>
     </sql>
 
 </mapper>

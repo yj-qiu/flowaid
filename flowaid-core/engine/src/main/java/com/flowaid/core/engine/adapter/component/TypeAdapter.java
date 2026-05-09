@@ -5,11 +5,11 @@ import com.flowaid.core.engine.adapter.AdapterRegistry;
 import com.flowaid.core.engine.adapter.TemplateAdapter;
 import com.flowaid.core.engine.template.component.TypeData;
 
-public class TypeDataAdapter implements TemplateAdapter<Type, TypeData> {
+public class TypeAdapter implements TemplateAdapter<Type, TypeData> {
 
     private final AdapterRegistry registry;
 
-    public TypeDataAdapter(AdapterRegistry registry) {
+    public TypeAdapter(AdapterRegistry registry) {
         this.registry = registry;
     }
 

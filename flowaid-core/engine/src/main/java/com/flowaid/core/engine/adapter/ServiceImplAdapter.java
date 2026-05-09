@@ -1,12 +1,14 @@
 package com.flowaid.core.engine.adapter;
 
+import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.definition.ServiceFile;
 import com.flowaid.core.engine.template.ServiceImplData;
 import com.flowaid.core.engine.template.component.DependencyData;
 import com.flowaid.core.engine.template.component.MethodData;
 import com.flowaid.core.engine.template.component.TypeData;
-import com.flowaid.core.engine.adapter.component.MethodDataAdapter;
-import com.flowaid.core.engine.util.ImportsCollector;
+import com.flowaid.core.engine.adapter.component.MethodAdapter;
+import com.flowaid.core.engine.util.DependencyCollector;
+import com.flowaid.core.engine.util.ImportCollector;
 import com.flowaid.core.engine.util.StringUtils;
 
 import java.util.ArrayList;
@@ -32,7 +34,7 @@ public class ServiceImplAdapter implements TemplateAdapter<ServiceFile, ServiceI
         String serviceNameImpl = baseName + "ServiceImpl";
 
         String description = service.description()
-                .map(d -> d.unquotedValue())
+                .map(Description::unquotedValue)
                 .orElse(null);
 
         String entityTypeName = baseName + "Entity";
@@ -52,17 +54,22 @@ public class ServiceImplAdapter implements TemplateAdapter<ServiceFile, ServiceI
                 serviceImport
         );
 
-        MethodDataAdapter methodDataAdapter = registry.get(MethodDataAdapter.class);
+        MethodAdapter methodAdapter = registry.get(MethodAdapter.class);
         List<MethodData> methods = service.methods().stream()
-                .map(m -> methodDataAdapter.adapt(moduleName, m))
+                .map(m -> methodAdapter.adapt(moduleName, m))
                 .toList();
 
-        List<String> imports = ImportsCollector.stream()
+        List<DependencyData> dependencies = DependencyCollector.stream()
                 .collectMethods(methods)
-                .collect(SERVICE_IMPL_IMPORT, entityImport, mapperImport, serviceImport)
                 .toList();
 
-        List<DependencyData> dependencies = new ArrayList<>();
+        List<String> imports = ImportCollector.stream()
+                .collectMethods(methods)
+                .collectDependencies(dependencies)
+                .collectType(extendsType)
+                .collectType(implementsType)
+                .collect(entityImport, mapperImport)
+                .toList();
 
         return new ServiceImplData(
                 packageName,

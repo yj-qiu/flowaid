@@ -7,29 +7,28 @@ import com.flowaid.core.engine.adapter.TemplateAdapter;
 import com.flowaid.core.engine.template.component.DelegatesData;
 import com.flowaid.core.engine.template.component.EndpointData;
 import com.flowaid.core.engine.template.component.ParameterData;
-import com.flowaid.core.engine.template.component.TypeData;
 import com.flowaid.core.engine.util.StringUtils;
 
 import java.util.List;
 
-public class EndpointDataAdapter implements TemplateAdapter<EndpointDeclaration, EndpointData> {
+public class EndpointAdapter implements TemplateAdapter<EndpointDeclaration, EndpointData> {
 
     private final AdapterRegistry registry;
-    private final ParameterDataAdapter parameterDataAdapter;
-    private final TypeDataAdapter typeDataAdapter;
-    private final DelegatesDataAdapter delegatesDataAdapter;
+    private final ParameterAdapter parameterAdapter;
+    private final TypeAdapter typeAdapter;
+    private final DelegatesAdapter delegatesAdapter;
 
-    public EndpointDataAdapter(AdapterRegistry registry) {
+    public EndpointAdapter(AdapterRegistry registry) {
         this.registry = registry;
-        this.parameterDataAdapter = registry.get(ParameterDataAdapter.class);
-        this.typeDataAdapter = registry.get(TypeDataAdapter.class);
-        this.delegatesDataAdapter = registry.get(DelegatesDataAdapter.class);
+        this.parameterAdapter = registry.get(ParameterAdapter.class);
+        this.typeAdapter = registry.get(TypeAdapter.class);
+        this.delegatesAdapter = registry.get(DelegatesAdapter.class);
     }
 
     @Override
     public EndpointData adapt(String moduleName, EndpointDeclaration endpoint) {
         List<ParameterData> parameters = endpoint.parameterList().stream()
-                .map(p -> parameterDataAdapter.adapt(moduleName, p))
+                .map(p -> parameterAdapter.adapt(moduleName, p))
                 .toList();
 
         String description = endpoint.description()
@@ -38,14 +37,14 @@ public class EndpointDataAdapter implements TemplateAdapter<EndpointDeclaration,
                 .orElse(null);
 
         DelegatesData delegates = endpoint.delegates()
-                .map(d -> delegatesDataAdapter.adapt(moduleName, d))
+                .map(d -> delegatesAdapter.adapt(moduleName, d))
                 .orElse(null);
 
         return new EndpointData(
                 endpoint.identifier(),
                 StringUtils.toTitleCase(endpoint.httpMethod()),
                 endpoint.path().toString(),
-                typeDataAdapter.adapt(moduleName, endpoint.returnType()),
+                typeAdapter.adapt(moduleName, endpoint.returnType()),
                 parameters,
                 description,
                 delegates

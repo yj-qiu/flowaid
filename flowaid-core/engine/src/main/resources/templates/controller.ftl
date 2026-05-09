@@ -29,7 +29,9 @@ public class ${data.className} {
     @${endpoint.httpMethod}Mapping("${endpoint.path}")
     public ${endpoint.returnType.typeName} ${endpoint.identifier}(<#list endpoint.parameters as param>${param.type.typeName} ${param.name}<#sep>, </#sep></#list>) {
 <#if endpoint.delegates??>
-        return R.ok(${endpoint.delegates.toInvokeExpression()});
+        <#assign delegate = endpoint.delegates />
+        <#assign args><#list endpoint.parameters as param>${param.name}<#sep>, </#sep></#list></#assign>
+        return R.ok(${delegate.serviceName}.${delegate.methodName}(${args}));
 <#else>
         throw new UnsupportedOperationException("Not implemented yet");
 </#if>
