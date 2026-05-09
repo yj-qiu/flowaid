@@ -1,6 +1,7 @@
 package com.flowaid.core.engine.adapter;
 
 import com.flowaid.core.engine.GenerationConfig;
+import com.flowaid.core.engine.GenerationException;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -24,7 +25,7 @@ public class AdapterRegistry {
             try {
                 return (T) clazz.getDeclaredConstructor(AdapterRegistry.class).newInstance(this);
             } catch (Exception e) {
-                throw new RuntimeException("Failed to create adapter: " + clazz.getName(), e);
+                throw new GenerationException("Failed to create adapter: " + clazz.getName(), e);
             }
         });
     }

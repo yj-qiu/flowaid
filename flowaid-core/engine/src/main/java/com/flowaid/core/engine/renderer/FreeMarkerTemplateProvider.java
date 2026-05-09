@@ -1,5 +1,6 @@
 package com.flowaid.core.engine.renderer;
 
+import com.flowaid.core.engine.GenerationException;
 import freemarker.template.Template;
 
 import java.util.HashMap;
@@ -24,7 +25,7 @@ public class FreeMarkerTemplateProvider implements TemplateProvider<Template> {
     public Template get(String name) {
         Template template = templates.get(name);
         if (template == null) {
-            throw new RuntimeException("Template not found: " + name);
+            throw new GenerationException("Template not found: " + name);
         }
         return template;
     }

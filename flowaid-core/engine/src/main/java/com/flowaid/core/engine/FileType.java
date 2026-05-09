@@ -17,5 +17,6 @@ public enum FileType {
     REQUEST,
     RESPONSE,
     UTIL,
+    COMPONENT,
     PROVIDED
 }

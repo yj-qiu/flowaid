@@ -3,16 +3,17 @@ package com.flowaid.core.engine.renderer;
 import freemarker.template.Template;
 
 import java.io.StringWriter;
+import java.util.HashMap;
 import java.util.Map;
 
 import com.flowaid.core.engine.GenerationException;
 import com.flowaid.core.engine.util.StringUtils;
 
-public class FreeMakerTemplateRenderer implements TemplateRenderer {
+public class FreeMarkerTemplateRenderer implements TemplateRenderer {
 
     private final TemplateProvider<Template> templateProvider;
 
-    public FreeMakerTemplateRenderer(TemplateProvider<Template> templateProvider) {
+    public FreeMarkerTemplateRenderer(TemplateProvider<Template> templateProvider) {
         this.templateProvider = templateProvider;
     }
 
@@ -22,7 +23,7 @@ public class FreeMakerTemplateRenderer implements TemplateRenderer {
         Template template = templateProvider.get(templateName);
 
         Map<String, Object> dataModel = Map.of("data", data);
-
+        
         try (StringWriter writer = new StringWriter()) {
             template.process(dataModel, writer);
             return writer.toString();

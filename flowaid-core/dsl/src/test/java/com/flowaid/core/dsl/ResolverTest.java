@@ -1,4 +1,4 @@
-package com.flowaid.core.dsl.resolver;
+package com.flowaid.core.dsl;
 
 import com.flowaid.core.dsl.DslProcessor;
 import com.flowaid.core.dsl.FlowaidDslProcessor;

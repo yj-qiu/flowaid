@@ -36,40 +36,50 @@ public final class ImportCollector {
     }
 
     public ImportCollector collectParameters(List<ParameterData> params) {
-        params.stream()
-                .filter(Objects::nonNull)
-                .map(ParameterData::type)
-                .forEach(this::collectType);
+        if (params != null) {
+            params.stream()
+                    .filter(Objects::nonNull)
+                    .map(ParameterData::type)
+                    .forEach(this::collectType);
+        }
         return this;
     }
 
     public ImportCollector collectMethods(List<MethodData> methods) {
-        methods.stream()
-                .filter(Objects::nonNull)
-                .forEach(m -> collectParameters(m.parameters()).collectType(m.returnType()));
+        if (methods != null) {
+            methods.stream()
+                    .filter(Objects::nonNull)
+                    .forEach(m -> collectParameters(m.parameters()).collectType(m.returnType()));
+        }
         return this;
     }
 
     public ImportCollector collectEndpoints(List<EndpointData> endpoints) {
-        endpoints.stream()
-                .filter(Objects::nonNull)
-                .forEach(e -> collectParameters(e.parameters()).collectType(e.returnType()));
+        if (endpoints != null) {
+            endpoints.stream()
+                    .filter(Objects::nonNull)
+                    .forEach(e -> collectParameters(e.parameters()).collectType(e.returnType()));
+        }
         return this;
     }
 
     public ImportCollector collectDependencies(List<DependencyData> deps) {
-        deps.stream()
-                .filter(Objects::nonNull)
-                .map(DependencyData::type)
-                .forEach(this::collectType);
+        if (deps != null) {
+            deps.stream()
+                    .filter(Objects::nonNull)
+                    .map(DependencyData::type)
+                    .forEach(this::collectType);
+        }
         return this;
     }
 
     public ImportCollector collectFields(List<FieldData> fields) {
-        fields.stream()
-                .filter(Objects::nonNull)
-                .map(FieldData::type)
-                .forEach(this::collectType);
+        if (fields != null) {
+            fields.stream()
+                    .filter(Objects::nonNull)
+                    .map(FieldData::type)
+                    .forEach(this::collectType);
+        }
         return this;
     }
 

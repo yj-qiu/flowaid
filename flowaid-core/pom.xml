@@ -21,7 +21,7 @@
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <freemarker.version>2.3.32</freemarker.version>
+        <freemarker.version>2.3.33</freemarker.version>
         <antlr4.version>4.13.2</antlr4.version>
         <commons-io.version>2.15.1</commons-io.version>
         <junit.version>4.13.2</junit.version>

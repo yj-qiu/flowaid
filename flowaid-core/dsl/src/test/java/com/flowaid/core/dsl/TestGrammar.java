@@ -1,4 +1,4 @@
-package com.flowaid.core.dsl.test;
+package com.flowaid.core.dsl;
 
 import com.flowaid.core.dsl.antlr4.FlowaidDSLLexer;
 import com.flowaid.core.dsl.antlr4.FlowaidDSLParser;

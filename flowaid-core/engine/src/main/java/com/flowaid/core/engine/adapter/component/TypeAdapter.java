@@ -5,7 +5,7 @@ import com.flowaid.core.engine.FileType;
 import com.flowaid.core.engine.adapter.AdapterRegistry;
 import com.flowaid.core.engine.adapter.TemplateAdapter;
 import com.flowaid.core.engine.template.component.TypeData;
-import com.flowaid.core.engine.util.StringUtils;
+import com.flowaid.core.engine.util.TypeUtils;
 
 public class TypeAdapter implements TemplateAdapter<Type, TypeData> {
 
@@ -43,22 +43,18 @@ public class TypeAdapter implements TemplateAdapter<Type, TypeData> {
         }
 
         if (type instanceof EntityType) {
-            String subPackage = resolveEntitySubPackage(typeName);
-            if (subPackage == null || subPackage.isEmpty()) {
+            String subPackage = resolveSubPackage(typeName);
+            if (subPackage.isEmpty()) {
                 return basePackage + "." + moduleName + ".model." + typeName;
             }
             return basePackage + "." + moduleName + ".model." + subPackage + "." + typeName;
         }
 
-        if (typeName.contains(".")) {
-            return typeName;
-        }
-
         return basePackage + "." + moduleName + ".model." + typeName;
     }
 
-    private String resolveEntitySubPackage(String typeName) {
-        FileType fileType = StringUtils.resolveFileType(typeName);
+    private String resolveSubPackage(String typeName) {
+        FileType fileType = TypeUtils.resolveFileType(typeName);
         if (fileType == null) {
             return "";
         }

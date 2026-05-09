@@ -3,11 +3,11 @@ package com.flowaid.core.engine;
 import com.flowaid.core.dsl.model.context.ModuleContext;
 import com.flowaid.core.dsl.model.definition.*;
 import com.flowaid.core.engine.adapter.*;
-import com.flowaid.core.engine.renderer.FreeMakerTemplateRenderer;
+import com.flowaid.core.engine.renderer.FreeMarkerTemplateRenderer;
 import com.flowaid.core.engine.renderer.TemplateProvider;
 import com.flowaid.core.engine.renderer.TemplateRenderer;
 import com.flowaid.core.engine.template.*;
-import com.flowaid.core.engine.util.StringUtils;
+import com.flowaid.core.engine.util.TypeUtils;
 
 import freemarker.template.Template;
 
@@ -15,18 +15,18 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-public class FreeMakerCodeGenerator implements CodeGenerator {
+public class FreeMarkerCodeGenerator implements CodeGenerator {
 
     private final ModuleContext moduleContext;
     private final TemplateRenderer renderer;
     private final AdapterRegistry registry;
     private GenerationPlan cachedPlan;
 
-    public FreeMakerCodeGenerator(ModuleContext moduleContext, TemplateProvider<Template> templateProvider,
-                                  GenerationConfig config) {
+    public FreeMarkerCodeGenerator(ModuleContext moduleContext, TemplateProvider<Template> templateProvider,
+                                   GenerationConfig config) {
         this.moduleContext = moduleContext;
         this.registry = new AdapterRegistry(config);
-        this.renderer = new FreeMakerTemplateRenderer(templateProvider);
+        this.renderer = new FreeMarkerTemplateRenderer(templateProvider);
     }
 
     @Override
@@ -67,6 +67,7 @@ public class FreeMakerCodeGenerator implements CodeGenerator {
             case SERVICE_IMPL -> buildServiceImplTasks(moduleName);
             case CONTROLLER -> buildControllerTasks(moduleName);
             case UTIL -> buildUtilTasks(moduleName);
+            case COMPONENT -> buildComponentTasks(moduleName);
             case PROVIDED -> buildProvidedTasks(moduleName);
         };
     }
@@ -80,7 +81,7 @@ public class FreeMakerCodeGenerator implements CodeGenerator {
 
             EntityFile entity = entry.getValue();
             String name = entity.identifier();
-            FileType fileType = StringUtils.resolveFileType(name);
+            FileType fileType = TypeUtils.resolveFileType(name);
             if (fileType == FileType.REQUEST || fileType == FileType.RESPONSE) {
                 continue;
             }
@@ -103,7 +104,8 @@ public class FreeMakerCodeGenerator implements CodeGenerator {
 
             EntityFile entity = entry.getValue();
             String name = entity.identifier();
-            if (StringUtils.resolveFileType(name) == FileType.REQUEST) {
+            FileType fileType = TypeUtils.resolveFileType(name);
+            if (fileType == FileType.REQUEST) {
                 tasks.add(new GenerationPlan.FileTask(
                         moduleName + ":" + name,
                         name + ".java",
@@ -123,7 +125,8 @@ public class FreeMakerCodeGenerator implements CodeGenerator {
 
             EntityFile entity = entry.getValue();
             String name = entity.identifier();
-            if (StringUtils.resolveFileType(name) == FileType.RESPONSE) {
+            FileType fileType = TypeUtils.resolveFileType(name);
+            if (fileType == FileType.RESPONSE) {
                 tasks.add(new GenerationPlan.FileTask(
                         moduleName + ":" + name,
                         name + ".java",
@@ -163,7 +166,7 @@ public class FreeMakerCodeGenerator implements CodeGenerator {
 
             EntityFile entity = entry.getValue();
             String name = entity.identifier();
-            FileType fileType = StringUtils.resolveFileType(name);
+            FileType fileType = TypeUtils.resolveFileType(name);
             if (fileType == FileType.REQUEST || fileType == FileType.RESPONSE) {
                 continue;
             }
@@ -187,7 +190,7 @@ public class FreeMakerCodeGenerator implements CodeGenerator {
 
             EntityFile entity = entry.getValue();
             String name = entity.identifier();
-            FileType fileType = StringUtils.resolveFileType(name);
+            FileType fileType = TypeUtils.resolveFileType(name);
             if (fileType == FileType.REQUEST || fileType == FileType.RESPONSE) {
                 continue;
             }
@@ -275,6 +278,24 @@ public class FreeMakerCodeGenerator implements CodeGenerator {
         return tasks;
     }
 
+    private List<GenerationPlan.FileTask> buildComponentTasks(String moduleName) {
+        List<GenerationPlan.FileTask> tasks = new ArrayList<>();
+        String prefix = moduleName + ".";
+        for (var entry : moduleContext.allComponents().entrySet()) {
+            String key = entry.getKey();
+            if (!key.startsWith(prefix)) continue;
+
+            ComponentFile component = entry.getValue();
+            String name = component.identifier();
+            tasks.add(new GenerationPlan.FileTask(
+                    moduleName + ":" + name,
+                    name + ".java",
+                    moduleName,
+                    FileType.COMPONENT));
+        }
+        return tasks;
+    }
+
     private List<GenerationPlan.FileTask> buildProvidedTasks(String moduleName) {
         List<GenerationPlan.FileTask> tasks = new ArrayList<>();
 
@@ -319,6 +340,7 @@ public class FreeMakerCodeGenerator implements CodeGenerator {
             case SERVICE_IMPL -> buildServiceImplData(moduleName, fileName);
             case CONTROLLER -> buildControllerData(moduleName, fileName);
             case UTIL -> buildUtilData(moduleName, fileName);
+            case COMPONENT -> buildComponentData(moduleName, fileName);
             case PROVIDED -> buildProvidedData(moduleName, fileName);
         };
     }
@@ -376,6 +398,11 @@ public class FreeMakerCodeGenerator implements CodeGenerator {
         return registry.get(UtilAdapter.class).adapt(moduleName, util);
     }
 
+    private ComponentData buildComponentData(String moduleName, String fileName) {
+        ComponentFile componentFile = getComponent(fileName.replace(".java", ""), moduleName);
+        return registry.get(ComponentAdapter.class).adapt(moduleName, componentFile);
+    }
+
     private ProvidedData buildProvidedData(String moduleName, String fileName) {
         return registry.get(ProvidedAdapter.class).adapt(moduleName, null);
     }
@@ -403,5 +430,10 @@ public class FreeMakerCodeGenerator implements CodeGenerator {
     private UtilFile getUtil(String name, String moduleName) {
         return moduleContext.getUtil(name, moduleName)
                 .orElseThrow(() -> new GenerationException("Util not found: " + name));
+    }
+
+    private ComponentFile getComponent(String name, String moduleName) {
+        return moduleContext.getComponent(name, moduleName)
+                .orElseThrow(() -> new GenerationException("Component not found: " + name));
     }
 }

@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
 
 public final class DependencyCollector {
 
@@ -31,10 +33,12 @@ public final class DependencyCollector {
     }
 
     public DependencyCollector collectEndpoints(List<EndpointData> endpoints) {
-        endpoints.stream()
-                .filter(Objects::nonNull)
-                .map(EndpointData::delegates)
-                .forEach(this::collectDelegates);
+        if (endpoints != null) {
+            endpoints.stream()
+                    .filter(Objects::nonNull)
+                    .map(EndpointData::delegates)
+                    .forEach(this::collectDelegates);
+        }
         return this;
     }
 
@@ -46,12 +50,15 @@ public final class DependencyCollector {
     }
 
     public DependencyCollector collectMethods(List<MethodData> methods) {
-        methods.stream()
-                .filter(Objects::nonNull)
-                .map(MethodData::dependencies)
-                .flatMap(List::stream)
-                .filter(Objects::nonNull)
-                .forEach(this::collect);
+        if (methods != null) {
+            methods.stream()
+                    .filter(Objects::nonNull)
+                    .map(MethodData::dependencies)
+//                    .flatMap(deps -> deps != null ? deps.stream() : Stream.empty())
+                    .flatMap(List::stream)
+                    .filter(Objects::nonNull)
+                    .forEach(this::collect);
+        }
         return this;
     }
 

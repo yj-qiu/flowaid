@@ -4,38 +4,10 @@ import com.flowaid.core.engine.FileType;
 
 public class StringUtils {
 
-    private static final String REQUEST_SUFFIX = "Request";
-    private static final String RESPONSE_SUFFIX = "Response";
-    private static final String SERVICE_SUFFIX = "Service";
-    private static final String COMPONENT_SUFFIX = "Component";
-    private static final String UTIL_SUFFIX = "Util";
-
-    public static FileType resolveFileType(String name) {
-        if (name == null) {
-            return null;
-        }
-        if (name.endsWith(REQUEST_SUFFIX)) {
-            return FileType.REQUEST;
-        }
-        if (name.endsWith(RESPONSE_SUFFIX)) {
-            return FileType.RESPONSE;
-        }
-        if (name.endsWith(SERVICE_SUFFIX)) {
-            return FileType.SERVICE;
-        }
-        if (name.endsWith(COMPONENT_SUFFIX)) {
-            return FileType.CONTROLLER;
-        }
-        if (name.endsWith(UTIL_SUFFIX)) {
-            return FileType.UTIL;
-        }
-        return null;
-    }
-
     /**
      * 驼峰转蛇形命名。
      * <p>
-     * 例如：orderId → order_id, myOrderID → my_order_i_d
+     * 例如：orderId → order_id, myOrderID → my_order_id
      *
      * @param name 驼峰命名字符串
      * @return 蛇形命名字符串
@@ -44,7 +16,10 @@ public class StringUtils {
         if (name == null || name.isEmpty()) {
             return name;
         }
-        return name.replaceAll("([a-z])([A-Z])", "$1_$2").toLowerCase();
+        return name
+                .replaceAll("([A-Z]+)([A-Z][a-z])", "$1_$2")
+                .replaceAll("([a-z])([A-Z])", "$1_$2")
+                .toLowerCase();
     }
 
     /**
