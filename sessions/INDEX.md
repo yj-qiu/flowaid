@@ -62,6 +62,7 @@ sessions/{序号}_{主题}_{日期}.md
 | 15_Phase1_Task3_跑通generator核心流程_20260505.md | Phase 1 Task 3 - 跑通 Generator 核心流程 | 2026-05-05 |
 | 16_Phase1_Task3_模板与模板数据规约_20260507.md | Phase 1 Task 3 - 模板与模板数据规约 | 2026-05-07 |
 | 17_Phase1_Task3_Engine适配器开发_20260508.md | Phase 1 Task 3 - Engine 适配器开发 | 2026-05-08 |
+| 18_Phase1_Task3_CodeGenerator设计_20260509.md | Phase 1 Task 3 - CodeGenerator 接口设计 | 2026-05-09 |
 
 ---
 
