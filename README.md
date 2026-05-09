@@ -267,12 +267,13 @@ project/
 
 ### Phase 1 进度
 
-| Task   | 内容             | 状态     |
-| ------ | -------------- | ------ |
-| Task 1 | 项目初始化          | ✅ 完成   |
-| Task 2 | DSL 解析器        | ✅ 完成   |
-| Task 3 | 代码生成器          | 🔄 进行中 |
-| Task 4 | Spring Boot 集成 | ⏳ 待开始  |
+| Task | 内容 | 状态 |
+| --- | --- | --- |
+| Task 1 | 项目初始化 | ✅ 完成 |
+| Task 2 | DSL 解析器 | ✅ 完成 |
+| Task 3 | 代码生成器 | ✅ 完成 |
+
+**核心原则**：flowaid-core 是纯库，被 server 依赖，不独立运行。
 
 详细进度见 [sessions/INDEX.md](sessions/INDEX.md)
 

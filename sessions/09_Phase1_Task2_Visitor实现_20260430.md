@@ -184,13 +184,3 @@ public record Delegates(
 | `05_Phase1_Task2_BNF规范_20260427.md` | 更新 descriptionProperty 引用，修正 enum 语法 |
 | `06_Phase1_Task2_ANTLR4语法文件_20260428.md` | 更新 body 规则说明，修正 enum 语法 |
 | `10_Phase1_Task2_测试覆盖_20260501.md` | 新建，测试覆盖与语法修正记录 |
-
----
-
-## 下一步
-
-Phase 1 Task 2 已全部完成，进入 **Task 3: 代码生成引擎**
-
----
-
-**给 AI 的提示**：继续工作时，请先阅读 [02_Phase1开发计划_20260426.md](02_Phase1开发计划_20260426.md) 了解整体计划，阅读本文档了解当前进度。

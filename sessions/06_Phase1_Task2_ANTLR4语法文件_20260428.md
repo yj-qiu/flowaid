@@ -196,16 +196,6 @@ entity Order: {
 
 ---
 
-## 下一步
-
-- [ ] 实现 DSL 解析器（基于 ANTLR4）
-- [ ] 定义 DSL 数据模型（Java POJO）
-- [ ] 实现语法验证
-- [ ] 完善错误提示信息
-- [ ] 支持 IDE 语法高亮插件（IntelliJ/VS Code）
-
----
-
 ## 参考
 
 - [04_Phase1_Task2_DSL设计_20260427.md](04_Phase1_Task2_DSL设计_20260427.md) - DSL 设计文档

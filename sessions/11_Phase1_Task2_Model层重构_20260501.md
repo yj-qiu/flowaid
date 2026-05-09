@@ -141,11 +141,3 @@ public class Reference<T> {
 | `model/component/EndpointDeclaration.java` | 端点定义 |
 | `model/core/Reference.java` | 延迟引用 |
 | `resolver/TypeResolver.java` | 类型解析器 |
-
----
-
-## 下一步
-
-1. 完善 ListSetType、MapType 的 children() 实现
-2. 实现更多 Java 原生类型的支持
-3. 补充缺失的 Model 组件类

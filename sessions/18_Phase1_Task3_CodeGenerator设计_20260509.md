@@ -123,17 +123,3 @@ plan.groupByModule().forEach((module, tasks) -> {
 | `GenerationPlan.java` | 生成计划（含 FileTask、FileType、groupBy 方法） |
 
 ***
-
-## 下一步
-
-1. 实现 FreeMakerCodeGenerator
-2. 完成 TemplateProvider 和 TemplateRenderer 的集成
-3. 端到端测试
-
-***
-
-## 更新日志
-
-| 日期 | 更新内容 |
-|------|---------|
-| 2026-05-09 | 初始版本：CodeGenerator 接口设计、GenerationPlan 结构 |

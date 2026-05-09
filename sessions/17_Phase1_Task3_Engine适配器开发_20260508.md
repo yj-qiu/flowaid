@@ -213,20 +213,4 @@ templates/
 └── component.ftl
 ```
 
-## 下一步
-
-### 已完成项 ✅
-
-1. ✅ 所有 Adapter 实现完成
-2. ✅ DependencyData.type 已改为 TypeData 类型
-3. ✅ DelegatesAdapter 参数顺序已修复
-4. ✅ DependencyCollector 已创建
-5. ✅ TemplateProvider 和 Renderer 已实现
-
-### 后续任务
-
-1. 创建 GenerationPlan 相关设计
-2. 实现 GenerationEngine 协调器
-3. 编写单元测试验证适配器逻辑
-4. 端到端测试（DSL → 生成代码）
-
+***

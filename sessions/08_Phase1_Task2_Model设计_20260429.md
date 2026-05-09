@@ -116,33 +116,6 @@ public record EnumType(
 
 ***
 
-## 更新日志
-
-| 会话文件                                       | 更新内容                        |
-| ------------------------------------------ | --------------------------- |
-| 02\_Phase1开发计划\_20260426.md                | 更新 Task 2 描述，反映最新 DSL 设计    |
-| 04\_Phase1\_Task2\_DSL设计\_20260427.md      | 更新类型系统，entity/enum 内联语法     |
-| 05\_Phase1\_Task2\_BNF规范\_20260427.md      | 更新 entityType/enumType 定义   |
-| 06\_Phase1\_Task2\_ANTLR4语法文件\_20260428.md | 更新 entityType/enumType 语法说明 |
-
-***
-
-## 下一步
-
-**Phase 1 Task 2 核心完成！** 剩余工作：
-
-- [ ] 实现 Visitor（FlowaidDSLVisitorImpl）
-- [ ] 实现 Parser 封装（FlowaidParser）
-
-**Phase 1 Task 3 即将开始**：
-
-- [ ] 设计 FreeMarker 模板
-- [ ] 实现模板渲染器
-- [ ] 实现代码输出
-- [ ] 支持代码覆盖策略
-
-***
-
 ## 附录：POJO 字段命名
 
 | 类                   | 字段                                                                   | 说明            |
