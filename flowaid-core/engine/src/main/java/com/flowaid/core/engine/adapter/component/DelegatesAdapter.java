@@ -23,6 +23,6 @@ public class DelegatesAdapter implements TemplateAdapter<Delegates, DelegatesDat
         String serviceName = delegates.service().rawText();
         String methodName = delegates.method().rawText();
 
-        return new DelegatesData(methodName, serviceName, dependency);
+        return new DelegatesData(serviceName, methodName, dependency);
     }
 }

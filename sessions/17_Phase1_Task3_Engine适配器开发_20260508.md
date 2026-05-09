@@ -1,6 +1,7 @@
 # Session 17: Phase 1 Task 3 - Engine 适配器开发
 
 **日期**: 2026-05-08
+**最后更新**: 2026-05-09
 **主题**: Phase 1 Task 3 - 代码生成器 Engine 适配器开发
 
 ***
@@ -54,39 +55,64 @@ Generation Plan（生成计划）
 
 ## 详细结论
 
-### 1. 包结构设计
+### 1. 包结构设计（已实现）
 
 ```
 engine/
 ├── adapter/                    # 适配器层
 │   ├── component/              # 组件级适配器（供顶级适配器复用）
-│   │   ├── FieldDataAdapter
-│   │   ├── ParameterDataAdapter
-│   │   ├── TypeDataAdapter
-│   │   ├── MethodDataAdapter
-│   │   ├── EndpointDataAdapter
-│   │   ├── CallReferenceDependencyAdapter
-│   │   └── DelegatesDependencyAdapter
+│   │   ├── FieldAdapter.java
+│   │   ├── ParameterAdapter.java
+│   │   ├── TypeAdapter.java
+│   │   ├── MethodAdapter.java
+│   │   ├── EndpointAdapter.java
+│   │   ├── DelegatesAdapter.java
+│   │   ├── CallReferenceDependencyAdapter.java
+│   │   └── DelegatesDependencyAdapter.java
 │   ├── TemplateAdapter.java   # 适配器接口
 │   ├── AdapterRegistry.java   # 适配器注册表（IoC 容器）
-│   ├── EntityAdapter
-│   ├── RequestAdapter
-│   ├── ResponseAdapter
-│   ├── EnumAdapter
-│   ├── ServiceAdapter
-│   ├── ServiceImplAdapter
-│   ├── ControllerAdapter
-│   ├── UtilAdapter
-│   ├── ComponentAdapter
-│   ├── MapperAdapter
-│   └── MapperXmlAdapter
+│   ├── EntityAdapter.java
+│   ├── RequestAdapter.java
+│   ├── ResponseAdapter.java
+│   ├── EnumAdapter.java
+│   ├── ServiceAdapter.java
+│   ├── ServiceImplAdapter.java
+│   ├── ControllerAdapter.java
+│   ├── UtilAdapter.java
+│   ├── ComponentAdapter.java
+│   ├── MapperAdapter.java
+│   └── MapperXmlAdapter.java
 ├── template/                  # Data 记录（模板数据）
+│   ├── EntityData.java
+│   ├── RequestData.java
+│   ├── ResponseData.java
+│   ├── EnumData.java
+│   ├── ServiceData.java
+│   ├── ServiceImplData.java
+│   ├── ControllerData.java
+│   ├── UtilData.java
+│   ├── ComponentData.java
+│   ├── MapperData.java
+│   ├── MapperXmlData.java
 │   └── component/
+│       ├── FieldData.java
+│       ├── ParameterData.java
+│       ├── TypeData.java
+│       ├── MethodData.java
+│       ├── EndpointData.java
+│       ├── DelegatesData.java
+│       └── DependencyData.java
 ├── renderer/                  # 渲染器
+│   ├── TemplateRenderer.java
+│   ├── TemplateProvider.java
+│   ├── FreeMarkerTemplateProvider.java
+│   └── FreeMakerTemplateRenderer.java
 ├── util/                      # 工具类
 │   ├── StringUtils.java
-│   └── ImportsCollector.java
-└── GeneratorConfig.java
+│   ├── ImportCollector.java
+│   └── DependencyCollector.java
+├── GeneratorConfig.java
+└── CodeGenerationException.java
 ```
 
 ### 2. AdapterRegistry 设计
@@ -126,11 +152,27 @@ engine/
 - Entity: `User` → `UserEntity`
 - Mapper: `User` → `UserMapper`
 
-### 6. Import 收集
+### 6. Import 收集（ImportCollector / DependencyCollector）
 
-- 使用 `ImportsCollector.collectMethodParams()` 收集方法参数的 import
-- Controller 单独收集 endpoints 的参数和返回值 import
-- 依赖服务的 import 单独收集
+| 收集器 | 职责 |
+| ----- | --- |
+| ImportCollector | 收集 Java import 语句 |
+| DependencyCollector | 收集依赖注入信息（DependencyData） |
+
+**ImportCollector 方法**：
+- `collect(String...)` - 收集导入路径
+- `collectType(TypeData)` - 收集类型导入
+- `collectParameters(List<ParameterData>)` - 收集参数类型导入
+- `collectMethods(List<MethodData>)` - 收集方法参数和返回值导入
+- `collectEndpoints(List<EndpointData>)` - 收集端点参数和返回值导入
+- `collectDependencies(List<DependencyData>)` - 收集依赖类型导入
+- `collectFields(List<FieldData>)` - 收集字段类型导入
+
+**DependencyCollector 方法**：
+- `collect(DependencyData...)` - 收集依赖
+- `collectMethods(List<MethodData>)` - 从方法中收集 callReference 依赖
+- `collectEndpoints(List<EndpointData>)` - 从端点中收集 delegates 依赖
+- `collectDelegates(DelegatesData)` - 收集 delegates 依赖
 
 ### 7. Lombok 注解
 
@@ -143,19 +185,48 @@ engine/
 - ServiceImpl: `ServiceImpl<MapperType, EntityType>`
 - Mapper: `BaseMapper<EntityType>`
 
+### 9. BaseEntity 支持
+
+- MapperXml 中硬编码 baseEntity 字段（id, created_at, updated_at, deleted）
+- Entity 继承 BaseEntity
+
+### 10. 模板文件
+
+```
+templates/
+├── shared/
+│   ├── header.ftl
+│   ├── imports.ftl
+│   ├── classJavadoc.ftl
+│   └── fieldJavadoc.ftl
+├── provided/
+│   └── baseEntity.ftl
+├── entity.ftl
+├── dto.ftl (request.ftl, response.ftl)
+├── enum.ftl
+├── service.ftl
+├── serviceImpl.ftl
+├── controller.ftl
+├── mapper.ftl
+├── mapperXml.ftl
+├── util.ftl
+└── component.ftl
+```
+
 ## 下一步
 
-### 未完成项
+### 已完成项 ✅
 
-1. `DependencyData.type` 已改为 `TypeData` 类型，但使用方（CallReferenceDependencyAdapter、DelegatesDependencyAdapter、ControllerAdapter）尚未更新
-2. Entity identifier 的命名问题待确认（`User` vs `UserEntity`）
-3. Controller 中 `delegates` 字符串的构建逻辑待移到 EndpointDataAdapter
+1. ✅ 所有 Adapter 实现完成
+2. ✅ DependencyData.type 已改为 TypeData 类型
+3. ✅ DelegatesAdapter 参数顺序已修复
+4. ✅ DependencyCollector 已创建
+5. ✅ TemplateProvider 和 Renderer 已实现
 
 ### 后续任务
 
-1. 完成 `DependencyData` 的 TypeData 集成
-2. 创建 GenerationPlan 相关设计
-3. 实现 TemplateProvider 和 Renderer
-4. 实现 GenerationEngine 协调器
-5. 编写单元测试验证适配器逻辑
+1. 创建 GenerationPlan 相关设计
+2. 实现 GenerationEngine 协调器
+3. 编写单元测试验证适配器逻辑
+4. 端到端测试（DSL → 生成代码）
 

@@ -59,6 +59,9 @@ sessions/{序号}_{主题}_{日期}.md
 | 12_Phase1_Task2_4Pass设计_20260501.md | Phase 1 Task 2 - 4-Pass Pipeline 与代码生成 | 2026-05-01 |
 | 13_Phase1_Task2_完成_20260502.md | Phase 1 Task 2 - DSL 解析器完成 | 2026-05-02 |
 | 14_Phase1_Task3_语义校验器_20260503.md | Phase 1 Task 3 - 语义校验器 | 2026-05-03 |
+| 15_Phase1_Task3_跑通generator核心流程_20260505.md | Phase 1 Task 3 - 跑通 Generator 核心流程 | 2026-05-05 |
+| 16_Phase1_Task3_模板与模板数据规约_20260507.md | Phase 1 Task 3 - 模板与模板数据规约 | 2026-05-07 |
+| 17_Phase1_Task3_Engine适配器开发_20260508.md | Phase 1 Task 3 - Engine 适配器开发 | 2026-05-08 |
 
 ---
 
