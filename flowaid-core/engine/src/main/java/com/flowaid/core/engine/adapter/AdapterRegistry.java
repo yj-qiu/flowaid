@@ -1,20 +1,20 @@
 package com.flowaid.core.engine.adapter;
 
-import com.flowaid.core.engine.GeneratorConfig;
+import com.flowaid.core.engine.GenerationConfig;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class AdapterRegistry {
 
-    private final GeneratorConfig config;
+    private final GenerationConfig config;
     private final Map<Class<?>, TemplateAdapter<?, ?>> instances = new ConcurrentHashMap<>();
 
-    public AdapterRegistry(GeneratorConfig config) {
+    public AdapterRegistry(GenerationConfig config) {
         this.config = config;
     }
 
-    public GeneratorConfig config() {
+    public GenerationConfig config() {
         return config;
     }
 

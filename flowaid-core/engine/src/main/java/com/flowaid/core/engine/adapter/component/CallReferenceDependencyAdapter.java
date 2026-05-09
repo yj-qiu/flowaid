@@ -1,7 +1,7 @@
 package com.flowaid.core.engine.adapter.component;
 
 import com.flowaid.core.dsl.model.component.CallReference;
-import com.flowaid.core.engine.CodeGenerationException;
+import com.flowaid.core.engine.GenerationException;
 import com.flowaid.core.engine.adapter.AdapterRegistry;
 import com.flowaid.core.engine.adapter.TemplateAdapter;
 import com.flowaid.core.engine.template.component.DependencyData;
@@ -37,6 +37,6 @@ public class CallReferenceDependencyAdapter implements TemplateAdapter<CallRefer
         if (fileName.endsWith("Component")) {
             return "component";
         }
-        throw new CodeGenerationException("Unknown sub package for file: " + fileName);
+        throw new GenerationException("Unknown sub package for file: " + fileName);
     }
 }

@@ -5,7 +5,7 @@ import freemarker.template.Template;
 import java.io.StringWriter;
 import java.util.Map;
 
-import com.flowaid.core.engine.CodeGenerationException;
+import com.flowaid.core.engine.GenerationException;
 import com.flowaid.core.engine.util.StringUtils;
 
 public class FreeMakerTemplateRenderer implements TemplateRenderer {
@@ -27,7 +27,7 @@ public class FreeMakerTemplateRenderer implements TemplateRenderer {
             template.process(dataModel, writer);
             return writer.toString();
         } catch (Exception e) {
-            throw new CodeGenerationException("Failed to render template: " + templateName, e);
+            throw new GenerationException("Failed to render template: " + templateName, e);
         }
     }
 

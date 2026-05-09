@@ -25,7 +25,7 @@ public final class DependencyCollector {
     public DependencyCollector collect(DependencyData... deps) {
         Arrays.stream(deps)
                 .filter(Objects::nonNull)
-                .dropWhile(dependencies::contains)
+                .filter(Predicate.not(dependencies::contains))
                 .forEach(dependencies::add);
         return this;
     }

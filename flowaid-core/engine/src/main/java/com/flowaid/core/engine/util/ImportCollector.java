@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.Predicate;
 
 public final class ImportCollector {
 
@@ -22,7 +23,7 @@ public final class ImportCollector {
     public ImportCollector collect(String... paths) {
         Arrays.stream(paths)
                 .filter(Objects::nonNull)
-                .dropWhile(imports::contains)
+                .filter(Predicate.not(imports::contains))
                 .forEach(imports::add);
         return this;
     }

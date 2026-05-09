@@ -1,6 +1,6 @@
 package com.flowaid.core.engine;
 
-public record GeneratorConfig(
+public record GenerationConfig(
     String basePackage
 ) {
 }
