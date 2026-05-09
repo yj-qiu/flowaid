@@ -1,9 +1,11 @@
 package com.flowaid.core.engine.adapter.component;
 
 import com.flowaid.core.dsl.model.type.*;
+import com.flowaid.core.engine.FileType;
 import com.flowaid.core.engine.adapter.AdapterRegistry;
 import com.flowaid.core.engine.adapter.TemplateAdapter;
 import com.flowaid.core.engine.template.component.TypeData;
+import com.flowaid.core.engine.util.StringUtils;
 
 public class TypeAdapter implements TemplateAdapter<Type, TypeData> {
 
@@ -42,7 +44,7 @@ public class TypeAdapter implements TemplateAdapter<Type, TypeData> {
 
         if (type instanceof EntityType) {
             String subPackage = resolveEntitySubPackage(typeName);
-            if (subPackage.isEmpty()) {
+            if (subPackage == null || subPackage.isEmpty()) {
                 return basePackage + "." + moduleName + ".model." + typeName;
             }
             return basePackage + "." + moduleName + ".model." + subPackage + "." + typeName;
@@ -56,12 +58,14 @@ public class TypeAdapter implements TemplateAdapter<Type, TypeData> {
     }
 
     private String resolveEntitySubPackage(String typeName) {
-        if (typeName.endsWith("Request")) {
-            return "request";
+        FileType fileType = StringUtils.resolveFileType(typeName);
+        if (fileType == null) {
+            return "";
         }
-        if (typeName.endsWith("Response")) {
-            return "response";
-        }
-        return "";
+        return switch (fileType) {
+            case REQUEST -> "request";
+            case RESPONSE -> "response";
+            default -> "";
+        };
     }
 }

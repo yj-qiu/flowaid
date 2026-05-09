@@ -1,6 +1,6 @@
 <#-- provided/baseEntity.ftl -->
 <#-- BaseEntity - 所有实体类的基类 -->
-package ${data.packageName};
+package ${data.basePackage}.common.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
 import java.time.LocalDateTime;

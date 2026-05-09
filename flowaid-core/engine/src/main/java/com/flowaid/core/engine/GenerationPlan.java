@@ -22,25 +22,6 @@ public record GenerationPlan(
         FileType type
     ) {}
 
-    /**
-     * 语义类型标签
-     * 宿主可以根据标签自定义存储策略，例如：
-     * ENTITY -> "src/main/java/domain/model"
-     * CONTROLLER -> "src/main/java/web/api"
-     */
-    public enum FileType {
-        ENTITY,
-        MAPPER_JAVA,
-        MAPPER_XML,
-        SERVICE_INTERFACE,
-        SERVICE_IMPLEMENTATION,
-        CONTROLLER,
-        ENUM,
-        DTO_REQUEST,
-        DTO_RESPONSE,
-        UTIL
-    }
-
     public Optional<FileTask> findByFileId(String fileId) {
         return tasks.stream()
                 .filter(t -> t.fileId().equals(fileId))

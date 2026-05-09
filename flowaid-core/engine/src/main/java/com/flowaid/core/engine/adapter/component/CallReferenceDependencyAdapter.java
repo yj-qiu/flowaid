@@ -1,6 +1,7 @@
 package com.flowaid.core.engine.adapter.component;
 
 import com.flowaid.core.dsl.model.component.CallReference;
+import com.flowaid.core.engine.FileType;
 import com.flowaid.core.engine.GenerationException;
 import com.flowaid.core.engine.adapter.AdapterRegistry;
 import com.flowaid.core.engine.adapter.TemplateAdapter;
@@ -31,12 +32,14 @@ public class CallReferenceDependencyAdapter implements TemplateAdapter<CallRefer
     }
 
     private String resolveSubPackage(String fileName) {
-        if (fileName.endsWith("Service")) {
-            return "service";
+        FileType fileType = StringUtils.resolveFileType(fileName);
+        if (fileType == null) {
+            throw new GenerationException("Unknown sub package for file: " + fileName);
         }
-        if (fileName.endsWith("Component")) {
-            return "component";
-        }
-        throw new GenerationException("Unknown sub package for file: " + fileName);
+        return switch (fileType) {
+            case SERVICE -> "service";
+            case CONTROLLER -> "component";
+            default -> throw new GenerationException("Unknown sub package for file: " + fileName);
+        };
     }
 }
