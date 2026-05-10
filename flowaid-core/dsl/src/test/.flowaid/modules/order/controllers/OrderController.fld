@@ -2,7 +2,7 @@ controller OrderController {
     description: "订单管理接口";
     basePath: /api/orders;
 
-    endpoint POST /create(
+    endpoint POST (
         @RequestBody request: {customerId: String; items: List<OrderItem>; paymentMethod: PaymentMethod;}
     ): Order {
         description: "创建订单";

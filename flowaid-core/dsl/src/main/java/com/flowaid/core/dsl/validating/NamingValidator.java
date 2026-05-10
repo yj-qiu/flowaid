@@ -2,17 +2,24 @@ package com.flowaid.core.dsl.validating;
 
 import com.flowaid.core.dsl.model.definition.*;
 
+import java.util.Map;
+
 /**
  * 文件名匹配校验器。
  *
  * <h2>校验内容</h2>
  * <ul>
- *   <li>Entity 文件名必须与文件内定义的 entity 名称一致</li>
- *   <li>Service 文件名必须与文件内定义的 service 名称一致</li>
- *   <li>Module 文件夹名必须与 module 文件内定义的 identifier 一致</li>
+ *   <li>模块名必须与文件名、路径名一致</li>
+ *   <li>文件名必须与文件内定义的 identifier 一致</li>
+ *   <li>特定文件类型的 identifier 必须带有正确的后缀</li>
  * </ul>
  */
 public class NamingValidator implements Validator {
+
+    private static final Map<Class<? extends FlowaidFile>, String> SUFFIX_RULES = Map.of(
+            ServiceFile.class, "Service",
+            ControllerFile.class, "Controller"
+    );
 
     @Override
     public String name() {
@@ -73,12 +80,32 @@ public class NamingValidator implements Validator {
         if (dotIndex > 0) {
             actualFileName = actualFileName.substring(0, dotIndex);
         }
-        String definitionFileName = file.identifier();
-        if (!actualFileName.equals(definitionFileName)) {
+        String identifier = file.identifier();
+
+        if (!actualFileName.equals(identifier)) {
             context.addError(
                     "Actual file name inconsistent with " + clazz.getSimpleName() + " name:" +
                             "actual file name is '" + actualFileName + "', " +
-                            "but definition file name is '" + definitionFileName + "'",
+                            "but definition file name is '" + identifier + "'",
+                    file.range(),
+                    file.fileMeta()
+            );
+        }
+
+        validateSuffix(file, context, clazz);
+    }
+
+    private <T extends FlowaidFile> void validateSuffix(T file, ValidatingContext context, Class<T> clazz) {
+        String expectedSuffix = SUFFIX_RULES.get(clazz);
+        if (expectedSuffix == null) {
+            return;
+        }
+
+        String identifier = file.identifier();
+        if (!identifier.endsWith(expectedSuffix)) {
+            context.addError(
+                    clazz.getSimpleName() + " name must end with '" + expectedSuffix + "':" +
+                            "actual name is '" + identifier + "'",
                     file.range(),
                     file.fileMeta()
             );

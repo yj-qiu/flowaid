@@ -34,10 +34,7 @@ public class TypeUtils {
                 if (identifier.endsWith("Request")) return FileType.REQUEST;
                 if (identifier.endsWith("Response")) return FileType.RESPONSE;
                 if (identifier.endsWith("Service")) return FileType.SERVICE;
-                if (identifier.endsWith("Component")) return FileType.COMPONENT;
                 if (identifier.endsWith("Controller")) return FileType.CONTROLLER;
-                if (identifier.endsWith("Utils")) return FileType.UTIL;
-                if (identifier.endsWith("Mapper")) return FileType.MAPPER;
             }
             return FileType.ENTITY;
         }

@@ -235,7 +235,7 @@ basePathProperty
     ;
 
 endpointDeclaration
-    : ENDPOINT HTTP_METHOD path LPAREN parameterList? RPAREN COLON returnType (endpointBlock | SEMICOLON)
+    : ENDPOINT HTTP_METHOD path? LPAREN parameterList? RPAREN COLON returnType (endpointBlock | SEMICOLON)
     ;
 
 endpointBlock

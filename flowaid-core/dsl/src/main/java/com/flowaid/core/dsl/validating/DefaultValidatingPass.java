@@ -62,6 +62,17 @@ public class DefaultValidatingPass implements ValidatingPass {
                 ValidatingEvent.ControllerVisited.class
         );
 
+        FilePathValidator filePathValidator = new FilePathValidator(); // 文件路径校验
+        register(filePathValidator,
+                ValidatingEvent.ModuleVisited.class,
+                ValidatingEvent.EntityVisited.class,
+                ValidatingEvent.EnumVisited.class,
+                ValidatingEvent.ServiceVisited.class,
+                ValidatingEvent.ComponentVisited.class,
+                ValidatingEvent.UtilVisited.class,
+                ValidatingEvent.ControllerVisited.class
+        );
+
         DefaultValueTypeValidator defaultValueTypeValidator = new DefaultValueTypeValidator(); // 默认值格式校验
         register(defaultValueTypeValidator, ValidatingEvent.DefaultValueAnalyzed.class);
 

@@ -500,7 +500,10 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
         Range range = createRange(ctx);
 
         // 解析 HTTP 路径，如 /users/:id
-        Path path = parsePath(ctx.path());
+        Path path = null;
+        if (ctx.path() != null) {
+            path = parsePath(ctx.path());
+        }
 
         // 解析参数列表
         List<Parameter> parameterList = new ArrayList<>();
