@@ -20,6 +20,8 @@ public class EntityAdapter implements TemplateAdapter<EntityFile, EntityData> {
 
     @Override
     public EntityData adapt(String moduleName, EntityFile entity) {
+        // TODO: 如果 entity.identifier() 是匿名内联提升后的 hash（如 order$12345），
+        //       需要根据 EntityFile 中记录的 promotedFrom 字段重新生成语义化名称
         String basePackage = registry.config().basePackage();
         String packageName = basePackage + "." + moduleName + ".model";
         String className = entity.identifier();

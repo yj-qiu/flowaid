@@ -106,6 +106,10 @@ public class EntityType extends Type {
      * 生成用于提升的标识符
      * 具名内联：直接使用名称
      * 匿名内联：基于字段语义内容的哈希
+     * TODO: 匿名内联需要语义化命名，考虑以下方案：
+     *       1. 在 LinkingPass 提升时记录字段名作为上下文
+     *       2. 或在 Engine 层生成时基于使用上下文重新命名
+     *       3. 当前只用 hash 无法区分语义不同但结构相同的内联类型
      */
     public String promotedIdentifier(String moduleName) {
         return moduleName + "$" + Objects.requireNonNullElseGet(identifier, this::fieldsSignature);

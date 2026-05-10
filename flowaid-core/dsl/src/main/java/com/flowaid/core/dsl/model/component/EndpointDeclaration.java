@@ -82,7 +82,14 @@ public class EndpointDeclaration extends Node {
         return Optional.ofNullable(delegates);
     }
 
-    /** 端点标识符：HTTP方法_路径 */
+    /**
+     * 端点标识符：HTTP方法_路径
+     * TODO: 当前标识符不语义化（如 GET_/users/{id}），需要改为语义化的方法名
+     *       考虑方案：
+     *       1. 基于 description/business 注释生成语义化名称
+     *       2. 或在 DSL 中显式指定方法名
+     *       3. 这影响到 request 内联类型的命名（方法名+Request）
+     */
     public String identifier() {
         return httpMethod + "_" + path;
     }

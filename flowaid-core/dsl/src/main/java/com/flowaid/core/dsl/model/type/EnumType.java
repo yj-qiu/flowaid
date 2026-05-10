@@ -97,6 +97,7 @@ public class EnumType extends Type {
      * 生成用于提升的标识符
      * 具名内联：moduleName$名称
      * 匿名内联：基于内联值语义内容的哈希
+     * TODO: 匿名内联需要语义化命名，当前只用 hash 可能导致语义不同但结构相同的枚举被错误合并
      */
     public String promotedIdentifier(String moduleName) {
         if (isReference()) {

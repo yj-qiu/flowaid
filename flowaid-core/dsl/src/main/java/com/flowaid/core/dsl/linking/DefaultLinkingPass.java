@@ -165,6 +165,11 @@ public class DefaultLinkingPass implements LinkingPass {
 
     /**
      * 链接实体类型引用
+     * TODO: 匿名内联提升时需要保留使用上下文（字段名），以便后续生成语义化的类型名
+     *       当前实现只保留了 hash，无法区分语义不同但结构相同的内联类型
+     *       考虑方案：
+     *       1. 在 EntityFile 中添加 promotedFrom 字段记录提升来源的字段名
+     *       2. 或在 Engine 层根据使用上下文重新生成语义化名称
      */
     private void linkEntityType(EntityType entityType, SymbolTable currentScope) {
         SymbolTable moduleScope = currentScope.getParent();
@@ -198,6 +203,8 @@ public class DefaultLinkingPass implements LinkingPass {
 
     /**
      * 链接枚举类型引用
+     * TODO: 匿名内联提升时需要保留使用上下文（字段名），以便后续生成语义化的类型名
+     *       参见 linkEntityType 的 TODO
      */
     private void linkEnumType(EnumType enumType, SymbolTable currentScope) {
         SymbolTable moduleScope = currentScope.getParent();
