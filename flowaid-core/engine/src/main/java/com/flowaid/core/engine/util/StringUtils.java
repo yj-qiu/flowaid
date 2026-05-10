@@ -38,21 +38,6 @@ public class StringUtils {
     }
 
     /**
-     * 首字母大写，其余字母小写。
-     * <p>
-     * 例如：GET → Get, OrderService → OrderService, orderService → OrderService
-     *
-     * @param str 输入字符串
-     * @return 首字母大写、其余小写的字符串
-     */
-    public static String toTitleCase(String str) {
-        if (str == null || str.isEmpty()) {
-            return str;
-        }
-        return str.substring(0, 1).toUpperCase() + str.substring(1).toLowerCase();
-    }
-
-    /**
      * 首字母大写（其余字母不变）。
      * <p>
      * 例如：orderService → OrderService, OrderService → OrderService

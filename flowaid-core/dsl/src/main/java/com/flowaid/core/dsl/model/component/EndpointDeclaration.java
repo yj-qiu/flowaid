@@ -3,6 +3,7 @@ package com.flowaid.core.dsl.model.component;
 import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
+import com.flowaid.core.dsl.model.enumeration.HttpMethod;
 import com.flowaid.core.dsl.model.type.Type;
 
 import java.util.ArrayList;
@@ -21,14 +22,14 @@ import java.util.Optional;
  */
 public class EndpointDeclaration extends Node {
 
-    private final String httpMethod;
+    private final HttpMethod httpMethod;
     private final Path path;
     private final List<Parameter> parameterList;
     private final Type returnType;
     private final Description description;
     private final Delegates delegates;
 
-    public EndpointDeclaration(String httpMethod, Path path, List<Parameter> parameterList,
+    public EndpointDeclaration(HttpMethod httpMethod, Path path, List<Parameter> parameterList,
                               Type returnType, Description description, Delegates delegates,
                               Range range, FileMeta fileMeta) {
         super(range, fileMeta);
@@ -52,7 +53,7 @@ public class EndpointDeclaration extends Node {
     }
 
     /** HTTP 方法（GET, POST, PUT, DELETE 等） */
-    public String httpMethod() {
+    public HttpMethod httpMethod() {
         return httpMethod;
     }
 

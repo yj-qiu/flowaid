@@ -3,6 +3,7 @@ package com.flowaid.core.dsl.model.component;
 import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
+import com.flowaid.core.dsl.model.enumeration.ParameterAnnotation;
 import com.flowaid.core.dsl.model.type.Type;
 
 import java.util.ArrayList;
@@ -19,12 +20,12 @@ import java.util.Optional;
  */
 public class Parameter extends Node {
 
-    private final String parameterAnnotation;
+    private final ParameterAnnotation parameterAnnotation;
     private final String identifier;
     private final Type parameterType;
     private final Literal defaultValue;
 
-    public Parameter(String parameterAnnotation, String identifier, Type parameterType,
+    public Parameter(ParameterAnnotation parameterAnnotation, String identifier, Type parameterType,
                     Literal defaultValue, Range range, FileMeta fileMeta) {
         super(range, fileMeta);
         this.parameterAnnotation = parameterAnnotation;
@@ -42,7 +43,7 @@ public class Parameter extends Node {
     }
 
     /** 参数注解（如 @RequestBody, @PathVariable） */
-    public Optional<String> parameterAnnotation() {
+    public Optional<ParameterAnnotation> parameterAnnotation() {
         return Optional.ofNullable(parameterAnnotation);
     }
 

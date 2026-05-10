@@ -1,6 +1,7 @@
 package com.flowaid.core.dsl.model.component;
 
 import com.flowaid.core.dsl.FileMeta;
+import com.flowaid.core.dsl.linking.LinkingPass;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
@@ -44,17 +45,23 @@ public class CallReference extends Node {
         return children;
     }
 
-    /** 模块引用（三段式时） */
+    /**
+     * 模块引用（三段式时）
+     */
     public Reference<ModuleFile> module() {
         return module;
     }
 
-    /** 服务文件引用 */
+    /**
+     * 服务文件引用
+     */
     public Reference<FlowaidFile> file() {
         return file;
     }
 
-    /** 方法名称 */
+    /**
+     * 方法名称
+     */
     public Reference<MethodDeclaration> method() {
         return method;
     }
@@ -62,6 +69,7 @@ public class CallReference extends Node {
     /**
      * 在{@link LinkingPass}，两段式引用会升级为三段式引用，此时会设置模块引用
      * 仅供 LinkingPass 在模块内调用，禁止在其他位置使用
+     *
      * @param module 模块引用
      */
     public void setModule(Reference<ModuleFile> module) {

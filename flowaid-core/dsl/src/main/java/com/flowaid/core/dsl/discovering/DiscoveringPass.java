@@ -6,6 +6,8 @@ import com.flowaid.core.dsl.model.component.*;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.*;
+import com.flowaid.core.dsl.model.enumeration.HttpMethod;
+import com.flowaid.core.dsl.model.enumeration.ParameterAnnotation;
 import com.flowaid.core.dsl.model.type.*;
 import org.antlr.v4.runtime.tree.TerminalNode;
 
@@ -496,7 +498,7 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
      * G4 语法：endpointDeclaration : ENDPOINT HTTP_METHOD path LPAREN parameterList? RPAREN COLON returnType (endpointBlock | SEMICOLON)
      */
     private EndpointDeclaration parseEndpointDeclaration(FlowaidDSLParser.EndpointDeclarationContext ctx) {
-        String httpMethod = ctx.HTTP_METHOD().getText();
+        HttpMethod httpMethod = HttpMethod.fromString(ctx.HTTP_METHOD().getText());
         Range range = createRange(ctx);
 
         // 解析 HTTP 路径，如 /users/:id
@@ -555,9 +557,9 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
         List<Parameter> parameterList = new ArrayList<>();
         for (var param : ctx.parameter()) {
             // 参数注解，如 @PathVariable, @RequestBody 等
-            String parameterAnnotation = null;
+            ParameterAnnotation parameterAnnotation = null;
             if (param.parameterAnnotation() != null) {
-                parameterAnnotation = param.parameterAnnotation().getText();
+                parameterAnnotation = ParameterAnnotation.fromString(param.parameterAnnotation().getText());
             }
 
             String identifier = param.Identifier().getText();

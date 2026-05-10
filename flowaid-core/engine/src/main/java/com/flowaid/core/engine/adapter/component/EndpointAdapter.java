@@ -7,7 +7,6 @@ import com.flowaid.core.engine.adapter.TemplateAdapter;
 import com.flowaid.core.engine.template.component.DelegatesData;
 import com.flowaid.core.engine.template.component.EndpointData;
 import com.flowaid.core.engine.template.component.ParameterData;
-import com.flowaid.core.engine.util.StringUtils;
 
 import java.util.List;
 
@@ -42,7 +41,7 @@ public class EndpointAdapter implements TemplateAdapter<EndpointDeclaration, End
 
         return new EndpointData(
                 endpoint.identifier(),
-                StringUtils.toTitleCase(endpoint.httpMethod()),
+                endpoint.httpMethod().titleCase(),
                 endpoint.path().toString(),
                 typeAdapter.adapt(moduleName, endpoint.returnType()),
                 parameters,

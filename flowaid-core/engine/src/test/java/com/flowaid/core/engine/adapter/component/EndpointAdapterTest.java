@@ -11,6 +11,7 @@ import com.flowaid.core.dsl.model.component.Parameter;
 import com.flowaid.core.dsl.model.component.PathSegment;
 import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.ServiceFile;
+import com.flowaid.core.dsl.model.enumeration.HttpMethod;
 import org.junit.Test;
 
 import java.util.List;
@@ -21,7 +22,7 @@ public class EndpointAdapterTest {
 
     private final AdapterRegistry registry = new AdapterRegistry(new GenerationConfig("com.example"));
 
-    private EndpointDeclaration createEndpoint(String httpMethod, List<PathSegment> segments,
+    private EndpointDeclaration createEndpoint(HttpMethod httpMethod, List<PathSegment> segments,
                                                 List<Parameter> params,
                                                 com.flowaid.core.dsl.model.type.Type returnType) {
         com.flowaid.core.dsl.model.component.Path path = new com.flowaid.core.dsl.model.component.Path(
@@ -36,7 +37,7 @@ public class EndpointAdapterTest {
     @Test
     public void testAdaptSimpleEndpoint() {
         EndpointDeclaration endpoint = createEndpoint(
-                "GET",
+                HttpMethod.GET,
                 List.of(new PathSegment("orders", false, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META)),
                 List.of(TestDslFactory.parameter("id", TestDslFactory.primitiveType("String"))),
                 TestDslFactory.entityType("Order")
@@ -56,7 +57,7 @@ public class EndpointAdapterTest {
     @Test
     public void testAdaptEndpointWithPathVariables() {
         EndpointDeclaration endpoint = createEndpoint(
-                "GET",
+                HttpMethod.GET,
                 List.of(
                         new PathSegment("orders", false, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META),
                         new PathSegment("id", true, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META)
@@ -80,7 +81,7 @@ public class EndpointAdapterTest {
                 TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META
         );
         EndpointDeclaration endpoint = new EndpointDeclaration(
-                "GET", path, List.of(), TestDslFactory.entityType("Order"),
+                HttpMethod.GET, path, List.of(), TestDslFactory.entityType("Order"),
                 description, null, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META
         );
 
@@ -102,7 +103,7 @@ public class EndpointAdapterTest {
                 TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META
         );
         EndpointDeclaration endpoint = new EndpointDeclaration(
-                "GET", path, List.of(), TestDslFactory.entityType("Order"),
+                HttpMethod.GET, path, List.of(), TestDslFactory.entityType("Order"),
                 null, delegates, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META
         );
 
@@ -117,7 +118,7 @@ public class EndpointAdapterTest {
     @Test
     public void testAdaptEndpointWithVoidReturn() {
         EndpointDeclaration endpoint = createEndpoint(
-                "DELETE",
+                HttpMethod.DELETE,
                 List.of(new PathSegment("orders", false, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META)),
                 List.of(TestDslFactory.parameter("id", TestDslFactory.primitiveType("String"))),
                 TestDslFactory.voidType()
@@ -137,7 +138,7 @@ public class EndpointAdapterTest {
                 TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META
         );
         EndpointDeclaration endpoint = new EndpointDeclaration(
-                "GET", path, List.of(), TestDslFactory.entityType("Order"),
+                HttpMethod.GET, path, List.of(), TestDslFactory.entityType("Order"),
                 description, null, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META
         );
 

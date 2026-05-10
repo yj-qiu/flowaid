@@ -1,6 +1,7 @@
 package com.flowaid.core.engine.adapter.component;
 
 import com.flowaid.core.dsl.model.component.MethodDeclaration;
+import com.flowaid.core.dsl.model.definition.ComponentFile;
 import com.flowaid.core.engine.GenerationConfig;
 import com.flowaid.core.engine.GenerationException;
 import com.flowaid.core.engine.TestFileMetas;
@@ -37,9 +38,9 @@ public class CallReferenceDependencyAdapterTest {
     @Test
     public void testAdaptComponentReference() {
         Reference<ModuleFile> moduleRef = Reference.single("order", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, ModuleFile.class);
-        Reference<FlowaidFile> fileRef = Reference.single("LoggingComponent", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, FlowaidFile.class);
-        Reference<com.flowaid.core.dsl.model.component.MethodDeclaration> methodRef =
-                Reference.single("log", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, com.flowaid.core.dsl.model.component.MethodDeclaration.class);
+        Reference fileRef = Reference.single("LoggingComponent", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, ComponentFile.class);
+        Reference<MethodDeclaration> methodRef =
+                Reference.single("log", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, MethodDeclaration.class);
         CallReference callRef = new CallReference(moduleRef, fileRef, methodRef, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
 
         CallReferenceDependencyAdapter adapter = new CallReferenceDependencyAdapter(registry);

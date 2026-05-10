@@ -4,6 +4,7 @@ import com.flowaid.core.dsl.model.component.*;
 import com.flowaid.core.dsl.model.context.ModuleContext;
 import com.flowaid.core.dsl.model.core.Diagnostic;
 import com.flowaid.core.dsl.model.definition.*;
+import com.flowaid.core.dsl.model.enumeration.ParameterAnnotation;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -286,7 +287,7 @@ public class DefaultValidatingPass implements ValidatingPass {
 
         List<Parameter> pathVariables = endpoint.parameterList().stream()
                 .filter(p -> p.parameterAnnotation().isPresent() &&
-                        p.parameterAnnotation().get().contains("PathVariable"))
+                        p.parameterAnnotation().get() == ParameterAnnotation.PATH_VARIABLE)
                 .toList();
         dispatcher.dispatch(new ValidatingEvent.PathAnalyzed(endpoint.path(), pathVariables, validatingContext));
 

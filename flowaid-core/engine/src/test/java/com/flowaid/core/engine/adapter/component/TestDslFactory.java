@@ -3,6 +3,7 @@ package com.flowaid.core.engine.adapter.component;
 import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.component.*;
 import com.flowaid.core.dsl.model.core.Range;
+import com.flowaid.core.dsl.model.enumeration.ParameterAnnotation;
 import com.flowaid.core.dsl.model.type.*;
 
 import java.util.List;
@@ -49,7 +50,7 @@ public class TestDslFactory {
         return new Parameter(null, name, type, null, TEST_RANGE, TEST_FILE_META);
     }
 
-    public static Parameter parameterWithAnnotation(String annotation, String name, Type type) {
+    public static Parameter parameterWithAnnotation(ParameterAnnotation annotation, String name, Type type) {
         return new Parameter(annotation, name, type, null, TEST_RANGE, TEST_FILE_META);
     }
 

@@ -11,6 +11,7 @@ import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.ControllerFile;
 import com.flowaid.core.dsl.model.definition.ServiceFile;
+import com.flowaid.core.dsl.model.enumeration.HttpMethod;
 import org.junit.Test;
 
 import java.util.List;
@@ -29,7 +30,7 @@ public class ControllerAdapterTest {
         return new ControllerFile(name, null, path, endpoints, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
     }
 
-    private EndpointDeclaration createEndpoint(String httpMethod, String pathStr, com.flowaid.core.dsl.model.type.Type returnType) {
+    private EndpointDeclaration createEndpoint(HttpMethod httpMethod, String pathStr, com.flowaid.core.dsl.model.type.Type returnType) {
         List<PathSegment> segments = new java.util.ArrayList<>();
         for (String segment : pathStr.split("/")) {
             if (!segment.isEmpty()) {
@@ -46,7 +47,7 @@ public class ControllerAdapterTest {
     @Test
     public void testAdaptSimpleController() {
         ControllerFile controller = createController("OrderController", "/api", List.of(
-                createEndpoint("GET", "/orders/:id", TestDslFactory.entityType("Order"))
+                createEndpoint(HttpMethod.GET, "/orders/:id", TestDslFactory.entityType("Order"))
         ));
 
         ControllerAdapter adapter = new ControllerAdapter(registry);
@@ -96,7 +97,7 @@ public class ControllerAdapterTest {
         List<PathSegment> segments = List.of(new PathSegment("orders", false, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META));
         com.flowaid.core.dsl.model.component.Path path = new com.flowaid.core.dsl.model.component.Path(segments, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
         EndpointDeclaration endpoint = new EndpointDeclaration(
-                "GET", path, List.of(), TestDslFactory.entityType("Order"),
+                HttpMethod.GET, path, List.of(), TestDslFactory.entityType("Order"),
                 null, delegates, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META
         );
 
@@ -112,7 +113,7 @@ public class ControllerAdapterTest {
     @Test
     public void testAdaptControllerImports() {
         ControllerFile controller = createController("OrderController", "/api", List.of(
-                createEndpoint("GET", "/orders/{id}", TestDslFactory.entityType("Order"))
+                createEndpoint(HttpMethod.GET, "/orders/{id}", TestDslFactory.entityType("Order"))
         ));
 
         ControllerAdapter adapter = new ControllerAdapter(registry);
@@ -124,9 +125,9 @@ public class ControllerAdapterTest {
     @Test
     public void testAdaptControllerWithMultipleEndpoints() {
         ControllerFile controller = createController("OrderController", "/api", List.of(
-                createEndpoint("GET", "/orders/:id", TestDslFactory.entityType("Order")),
-                createEndpoint("POST", "/orders", TestDslFactory.entityType("Order")),
-                createEndpoint("DELETE", "/orders/:id", TestDslFactory.voidType())
+                createEndpoint(HttpMethod.GET, "/orders/:id", TestDslFactory.entityType("Order")),
+                createEndpoint(HttpMethod.POST, "/orders", TestDslFactory.entityType("Order")),
+                createEndpoint(HttpMethod.DELETE, "/orders/:id", TestDslFactory.voidType())
         ));
 
         ControllerAdapter adapter = new ControllerAdapter(registry);

@@ -59,25 +59,6 @@ public class StringUtilsTest {
     }
 
     @Test
-    public void testToTitleCase() {
-        assertEquals("Get", StringUtils.toTitleCase("GET"));
-        assertEquals("Orderservice", StringUtils.toTitleCase("OrderService"));
-        assertEquals("Orderservice", StringUtils.toTitleCase("orderService"));
-        assertEquals("U", StringUtils.toTitleCase("u"));
-        assertEquals("", StringUtils.toTitleCase(""));
-    }
-
-    @Test
-    public void testToTitleCaseWithNull() {
-        assertNull(StringUtils.toTitleCase(null));
-    }
-
-    @Test
-    public void testToTitleCaseWithEmpty() {
-        assertEquals("", StringUtils.toTitleCase(""));
-    }
-
-    @Test
     public void testToPascalCase() {
         assertEquals("OrderService", StringUtils.toPascalCase("orderService"));
         assertEquals("OrderService", StringUtils.toPascalCase("OrderService"));
