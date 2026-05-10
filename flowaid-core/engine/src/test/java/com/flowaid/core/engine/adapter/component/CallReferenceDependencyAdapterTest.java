@@ -38,6 +38,7 @@ public class CallReferenceDependencyAdapterTest {
     @Test
     public void testAdaptComponentReference() {
         Reference<ModuleFile> moduleRef = Reference.single("order", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, ModuleFile.class);
+        // 此处使用不符合规范，为了测试，使用原始类型绕过泛型检查
         Reference fileRef = Reference.single("LoggingComponent", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, ComponentFile.class);
         Reference<MethodDeclaration> methodRef =
                 Reference.single("log", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, MethodDeclaration.class);

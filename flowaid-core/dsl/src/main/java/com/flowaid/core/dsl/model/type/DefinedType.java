@@ -11,11 +11,12 @@ import java.util.List;
 public class DefinedType extends Type {
 
     private final String identifier;
-    private Reference<? extends FlowaidFile> reference;
+    private final Reference<FlowaidFile> reference;
 
     public DefinedType(String identifier, Range range, FileMeta fileMeta) {
         super(range, fileMeta);
         this.identifier = identifier;
+        this.reference = Reference.single(identifier, fileMeta, range, FlowaidFile.class);
     }
 
     @Override
@@ -32,7 +33,7 @@ public class DefinedType extends Type {
         return identifier;
     }
 
-    public Reference<? extends FlowaidFile> reference() {
+    public Reference<FlowaidFile> reference() {
         return reference;
     }
 }

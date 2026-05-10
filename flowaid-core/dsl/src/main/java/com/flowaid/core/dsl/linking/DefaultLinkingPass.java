@@ -16,7 +16,6 @@ import com.flowaid.core.dsl.model.type.EnumType;
 import com.flowaid.core.dsl.model.type.DefinedType;
 
 import java.util.Map;
-import java.util.Optional;
 import java.util.function.BiFunction;
 
 /**
@@ -233,16 +232,15 @@ public class DefaultLinkingPass implements LinkingPass {
     /**
      * 链接定义的类型引用（Entity 或 Enum）
      */
-    @SuppressWarnings("unchecked")
     private void linkDefinedType(DefinedType definedType, SymbolTable currentScope) {
         SymbolTable moduleScope = currentScope.getParent();
         String identifier = definedType.identifier();
 
         moduleScope.resolve(identifier).ifPresent(node -> {
             if (node instanceof EntityFile entityFile) {
-                ((Reference<EntityFile>) definedType.reference()).resolve(entityFile);
+                definedType.reference().resolve(entityFile);
             } else if (node instanceof EnumFile enumFile) {
-                ((Reference<EnumFile>) definedType.reference()).resolve(enumFile);
+                definedType.reference().resolve(enumFile);
             }
         });
 
