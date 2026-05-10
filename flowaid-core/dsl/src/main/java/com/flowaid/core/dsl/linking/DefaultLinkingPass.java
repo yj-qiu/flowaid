@@ -1,5 +1,6 @@
 package com.flowaid.core.dsl.linking;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.component.CallReference;
 import com.flowaid.core.dsl.model.component.Delegates;
 import com.flowaid.core.dsl.model.component.Literal;
@@ -12,9 +13,10 @@ import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.*;
 import com.flowaid.core.dsl.model.type.EntityType;
 import com.flowaid.core.dsl.model.type.EnumType;
+import com.flowaid.core.dsl.model.type.DefinedType;
 
-import java.nio.file.Path;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.BiFunction;
 
 /**
@@ -81,6 +83,10 @@ public class DefaultLinkingPass implements LinkingPass {
             }),
             Map.entry(EnumType.class, (node, scope) -> {
                 linkEnumType((EnumType) node, scope);
+                return scope;
+            }),
+            Map.entry(DefinedType.class, (node, scope) -> {
+                linkDefinedType((DefinedType) node, scope);
                 return scope;
             }),
             Map.entry(CallReference.class, (node, scope) -> {
@@ -171,18 +177,18 @@ public class DefaultLinkingPass implements LinkingPass {
             String identifier = entityType.promotedIdentifier(moduleName);
 
             Range range = entityType.range();
-            Path filePath = entityType.filePath();
+            FileMeta fileMeta = entityType.fileMeta();
 
             // 2. 查找是否已存在，存在则复用，不存在则创建并注册
             EntityFile entityFile = context.getEntity(identifier, moduleName)
                     .orElseGet(() -> {
-                        EntityFile newFile = new EntityFile(identifier, null, entityType.inlineFields(), range, filePath);
+                        EntityFile newFile = new EntityFile(identifier, null, entityType.inlineFields(), range, fileMeta);
                         context.addEntity(newFile, moduleName);
                         return newFile;
                     });
 
             // 3. 更新实体引用，指向虚拟实体文件
-            Reference<EntityFile> ref = Reference.single(identifier, filePath, range, EntityFile.class);
+            Reference<EntityFile> ref = Reference.single(identifier, fileMeta, range, EntityFile.class);
             ref.resolve(entityFile);
             entityType.setReference(ref);
         } else {
@@ -204,23 +210,44 @@ public class DefaultLinkingPass implements LinkingPass {
             String identifier = enumType.promotedIdentifier(moduleName);
 
             Range range = enumType.range();
-            Path filePath = enumType.filePath();
+            FileMeta fileMeta = enumType.fileMeta();
 
             // 2. 查找是否已存在，存在则复用，不存在则创建并注册
             EnumFile enumFile = context.getEnum(identifier, moduleName)
                     .orElseGet(() -> {
-                        EnumFile newFile = new EnumFile(identifier, enumType.inlineValues(), range, filePath);
+                        EnumFile newFile = new EnumFile(identifier, enumType.inlineValues(), range, fileMeta);
                         context.addEnum(newFile, moduleName);
                         return newFile;
                     });
 
             // 3. 更新枚举引用，指向虚拟枚举文件
-            Reference<EnumFile> ref = Reference.single(identifier, filePath, range, EnumFile.class);
+            Reference<EnumFile> ref = Reference.single(identifier, fileMeta, range, EnumFile.class);
             ref.resolve(enumFile);
             enumType.setReference(ref);
         } else {
             enumType.reference().ifPresent(ref ->
                     resolveInScope(ref, EnumFile.class, moduleScope));
+        }
+    }
+
+    /**
+     * 链接定义的类型引用（Entity 或 Enum）
+     */
+    @SuppressWarnings("unchecked")
+    private void linkDefinedType(DefinedType definedType, SymbolTable currentScope) {
+        SymbolTable moduleScope = currentScope.getParent();
+        String identifier = definedType.identifier();
+
+        moduleScope.resolve(identifier).ifPresent(node -> {
+            if (node instanceof EntityFile entityFile) {
+                ((Reference<EntityFile>) definedType.reference()).resolve(entityFile);
+            } else if (node instanceof EnumFile enumFile) {
+                ((Reference<EnumFile>) definedType.reference()).resolve(enumFile);
+            }
+        });
+
+        if (!definedType.reference().isResolved()) {
+            definedType.addError("Cannot resolve type '" + identifier + "'");
         }
     }
 

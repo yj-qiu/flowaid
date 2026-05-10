@@ -1,7 +1,5 @@
 package com.flowaid.core.dsl;
 
-import com.flowaid.core.dsl.DslProcessor;
-import com.flowaid.core.dsl.FlowaidDslProcessor;
 import com.flowaid.core.dsl.model.component.CallReference;
 import com.flowaid.core.dsl.model.component.Delegates;
 import com.flowaid.core.dsl.model.component.Parameter;
@@ -10,18 +8,25 @@ import com.flowaid.core.dsl.model.definition.ControllerFile;
 import com.flowaid.core.dsl.model.definition.ServiceFile;
 import org.junit.Test;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import static org.junit.Assert.*;
 
 public class ResolverTest {
 
     @Test
-    public void shouldResolveCrossModuleAndInlineTypes() {
-        Path modulePath = Path.of("src/test/.flowaid");
+    public void shouldResolveCrossModuleAndInlineTypes() throws IOException {
+        Path flowaidDir = Path.of("src/test/.flowaid");
+        Path modulesDir = flowaidDir.resolve("modules");
+        FileMetas fileMetas = scanTestFiles(flowaidDir, modulesDir);
+
         DslProcessor processor = new FlowaidDslProcessor();
-        ModuleContext context = processor.process(modulePath);
+        ModuleContext context = processor.process(fileMetas.allFiles(), fileMetas.fileContents());
 
         System.out.println("=== Module Context ===");
         System.out.println("Modules: " + context.allModules().keySet());
@@ -101,5 +106,40 @@ public class ResolverTest {
             }
         });
 
+    }
+
+    private record FileMetas(List<FileMeta> allFiles, Map<FileMeta, String> fileContents) {
+    }
+
+    private FileMetas scanTestFiles(Path flowaidDir, Path modulesDir) throws IOException {
+        List<FileMeta> allFiles = new java.util.ArrayList<>();
+        Map<FileMeta, String> fileContents = new HashMap<>();
+
+        Files.list(modulesDir)
+                .filter(Files::isDirectory)
+                .forEach(moduleDir -> {
+                    String moduleName = moduleDir.getFileName().toString();
+                    try {
+                        Files.walk(moduleDir)
+                                .filter(Files::isRegularFile)
+                                .filter(p -> p.toString().endsWith(".fld") || p.toString().endsWith(".module"))
+                                .forEach(file -> {
+                                    try {
+                                        String content = Files.readString(file);
+                                        String fileName = file.getFileName().toString();
+                                        String relativePath = flowaidDir.relativize(file).toString().replace("\\", "/");
+                                        FileMeta meta = new FileMeta(moduleName, fileName, relativePath);
+                                        allFiles.add(meta);
+                                        fileContents.put(meta, content);
+                                    } catch (IOException e) {
+                                        throw new RuntimeException("Failed to read file: " + file, e);
+                                    }
+                                });
+                    } catch (IOException e) {
+                        throw new RuntimeException("Failed to scan module directory: " + moduleDir, e);
+                    }
+                });
+
+        return new FileMetas(allFiles, fileContents);
     }
 }

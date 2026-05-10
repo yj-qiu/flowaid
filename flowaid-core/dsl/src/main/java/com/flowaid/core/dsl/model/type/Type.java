@@ -1,9 +1,9 @@
 package com.flowaid.core.dsl.model.type;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 
-import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
 
@@ -21,8 +21,8 @@ import java.util.List;
  */
 public abstract class Type extends Node {
 
-    public Type(Range range, Path filePath) {
-        super(range, filePath);
+    public Type(Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
     }
 
     /** 返回类型的字符串表示 */

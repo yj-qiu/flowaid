@@ -58,7 +58,7 @@ public class PathVariableValidator implements Validator {
                 context.addError(
                         "Path variable '" + pathVar + "' has no corresponding @PathVariable parameter",
                         path.range(),
-                        context.getFilename(path.filePath())
+                        path.fileMeta()
                 );
             }
         }

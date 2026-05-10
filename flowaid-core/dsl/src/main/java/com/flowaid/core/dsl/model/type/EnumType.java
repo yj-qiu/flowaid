@@ -1,10 +1,10 @@
 package com.flowaid.core.dsl.model.type;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.EnumFile;
 
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 
@@ -24,29 +24,22 @@ public class EnumType extends Type {
     private Reference<EnumFile> reference;
     private final List<String> inlineValues;
 
-    public EnumType(String identifier, Range range, Path filePath) {
-        super(range, filePath);
+    public EnumType(String identifier, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.identifier = identifier;
         this.reference = null;
         this.inlineValues = List.of();
     }
 
-    public EnumType(String identifier, List<String> inlineValues, Range range, Path filePath) {
-        super(range, filePath);
+    public EnumType(String identifier, List<String> inlineValues, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.identifier = identifier;
         this.reference = null;
         this.inlineValues = List.copyOf(inlineValues);
     }
 
-    public EnumType(Reference<EnumFile> reference, Range range, Path filePath) {
-        super(range, filePath);
-        this.identifier = reference.rawText();
-        this.reference = reference;
-        this.inlineValues = List.of();
-    }
-
-    public EnumType(List<String> inlineValues, Range range, Path filePath) {
-        super(range, filePath);
+    public EnumType(List<String> inlineValues, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.identifier = null;
         this.reference = null;
         this.inlineValues = inlineValues;

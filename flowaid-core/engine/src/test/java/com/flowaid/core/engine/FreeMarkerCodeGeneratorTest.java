@@ -1,5 +1,7 @@
 package com.flowaid.core.engine;
 
+import com.flowaid.core.dsl.DslProcessor;
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.FlowaidDslProcessor;
 import com.flowaid.core.dsl.model.context.ModuleContext;
 import com.flowaid.core.engine.renderer.FreeMarkerTemplateProvider;
@@ -10,8 +12,10 @@ import org.junit.Before;
 import org.junit.Test;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.Assert.*;
@@ -24,10 +28,53 @@ public class FreeMarkerCodeGeneratorTest {
 
     @Before
     public void setUp() throws Exception {
-        moduleContext = new FlowaidDslProcessor().process(Path.of("src/test/.flowaid"));
+        Path flowaidDir = Path.of("src/test/.flowaid");
+        FileMetas fileMetas = scanFlowaidDir(flowaidDir);
+
+        DslProcessor processor = new FlowaidDslProcessor();
+        moduleContext = processor.process(fileMetas.allFiles(), fileMetas.fileContents());
 
         templateProvider = createTemplateProvider();
         config = new GenerationConfig("com.flowaid");
+    }
+
+    private record FileMetas(List<FileMeta> allFiles, Map<FileMeta, String> fileContents) {}
+
+    private FileMetas scanFlowaidDir(Path flowaidDir) throws IOException {
+        List<FileMeta> allFiles = new java.util.ArrayList<>();
+        Map<FileMeta, String> fileContents = new HashMap<>();
+
+        Path modulesDir = flowaidDir.resolve("modules");
+        if (!Files.exists(modulesDir)) {
+            return new FileMetas(allFiles, fileContents);
+        }
+
+        Files.list(modulesDir)
+                .filter(Files::isDirectory)
+                .forEach(moduleDir -> {
+                    String moduleName = moduleDir.getFileName().toString();
+                    try {
+                        Files.walk(moduleDir)
+                                .filter(Files::isRegularFile)
+                                .filter(p -> p.toString().endsWith(".fld") || p.toString().endsWith(".module"))
+                                .forEach(file -> {
+                                    try {
+                                        String content = Files.readString(file);
+                                        String fileName = file.getFileName().toString();
+                                        String relativePath = flowaidDir.relativize(file).toString().replace("\\", "/");
+                                        FileMeta meta = new FileMeta(moduleName, fileName, relativePath);
+                                        allFiles.add(meta);
+                                        fileContents.put(meta, content);
+                                    } catch (IOException e) {
+                                        throw new RuntimeException("Failed to read file: " + file, e);
+                                    }
+                                });
+                    } catch (IOException e) {
+                        throw new RuntimeException("Failed to scan module directory: " + moduleDir, e);
+                    }
+                });
+
+        return new FileMetas(allFiles, fileContents);
     }
 
     private FreeMarkerTemplateProvider createTemplateProvider() throws IOException {

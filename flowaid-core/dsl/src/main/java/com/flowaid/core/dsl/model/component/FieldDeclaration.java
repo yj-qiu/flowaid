@@ -1,10 +1,10 @@
 package com.flowaid.core.dsl.model.component;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.type.Type;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -27,8 +27,8 @@ public class FieldDeclaration extends Node {
     private final Type type;
     private final Literal defaultValue;
 
-    public FieldDeclaration(String identifier, Type type, Literal defaultValue, Range range, Path filePath) {
-        super(range, filePath);
+    public FieldDeclaration(String identifier, Type type, Literal defaultValue, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.identifier = identifier;
         this.type = type;
         this.defaultValue = defaultValue;

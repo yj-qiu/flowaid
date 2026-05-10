@@ -1,9 +1,9 @@
 package com.flowaid.core.dsl.model.type;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 
-import java.nio.file.Path;
 import java.util.List;
 
 /**
@@ -20,8 +20,8 @@ public class ListSetType extends Type {
     private final String rawType;
     private final Type elementType;
 
-    public ListSetType(String rawType, Type elementType, Range range, Path filePath) {
-        super(range, filePath);
+    public ListSetType(String rawType, Type elementType, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.rawType = rawType;
         this.elementType = elementType;
     }

@@ -1,11 +1,11 @@
 package com.flowaid.core.dsl.model.component;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.ServiceFile;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,8 +24,8 @@ public class Delegates extends Node {
     private final Reference<ServiceFile> service;
     private final Reference<MethodDeclaration> method;
 
-    public Delegates(Reference<ServiceFile> service, Reference<MethodDeclaration> method, Range range, Path filePath) {
-        super(range, filePath);
+    public Delegates(Reference<ServiceFile> service, Reference<MethodDeclaration> method, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.service = service;
         this.method = method;
     }

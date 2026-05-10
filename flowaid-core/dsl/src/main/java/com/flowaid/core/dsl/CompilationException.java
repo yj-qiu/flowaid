@@ -10,21 +10,26 @@ import java.util.List;
  * 用于在编译过程中遇到无法恢复的错误时抛出。
  * 包含行号、列号和错误描述，便于 IDE 集成和错误定位。
  */
-public class DslCompilationException extends RuntimeException {
+public class CompilationException extends RuntimeException {
 
     private final List<Diagnostic> diagnostics;
 
-    public DslCompilationException(String message) {
+    public CompilationException(String message) {
         super(message);
         this.diagnostics = List.of();
     }
 
-    public DslCompilationException(String message, List<Diagnostic> diagnostics) {
+    public CompilationException(String message, List<Diagnostic> diagnostics) {
         super(message);
         this.diagnostics = List.copyOf(diagnostics);
     }
 
-    public DslCompilationException(List<Diagnostic> diagnostics) {
+    public CompilationException(String message, Throwable cause) {
+        super(message, cause);
+        this.diagnostics = List.of();
+    }
+
+    public CompilationException(List<Diagnostic> diagnostics) {
         super("DSL compilation failed with " + diagnostics.size() + " error(s)");
         this.diagnostics = List.copyOf(diagnostics);
     }

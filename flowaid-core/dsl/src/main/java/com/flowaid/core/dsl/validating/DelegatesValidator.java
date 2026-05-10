@@ -61,7 +61,7 @@ public class DelegatesValidator implements Validator {
                     "Delegate method parameter count mismatch: endpoint has " +
                             endpointParams.size() + " parameters, but delegate method has " + methodParams.size(),
                     delegates.range(),
-                    context.getFilename(delegates.filePath())
+                    delegates.fileMeta()
             );
             return;
         }
@@ -77,7 +77,7 @@ public class DelegatesValidator implements Validator {
                                 ": endpoint parameter type is " + ep.parameterType().getTypeName() +
                                 ", but delegate method parameter type is " + mp.parameterType().getTypeName(),
                         delegates.range(),
-                        context.getFilename(delegates.filePath())
+                        delegates.fileMeta()
                 );
             }
         }
@@ -91,7 +91,7 @@ public class DelegatesValidator implements Validator {
                             ": endpoint return type is " + endpointReturnType.getTypeName() +
                             ", but delegate method return type is " + methodReturnType.getTypeName(),
                     delegates.range(),
-                    context.getFilename(delegates.filePath())
+                    delegates.fileMeta()
             );
         }
     }

@@ -1,15 +1,14 @@
 package com.flowaid.core.engine.adapter.component;
 
 import com.flowaid.core.engine.GenerationConfig;
+import com.flowaid.core.engine.TestFileMetas;
 import com.flowaid.core.engine.adapter.AdapterRegistry;
 import com.flowaid.core.engine.template.component.MethodData;
 import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.component.MethodDeclaration;
 import com.flowaid.core.dsl.model.component.Parameter;
-import com.flowaid.core.dsl.model.core.Range;
 import org.junit.Test;
 
-import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.Assert.*;
@@ -45,7 +44,7 @@ public class MethodAdapterTest {
 
     @Test
     public void testAdaptMethodWithDescription() {
-        Description description = new Description("\"Get order by ID\"", Range.of(1, 0), Path.of("test.fld"));
+        Description description = new Description("\"Get order by ID\"", TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
         MethodDeclaration method = new MethodDeclaration(
                 "getOrder",
                 List.of(TestDslFactory.parameter("id", TestDslFactory.primitiveType("String"))),
@@ -53,8 +52,8 @@ public class MethodAdapterTest {
                 description,
                 null,
                 List.of(),
-                Range.of(1, 0),
-                Path.of("test.fld")
+                TestFileMetas.TEST_RANGE,
+                TestFileMetas.TEST_META
         );
 
         MethodAdapter adapter = new MethodAdapter(registry);
@@ -127,7 +126,7 @@ public class MethodAdapterTest {
 
     @Test
     public void testAdaptMethodTrimsDescription() {
-        Description description = new Description("\"  Get order by ID  \"", Range.of(1, 0), Path.of("test.fld"));
+        Description description = new Description("\"  Get order by ID  \"", TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
         MethodDeclaration method = new MethodDeclaration(
                 "getOrder",
                 List.of(),
@@ -135,8 +134,8 @@ public class MethodAdapterTest {
                 description,
                 null,
                 List.of(),
-                Range.of(1, 0),
-                Path.of("test.fld")
+                TestFileMetas.TEST_RANGE,
+                TestFileMetas.TEST_META
         );
 
         MethodAdapter adapter = new MethodAdapter(registry);

@@ -1,12 +1,12 @@
 package com.flowaid.core.dsl.model.type;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.component.FieldDeclaration;
 import com.flowaid.core.dsl.model.definition.EntityFile;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -28,29 +28,22 @@ public class EntityType extends Type {
     private Reference<EntityFile> reference;
     private final List<FieldDeclaration> inlineFields;
 
-    public EntityType(String identifier, Range range, Path filePath) {
-        super(range, filePath);
+    public EntityType(String identifier, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.identifier = identifier;
         this.reference = null;
         this.inlineFields = List.of();
     }
 
-    public EntityType(String identifier, List<FieldDeclaration> inlineFields, Range range, Path filePath) {
-        super(range, filePath);
+    public EntityType(String identifier, List<FieldDeclaration> inlineFields, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.identifier = identifier;
         this.reference = null;
         this.inlineFields = List.copyOf(inlineFields);
     }
 
-    public EntityType(Reference<EntityFile> reference, Range range, Path filePath) {
-        super(range, filePath);
-        this.identifier = reference.rawText();
-        this.reference = reference;
-        this.inlineFields = List.of();
-}
-
-    public EntityType(List<FieldDeclaration> inlineFields, Range range, Path filePath) {
-        super(range, filePath);
+    public EntityType(List<FieldDeclaration> inlineFields, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.identifier = null;
         this.reference = null;
         this.inlineFields = List.copyOf(inlineFields);

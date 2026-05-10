@@ -1,6 +1,7 @@
 package com.flowaid.core.engine.adapter;
 
 import com.flowaid.core.engine.GenerationConfig;
+import com.flowaid.core.engine.TestFileMetas;
 import com.flowaid.core.engine.adapter.component.TestDslFactory;
 import com.flowaid.core.engine.template.ControllerData;
 import com.flowaid.core.dsl.model.component.Delegates;
@@ -10,10 +11,8 @@ import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.ControllerFile;
 import com.flowaid.core.dsl.model.definition.ServiceFile;
-import com.flowaid.core.dsl.model.core.Range;
 import org.junit.Test;
 
-import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.Assert.*;
@@ -24,10 +23,10 @@ public class ControllerAdapterTest {
 
     private ControllerFile createController(String name, String basePath, List<EndpointDeclaration> endpoints) {
         com.flowaid.core.dsl.model.component.Path path = new com.flowaid.core.dsl.model.component.Path(
-                List.of(new PathSegment("api", false, Range.of(1, 0), Path.of("test.fld"))),
-                Range.of(1, 0), Path.of("test.fld")
+                List.of(new PathSegment("api", false, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META)),
+                TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META
         );
-        return new ControllerFile(name, null, path, endpoints, Range.of(1, 0), Path.of("test.fld"));
+        return new ControllerFile(name, null, path, endpoints, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
     }
 
     private EndpointDeclaration createEndpoint(String httpMethod, String pathStr, com.flowaid.core.dsl.model.type.Type returnType) {
@@ -35,13 +34,13 @@ public class ControllerAdapterTest {
         for (String segment : pathStr.split("/")) {
             if (!segment.isEmpty()) {
                 boolean isVar = segment.startsWith(":");
-                segments.add(new PathSegment(isVar ? segment.substring(1) : segment, isVar, Range.of(1, 0), Path.of("test.fld")));
+                segments.add(new PathSegment(isVar ? segment.substring(1) : segment, isVar, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META));
             }
         }
         com.flowaid.core.dsl.model.component.Path path = new com.flowaid.core.dsl.model.component.Path(
-                segments, Range.of(1, 0), Path.of("test.fld")
+                segments, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META
         );
-        return new EndpointDeclaration(httpMethod, path, List.of(), returnType, null, null, Range.of(1, 0), Path.of("test.fld"));
+        return new EndpointDeclaration(httpMethod, path, List.of(), returnType, null, null, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
     }
 
     @Test
@@ -71,14 +70,14 @@ public class ControllerAdapterTest {
 
     @Test
     public void testAdaptControllerWithDescription() {
-        Description description = new Description("\"Order controller\"", Range.of(1, 0), Path.of("test.fld"));
+        Description description = new Description("\"Order controller\"", TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
         ControllerFile controller = new ControllerFile(
                 "OrderController",
                 description,
-                new com.flowaid.core.dsl.model.component.Path(List.of(new PathSegment("api", false, Range.of(1, 0), Path.of("test.fld"))), Range.of(1, 0), Path.of("test.fld")),
+                new com.flowaid.core.dsl.model.component.Path(List.of(new PathSegment("api", false, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META)), TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META),
                 List.of(),
-                Range.of(1, 0),
-                Path.of("test.fld")
+                TestFileMetas.TEST_RANGE,
+                TestFileMetas.TEST_META
         );
 
         ControllerAdapter adapter = new ControllerAdapter(registry);
@@ -89,16 +88,16 @@ public class ControllerAdapterTest {
 
     @Test
     public void testAdaptControllerWithDelegates() {
-        Reference<ServiceFile> serviceRef = Reference.single("OrderService", Path.of("test.fld"), Range.of(1, 0), ServiceFile.class);
+        Reference<ServiceFile> serviceRef = Reference.single("OrderService", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, ServiceFile.class);
         Reference<com.flowaid.core.dsl.model.component.MethodDeclaration> methodRef =
-                Reference.single("getOrder", Path.of("test.fld"), Range.of(1, 0), com.flowaid.core.dsl.model.component.MethodDeclaration.class);
-        Delegates delegates = new Delegates(serviceRef, methodRef, Range.of(1, 0), Path.of("test.fld"));
+                Reference.single("getOrder", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, com.flowaid.core.dsl.model.component.MethodDeclaration.class);
+        Delegates delegates = new Delegates(serviceRef, methodRef, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
 
-        List<PathSegment> segments = List.of(new PathSegment("orders", false, Range.of(1, 0), Path.of("test.fld")));
-        com.flowaid.core.dsl.model.component.Path path = new com.flowaid.core.dsl.model.component.Path(segments, Range.of(1, 0), Path.of("test.fld"));
+        List<PathSegment> segments = List.of(new PathSegment("orders", false, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META));
+        com.flowaid.core.dsl.model.component.Path path = new com.flowaid.core.dsl.model.component.Path(segments, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
         EndpointDeclaration endpoint = new EndpointDeclaration(
                 "GET", path, List.of(), TestDslFactory.entityType("Order"),
-                null, delegates, Range.of(1, 0), Path.of("test.fld")
+                null, delegates, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META
         );
 
         ControllerFile controller = createController("OrderController", "/api", List.of(endpoint));

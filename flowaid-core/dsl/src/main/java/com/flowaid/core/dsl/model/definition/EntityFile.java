@@ -1,11 +1,11 @@
 package com.flowaid.core.dsl.model.definition;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.component.FieldDeclaration;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -26,12 +26,11 @@ import java.util.Optional;
  */
 public class EntityFile extends FlowaidFile {
 
-
     private final Reference<EntityFile> extends_;
     private final List<FieldDeclaration> entityBody;
 
-    public EntityFile(String identifier, Reference<EntityFile> extends_, List<FieldDeclaration> entityBody, Range range, Path filePath) {
-        super(identifier, range, filePath);
+    public EntityFile(String identifier, Reference<EntityFile> extends_, List<FieldDeclaration> entityBody, Range range, FileMeta fileMeta) {
+        super(identifier, range, fileMeta);
         this.extends_ = extends_;
         this.entityBody = List.copyOf(entityBody);
     }

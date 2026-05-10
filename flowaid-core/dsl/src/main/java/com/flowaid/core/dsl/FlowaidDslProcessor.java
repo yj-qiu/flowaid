@@ -5,7 +5,6 @@ import com.flowaid.core.dsl.antlr4.FlowaidDSLParser;
 import com.flowaid.core.dsl.model.context.ModuleContext;
 import com.flowaid.core.dsl.model.core.Diagnostic;
 import com.flowaid.core.dsl.model.core.Node;
-import com.flowaid.core.dsl.model.definition.ModuleFile;
 import com.flowaid.core.dsl.discovering.DiscoveringPass;
 import com.flowaid.core.dsl.indexing.IndexingPass;
 import com.flowaid.core.dsl.linking.LinkingPass;
@@ -15,9 +14,6 @@ import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.tree.ParseTree;
 
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.*;
 
 /**
@@ -25,202 +21,140 @@ import java.util.*;
  *
  * <h2>处理流程</h2>
  * <pre>
- *     .flowaid/modules/{moduleName}/*
+ *     输入: List&lt;FileMeta&gt; allFiles, Map&lt;FileMeta, String&gt; fileContents
  *            │
  *            ▼
  *     ┌─────────────────────────┐
- *     │ 1. 扫描文件夹             │  根据父目录确定 moduleName，收集所有 DSL 文件
+ *     │ 1. DiscoveringPass      │  ANTLR4 解析 → AST → Node 树
  *     └────────────┬────────────┘
  *                  │
  *                  ▼
  *     ┌─────────────────────────┐
- *     │ 2. DiscoveringPass      │  ANTLR4 解析 → AST → Node 树
+ *     │ 2. IndexingPass         │  将文件注册到 ModuleContext
  *     └────────────┬────────────┘
  *                  │
  *                  ▼
  *     ┌─────────────────────────┐
- *     │ 3. IndexingPass         │  已知 moduleName，注册到 ModuleContext
+ *     │ 3. LinkingPass          │  解析 Reference，建立节点间连接
  *     └────────────┬────────────┘
  *                  │
  *                  ▼
  *     ┌─────────────────────────┐
- *     │ 4. LinkingPass          │  解析 Reference，建立节点间连接
- *     └────────────┬────────────┘
- *                  │
- *                  ▼
- *     ┌─────────────────────────┐
- *     │ 5. ValidatingPass       │  语义校验
+ *     │ 4. ValidatingPass       │  语义校验
  *     └────────────┬────────────┘
  *                  │
  *                  ▼
  *              ModuleContext
  * </pre>
- *
- * <h2>文件与模块名的映射规则</h2>
- * <pre>
- *     .flowaid/modules/order/services/OrderService.fld
- *                                ↑
- *     父目录名 = moduleName = "order"
- *
- *     索引 key = moduleName + "." + 文件名（不含扩展名）
- *              = "order" + "." + "OrderService"
- *              = "order.OrderService"
- * </pre>
- *
- * <h2>使用示例</h2>
- * <pre>
- *     // 从 .flowaid 目录自动扫描所有模块
- *     DslProcessor processor = new FlowaidDslProcessor();
- *     ModuleContext context = processor.process(Path.of(".flowaid"));
- * </pre>
  */
 public class FlowaidDslProcessor implements DslProcessor {
 
-    private static final String MODULES_DIR = "modules";
-
     /**
-     * 文件元信息：文件的归属模块
-     */
-    private record FileMeta(Path filePath, String moduleName) {
-    }
-
-    /**
-     * 从 .flowaid 工作目录解析所有模块。
+     * 处理入口
+     *
+     * <h2>4-Pass Pipeline</h2>
+     * <ol>
+     *   <li>DiscoveringPass - 遍历 AST，创建 Node 树</li>
+     *   <li>IndexingPass - 将定义注册到 ModuleContext 符号表</li>
+     *   <li>LinkingPass - 解析 Reference，建立节点间连接</li>
+     *   <li>ValidatingPass - 语义校验</li>
+     * </ol>
+     *
+     * @param allFiles 所有 DSL 文件的元信息
+     * @param fileContents 文件元信息到文件内容的映射
+     * @return 包含所有已解析模块的 ModuleContext
+     * @throws CompilationException 如果编译过程中出现无法恢复的错误
      */
     @Override
-    public ModuleContext process(Path flowaidDir) throws DslCompilationException {
-        Path modulesDir = flowaidDir.resolve(MODULES_DIR);
-
-        if (!Files.exists(modulesDir)) {
-            throw new DslCompilationException("Modules directory not found: " + modulesDir);
+    public ModuleContext process(List<FileMeta> allFiles, Map<FileMeta, String> fileContents) throws CompilationException {
+        if (allFiles == null || allFiles.isEmpty()) {
+            throw new CompilationException("No DSL files provided");
         }
 
-        // 步骤1: 文件结构扫描，分别建立 module 文件和其他文件的映射
-        FileMetas fileMetas = scanFiles(modulesDir);
-
-        if (fileMetas.moduleFiles().isEmpty() && fileMetas.otherFiles().isEmpty()) {
-            throw new DslCompilationException("No DSL files found in: " + modulesDir);
+        if (fileContents == null || fileContents.isEmpty()) {
+            throw new CompilationException("No file contents provided");
         }
 
-        return processFiles(fileMetas.moduleFiles(), fileMetas.otherFiles());
-    }
-
-    /**
-     * 扫描 modules 目录，建立文件与模块名的映射关系。
-     *
-     * <ul>
-     *   <li>.flowaid/modules/{moduleName}/* 下的文件</li>
-     *   <li>父目录名即为 moduleName</li>
-     *   <li>索引 key = "moduleName.FileName"</li>
-     * </ul>
-     */
-    private record FileMetas(List<FileMeta> moduleFiles, List<FileMeta> otherFiles) {
-    }
-
-    private FileMetas scanFiles(Path modulesDir) throws DslCompilationException {
-        List<FileMeta> moduleFiles = new ArrayList<>();
-        List<FileMeta> otherFiles = new ArrayList<>();
-
-        try {
-            Files.list(modulesDir)
-                    .filter(Files::isDirectory)
-                    .forEach(moduleDir -> {
-                        String moduleName = moduleDir.getFileName().toString();
-                        try {
-                            Files.walk(moduleDir)
-                                    .filter(Files::isRegularFile)
-                                    .filter(p -> p.toString().endsWith(".fld") || p.toString().endsWith(".module"))
-                                    .forEach(file -> {
-                                        FileMeta meta = new FileMeta(file, moduleName);
-                                        if (file.toString().endsWith(".module")) {
-                                            moduleFiles.add(meta);
-                                        } else {
-                                            otherFiles.add(meta);
-                                        }
-                                    });
-                        } catch (IOException e) {
-                            throw new DslCompilationException("Failed to scan module directory: " + moduleDir);
-                        }
-                    });
-        } catch (IOException e) {
-            throw new DslCompilationException("Failed to scan modules directory: " + modulesDir);
-        }
-
-        return new FileMetas(moduleFiles, otherFiles);
-    }
-
-    /**
-     * 处理收集到的所有 DSL 文件。
-     */
-    private ModuleContext processFiles(List<FileMeta> moduleFiles, List<FileMeta> otherFiles) throws DslCompilationException {
-        // 步骤1: 建立空的上下文环境
+        // ========================================
+        // 初始化上下文
+        // ========================================
         ModuleContext context = new ModuleContext();
+        context.setAllFiles(allFiles);
 
-        // 步骤2: DiscoveringPass - 解析每个文件为 Node 树
-        Map<Path, Node> pathToNode = new HashMap<>();
-        for (FileMeta meta : moduleFiles) {
-            Node node = parseFile(meta.filePath);
-            if (node != null) {
-                pathToNode.put(meta.filePath, node);
-            }
-        }
-        for (FileMeta meta : otherFiles) {
-            Node node = parseFile(meta.filePath);
-            if (node != null) {
-                pathToNode.put(meta.filePath, node);
-            }
-        }
+        // ========================================
+        // Pass 1: DiscoveringPass
+        // 遍历 AST，创建 Node 树
+        // ========================================
+        Map<FileMeta, Node> fileToNode = parseFiles(allFiles, fileContents);
 
-        // 步骤3: IndexingPass - 先处理 .module 文件建立模块作用域，再处理其他文件
+        // ========================================
+        // Pass 2: IndexingPass
+        // 将定义注册到 ModuleContext 符号表
+        // ========================================
         IndexingPass indexingPass = IndexingPass.create(context);
-        for (FileMeta meta : moduleFiles) {
-            Node node = pathToNode.get(meta.filePath);
+        for (FileMeta meta : allFiles) {
+            Node node = fileToNode.get(meta);
             if (node != null) {
-                indexingPass.index(node, meta.moduleName);
-            }
-        }
-        for (FileMeta meta : otherFiles) {
-            Node node = pathToNode.get(meta.filePath);
-            if (node != null) {
-                indexingPass.index(node, meta.moduleName);
+                indexingPass.index(node, meta.moduleName());
             }
         }
 
-        // 步骤4: LinkingPass - 引用链接
+        // ========================================
+        // Pass 3: LinkingPass
+        // 解析 Reference，建立节点间连接
+        // ========================================
         LinkingPass linkingPass = LinkingPass.create(context);
-        for (ModuleFile module : context.allModules().values()) {
-            linkingPass.link(module);
-            for (Node node : pathToNode.values()) {
-                if (node instanceof ModuleFile) {
-                    continue;
-                }
-                context.getGlobalSymbols().getChildScope(module.identifier()).ifPresent(moduleScope -> {
-                    linkingPass.link(node, moduleScope);
-                });
-            }
+        for (Node node : fileToNode.values()) {
+            linkingPass.link(node);
         }
 
-        // 步骤5: ValidatingPass - 语义校验
-        ValidatingPass validationPass = ValidatingPass.create(context);
-        validationPass.validate();
-        List<Diagnostic> validationErrors = validationPass.getDiagnostics();
+        // ========================================
+        // Pass 4: ValidatingPass
+        // 语义校验
+        // ========================================
+        ValidatingPass validatingPass = ValidatingPass.create(context);
+        validatingPass.validate();
+        List<Diagnostic> validationDiagnostics = validatingPass.getDiagnostics();
 
-        // 步骤6: 收集所有错误
-        List<Diagnostic> allErrors = collectAllErrors(pathToNode.values());
-        allErrors.addAll(validationErrors);
-        if (!allErrors.isEmpty()) {
-            throw new DslCompilationException("DSL compilation failed", allErrors);
+        // ========================================
+        // 错误收集与汇总
+        // 所有诊断信息（WARNING 和 ERROR）都存入 ModuleContext
+        // 仅 ERROR 级别会导致编译失败
+        // ========================================
+        List<Diagnostic> allDiagnostics = collectAllDiagnostics(fileToNode.values());
+        allDiagnostics.addAll(validationDiagnostics);
+        context.addDiagnostics(allDiagnostics);
+
+        List<Diagnostic> errors = allDiagnostics.stream()
+                .filter(Diagnostic::isError)
+                .toList();
+        if (!errors.isEmpty()) {
+            throw new CompilationException("DSL compilation failed", errors);
         }
 
         return context;
     }
 
-    /**
-     * 解析单个 DSL 文件为 Node 树。
-     */
-    private Node parseFile(Path filePath) {
+    private Map<FileMeta, Node> parseFiles(List<FileMeta> allFiles, Map<FileMeta, String> fileContents) {
+        Map<FileMeta, Node> result = new HashMap<>();
+
+        for (FileMeta meta : allFiles) {
+            String content = fileContents.get(meta);
+            if (content == null) {
+                continue;
+            }
+            Node node = parseContent(meta, content);
+            if (node != null) {
+                result.put(meta, node);
+            }
+        }
+
+        return result;
+    }
+
+    private Node parseContent(FileMeta meta, String content) {
         try {
-            CharStream charStream = CharStreams.fromFileName(filePath.toString());
+            CharStream charStream = CharStreams.fromString(content, meta.relativePath());
 
             FlowaidDSLLexer lexer = new FlowaidDSLLexer(charStream);
             CommonTokenStream tokens = new CommonTokenStream(lexer);
@@ -228,10 +162,10 @@ public class FlowaidDslProcessor implements DslProcessor {
             ParseTree tree = parser.flowaidFile();
 
             if (parser.getNumberOfSyntaxErrors() > 0) {
-                throw new DslCompilationException("Syntax errors in: " + filePath);
+                throw new CompilationException("Syntax errors in: " + meta.relativePath());
             }
 
-            DiscoveringPass discovery = new DiscoveringPass(filePath);
+            DiscoveringPass discovery = new DiscoveringPass(meta);
             Node root = discovery.visit(tree);
 
             for (Diagnostic error : discovery.getErrors()) {
@@ -239,33 +173,32 @@ public class FlowaidDslProcessor implements DslProcessor {
             }
 
             return root;
-
-        } catch (IOException e) {
-            throw new DslCompilationException("Failed to read file: " + filePath);
+        } catch (RuntimeException e) {
+            throw new CompilationException("Failed to parse file: " + meta.relativePath(), e);
         }
     }
 
     /**
-     * 收集所有节点树中的错误诊断信息。
+     * 收集所有节点树中的诊断信息（WARNING 和 ERROR）。
      */
-    private List<Diagnostic> collectAllErrors(Collection<Node> roots) {
-        List<Diagnostic> errors = new ArrayList<>();
+    private List<Diagnostic> collectAllDiagnostics(Collection<Node> roots) {
+        List<Diagnostic> diagnostics = new ArrayList<>();
         for (Node root : roots) {
-            collectErrorsRecursive(root, errors);
+            collectDiagnosticsRecursive(root, diagnostics);
         }
-        return errors;
+        return diagnostics;
     }
 
     /**
-     * 递归收集节点及其子树的错误。
+     * 递归收集节点及其子树的所有诊断信息。
      */
-    private void collectErrorsRecursive(Node node, List<Diagnostic> errors) {
+    private void collectDiagnosticsRecursive(Node node, List<Diagnostic> diagnostics) {
         if (node == null) return;
 
-        errors.addAll(node.getAllErrors());
+        diagnostics.addAll(node.diagnostics());
 
         for (Node child : node.children()) {
-            collectErrorsRecursive(child, errors);
+            collectDiagnosticsRecursive(child, diagnostics);
         }
     }
 }

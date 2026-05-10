@@ -1,18 +1,20 @@
 package com.flowaid.core.dsl.model.core;
 
+import com.flowaid.core.dsl.FileMeta;
+
 public record Diagnostic(
     DiagnosticKind kind,
     String message,
     Range range,
-    String filename
+    FileMeta fileMeta
 ) {
 
-    public static Diagnostic error(String message, Range range, String filename) {
-        return new Diagnostic(DiagnosticKind.ERROR, message, range, filename);
+    public static Diagnostic error(String message, Range range, FileMeta fileMeta) {
+        return new Diagnostic(DiagnosticKind.ERROR, message, range, fileMeta);
     }
 
-    public static Diagnostic warning(String message, Range range, String filename) {
-        return new Diagnostic(DiagnosticKind.WARNING, message, range, filename);
+    public static Diagnostic warning(String message, Range range, FileMeta fileMeta) {
+        return new Diagnostic(DiagnosticKind.WARNING, message, range, fileMeta);
     }
 
     public boolean isError() {

@@ -1,6 +1,7 @@
 package com.flowaid.core.engine.adapter;
 
 import com.flowaid.core.engine.GenerationConfig;
+import com.flowaid.core.engine.TestFileMetas;
 import com.flowaid.core.engine.adapter.component.TestDslFactory;
 import com.flowaid.core.engine.template.ComponentData;
 import com.flowaid.core.dsl.model.component.CallReference;
@@ -10,10 +11,8 @@ import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.ComponentFile;
 import com.flowaid.core.dsl.model.definition.FlowaidFile;
 import com.flowaid.core.dsl.model.definition.ModuleFile;
-import com.flowaid.core.dsl.model.core.Range;
 import org.junit.Test;
 
-import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.Assert.*;
@@ -23,7 +22,7 @@ public class ComponentAdapterTest {
     private final AdapterRegistry registry = new AdapterRegistry(new GenerationConfig("com.example"));
 
     private ComponentFile createComponent(String name, List<MethodDeclaration> methods) {
-        return new ComponentFile(name, null, null, methods, Range.of(1, 0), Path.of("test.fld"));
+        return new ComponentFile(name, null, null, methods, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
     }
 
     @Test
@@ -44,8 +43,8 @@ public class ComponentAdapterTest {
 
     @Test
     public void testAdaptComponentWithDescription() {
-        Description description = new Description("\"Logging utility\"", Range.of(1, 0), Path.of("test.fld"));
-        ComponentFile component = new ComponentFile("LoggingComponent", null, description, List.of(), Range.of(1, 0), Path.of("test.fld"));
+        Description description = new Description("\"Logging utility\"", TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
+        ComponentFile component = new ComponentFile("LoggingComponent", null, description, List.of(), TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
 
         ComponentAdapter adapter = new ComponentAdapter(registry);
         ComponentData result = adapter.adapt("order", component);
@@ -55,11 +54,11 @@ public class ComponentAdapterTest {
 
     @Test
     public void testAdaptComponentWithMethodDependencies() {
-        Reference<ModuleFile> moduleRef = Reference.single("order", Path.of("test.fld"), Range.of(1, 0), ModuleFile.class);
-        Reference<FlowaidFile> fileRef = Reference.single("OrderService", Path.of("test.fld"), Range.of(1, 0), FlowaidFile.class);
+        Reference<ModuleFile> moduleRef = Reference.single("order", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, ModuleFile.class);
+        Reference<FlowaidFile> fileRef = Reference.single("OrderService", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, FlowaidFile.class);
         Reference<com.flowaid.core.dsl.model.component.MethodDeclaration> methodRef =
-                Reference.single("create", Path.of("test.fld"), Range.of(1, 0), com.flowaid.core.dsl.model.component.MethodDeclaration.class);
-        CallReference callRef = new CallReference(moduleRef, fileRef, methodRef, Range.of(1, 0), Path.of("test.fld"));
+                Reference.single("create", TestFileMetas.TEST_META, TestFileMetas.TEST_RANGE, com.flowaid.core.dsl.model.component.MethodDeclaration.class);
+        CallReference callRef = new CallReference(moduleRef, fileRef, methodRef, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
 
         MethodDeclaration method = TestDslFactory.method("process",
                 List.of(TestDslFactory.parameter("request", TestDslFactory.entityType("CreateOrderRequest"))),
@@ -71,8 +70,8 @@ public class ComponentAdapterTest {
                 method.description().orElse(null),
                 method.business().orElse(null),
                 List.of(callRef),
-                Range.of(1, 0),
-                Path.of("test.fld")
+                TestFileMetas.TEST_RANGE,
+                TestFileMetas.TEST_META
         );
 
         ComponentFile component = createComponent("OrderProcessor", List.of(methodWithCall));

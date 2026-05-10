@@ -1,12 +1,12 @@
 package com.flowaid.core.dsl.model.definition;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.component.MethodDeclaration;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -31,8 +31,8 @@ public class ComponentFile extends FlowaidFile {
     private final List<MethodDeclaration> methods;
 
     public ComponentFile(String identifier, Reference<ComponentFile> extends_, Description description,
-                       List<MethodDeclaration> methods, Range range, Path filePath) {
-        super(identifier, range, filePath);
+                       List<MethodDeclaration> methods, Range range, FileMeta fileMeta) {
+        super(identifier, range, fileMeta);
         this.extends_ = extends_;
         this.description = description;
         this.methods = List.copyOf(methods);

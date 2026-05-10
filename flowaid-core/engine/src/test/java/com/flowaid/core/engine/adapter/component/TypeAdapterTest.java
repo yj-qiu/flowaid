@@ -1,6 +1,7 @@
 package com.flowaid.core.engine.adapter.component;
 
 import com.flowaid.core.engine.GenerationConfig;
+import com.flowaid.core.engine.TestFileMetas;
 import com.flowaid.core.engine.adapter.AdapterRegistry;
 import com.flowaid.core.engine.template.component.TypeData;
 import com.flowaid.core.dsl.model.type.*;
@@ -36,7 +37,7 @@ public class TypeAdapterTest {
 
     @Test
     public void testAdaptWildcardType() {
-        WildcardType type = new WildcardType(null, null, com.flowaid.core.dsl.model.core.Range.of(1, 0), java.nio.file.Path.of("test.fld"));
+        WildcardType type = new WildcardType(null, null, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
 
         TypeAdapter adapter = new TypeAdapter(registry);
         TypeData result = adapter.adapt("order", type);
@@ -48,7 +49,7 @@ public class TypeAdapterTest {
     @Test
     public void testAdaptWildcardTypeWithExtends() {
         Type boundType = TestDslFactory.primitiveType("Number");
-        WildcardType type = new WildcardType("extends", boundType, com.flowaid.core.dsl.model.core.Range.of(1, 0), java.nio.file.Path.of("test.fld"));
+        WildcardType type = new WildcardType("extends", boundType, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
 
         TypeAdapter adapter = new TypeAdapter(registry);
         TypeData result = adapter.adapt("order", type);

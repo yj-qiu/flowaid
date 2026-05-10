@@ -1,9 +1,8 @@
 package com.flowaid.core.dsl.model.definition;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
-
-import java.nio.file.Path;
 
 /**
  * DSL 文件的抽象基类。
@@ -23,8 +22,8 @@ public abstract class FlowaidFile extends Node {
 
     private final String identifier;
 
-    protected FlowaidFile(String identifier, Range range, Path filePath) {
-        super(range, filePath);
+    protected FlowaidFile(String identifier, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.identifier = identifier;
     }
 

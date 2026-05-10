@@ -1,14 +1,13 @@
 package com.flowaid.core.engine.adapter;
 
 import com.flowaid.core.engine.GenerationConfig;
+import com.flowaid.core.engine.TestFileMetas;
 import com.flowaid.core.engine.adapter.component.TestDslFactory;
 import com.flowaid.core.engine.template.RequestData;
 import com.flowaid.core.dsl.model.component.FieldDeclaration;
 import com.flowaid.core.dsl.model.definition.EntityFile;
-import com.flowaid.core.dsl.model.core.Range;
 import org.junit.Test;
 
-import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.Assert.*;
@@ -18,7 +17,7 @@ public class RequestAdapterTest {
     private final AdapterRegistry registry = new AdapterRegistry(new GenerationConfig("com.example"));
 
     private EntityFile createEntity(String name, List<FieldDeclaration> fields) {
-        return new EntityFile(name, null, fields, Range.of(1, 0), Path.of("test.fld"));
+        return new EntityFile(name, null, fields, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
     }
 
     @Test

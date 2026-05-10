@@ -1,9 +1,9 @@
 package com.flowaid.core.dsl.model.component;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 
-import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
 
@@ -21,8 +21,8 @@ public class Business extends Node {
 
     private final String value;
 
-    public Business(String value, Range range, Path filePath) {
-        super(range, filePath);
+    public Business(String value, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.value = value;
     }
 

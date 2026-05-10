@@ -1,5 +1,6 @@
 package com.flowaid.core.dsl.model.definition;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.component.EndpointDeclaration;
 import com.flowaid.core.dsl.model.component.Path;
@@ -32,8 +33,8 @@ public class ControllerFile extends FlowaidFile {
     private final List<EndpointDeclaration> endpoints;
 
     public ControllerFile(String identifier, Description description, Path basePath,
-                        List<EndpointDeclaration> endpoints, Range range, java.nio.file.Path filePath) {
-        super(identifier, range, filePath);
+                        List<EndpointDeclaration> endpoints, Range range, FileMeta fileMeta) {
+        super(identifier, range, fileMeta);
         this.description = description;
         this.basePath = basePath;
         this.endpoints = List.copyOf(endpoints);

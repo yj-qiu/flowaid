@@ -2,49 +2,27 @@ package com.flowaid.core.dsl;
 
 import com.flowaid.core.dsl.model.context.ModuleContext;
 
-import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
 
-/**
- * DSL 核心处理接口，解耦解析逻辑与渲染引擎。
- *
- * <h2>职责</h2>
- * <ol>
- *   <li>隐藏复杂的 3-Pass 内部细节</li>
- *   <li>暴露"输入 DSL，输出语义化模型"的契约</li>
- *   <li>engine 模块只需关心 ModuleContext 提供的查询接口</li>
- * </ol>
- *
- * <h2>设计原则</h2>
- * <ul>
- *   <li>单一职责：只负责解析和链接，不负责代码生成</li>
- *   <li>异常透明：编译错误通过 DslCompilationException 传递</li>
- * </ul>
- */
 public interface DslProcessor {
 
     /**
-     * 从 .flowaid 工作目录解析所有模块。
+     * 从提供的文件元信息和文件内容解析所有模块。
      *
-     * 自动扫描 .flowaid/modules/ 下的所有子文件夹，
-     * 每个子文件夹中包含的 .module 文件作为独立模块入口进行解析。
+     * <h2>输入说明</h2>
+     * <ul>
+     *   <li>allFiles: 所有待处理的 DSL 文件元信息列表</li>
+     *   <li>fileContents: 文件元信息到文件内容的映射</li>
+     * </ul>
      *
-     * <pre>
-     *     .flowaid/
-     *     ├── config.yaml
-     *     └── modules/
-     *         ├── order/
-     *         │   ├── order.module    ← 模块入口
-     *         │   ├── services/
-     *         │   │   └── *.fld
-     *         │   └── entities/
-     *         │       └── *.fld
-     *         └── another_module/
-     *             └── ...
-     * </pre>
+     * <h2>返回</h2>
+     * 包含所有已解析模块的 ModuleContext
      *
-     * @param flowaidDir .flowaid 工作目录的路径
+     * @param allFiles 所有 DSL 文件的元信息
+     * @param fileContents 文件元信息到文件内容的映射
      * @return 包含所有已解析模块的 ModuleContext
-     * @throws DslCompilationException 如果编译过程中出现无法恢复的错误
+     * @throws CompilationException 如果编译过程中出现无法恢复的错误
      */
-    ModuleContext process(Path flowaidDir) throws DslCompilationException;
+    ModuleContext process(List<FileMeta> allFiles, Map<FileMeta, String> fileContents) throws CompilationException;
 }

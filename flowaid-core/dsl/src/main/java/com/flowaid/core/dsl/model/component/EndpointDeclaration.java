@@ -1,5 +1,6 @@
 package com.flowaid.core.dsl.model.component;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.type.Type;
@@ -29,8 +30,8 @@ public class EndpointDeclaration extends Node {
 
     public EndpointDeclaration(String httpMethod, Path path, List<Parameter> parameterList,
                               Type returnType, Description description, Delegates delegates,
-                              Range range, java.nio.file.Path filePath) {
-        super(range, filePath);
+                              Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.httpMethod = httpMethod;
         this.path = path;
         this.parameterList = List.copyOf(parameterList);

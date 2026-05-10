@@ -1,11 +1,11 @@
 package com.flowaid.core.dsl.model.definition;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -24,8 +24,8 @@ public class ModuleFile extends FlowaidFile {
                      List<Reference<FlowaidFile>> entities,
                      List<Reference<UtilFile>> utils,
                      List<Reference<ComponentFile>> components,
-                     Range range, Path filePath) {
-        super(identifier, range, filePath);
+                     Range range, FileMeta fileMeta) {
+        super(identifier, range, fileMeta);
         this.description = description;
         this.services = List.copyOf(services);
         this.controllers = List.copyOf(controllers);

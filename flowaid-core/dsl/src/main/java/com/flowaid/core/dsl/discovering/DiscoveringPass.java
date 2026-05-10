@@ -1,5 +1,6 @@
 package com.flowaid.core.dsl.discovering;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.antlr4.FlowaidDSLParser;
 import com.flowaid.core.dsl.model.component.*;
 import com.flowaid.core.dsl.model.core.Range;
@@ -65,7 +66,7 @@ import java.util.List;
  */
 public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
 
-    public DiscoveringPass(java.nio.file.Path sourceFile) {
+    public DiscoveringPass(FileMeta sourceFile) {
         super(sourceFile);
     }
 
@@ -741,13 +742,15 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
             return parseEnumType(ctx.enumType());
         if (ctx.genericType() != null)
             return parseGenericType(ctx.genericType());
+        if (ctx.definedType() != null)
+            return parseDefinedType(ctx.definedType());
         throw new IllegalStateException("Unknown type at " + ctx.getStart().getLine());
     }
 
     /**
      * 解析参数类型。
      * <p>
-     * G4 语法：parameterType : primitiveType | entityType | enumType | listSetGeneric | mapGeneric
+     * G4 语法：parameterType : primitiveType | entityType | enumType | definedType | listSetGeneric | mapGeneric
      */
     private Type parseParameterType(FlowaidDSLParser.ParameterTypeContext ctx) {
         if (ctx.primitiveType() != null)
@@ -756,6 +759,8 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
             return parseEntityType(ctx.entityType());
         if (ctx.enumType() != null)
             return parseEnumType(ctx.enumType());
+        if (ctx.definedType() != null)
+            return parseDefinedType(ctx.definedType());
         if (ctx.listSetGeneric() != null)
             return parseListSetType(ctx.listSetGeneric());
         if (ctx.mapGeneric() != null)
@@ -766,7 +771,7 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
     /**
      * 解析返回类型。
      * <p>
-     * G4 语法：returnType : primitiveType | entityType | enumType | listSetGeneric | mapGeneric | VOID
+     * G4 语法：returnType : primitiveType | entityType | enumType | definedType | listSetGeneric | mapGeneric | VOID
      */
     private Type parseReturnType(FlowaidDSLParser.ReturnTypeContext ctx) {
         if (ctx.VOID() != null)
@@ -777,6 +782,8 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
             return parseEntityType(ctx.entityType());
         if (ctx.enumType() != null)
             return parseEnumType(ctx.enumType());
+        if (ctx.definedType() != null)
+            return parseDefinedType(ctx.definedType());
         if (ctx.listSetGeneric() != null)
             return parseListSetType(ctx.listSetGeneric());
         if (ctx.mapGeneric() != null)
@@ -798,6 +805,8 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
             return parseEnumType(ctx.enumType());
         if (ctx.genericType() != null)
             return parseGenericType(ctx.genericType());
+        if (ctx.definedType() != null)
+            return parseDefinedType(ctx.definedType());
         throw new IllegalStateException("Unknown field type at " + ctx.getStart().getLine());
     }
 
@@ -814,13 +823,12 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
     /**
      * 解析实体类型。
      * <p>
-     * G4 语法：entityType : Identifier entityBody | entityBody | Identifier
+     * G4 语法：entityType : Identifier entityBody | entityBody
      * <p>
-     * 三种形式：
+     * 两种形式：
      * <ol>
      *   <li>具名内联：UserEntity { name: String }</li>
      *   <li>匿名内联：{ name: String, age: Integer }</li>
-     *   <li>类型引用：User（待 LinkingPass 解析）</li>
      * </ol>
      */
     private Type parseEntityType(FlowaidDSLParser.EntityTypeContext ctx) {
@@ -845,10 +853,6 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
         else if (!fieldDeclarationList.isEmpty()) {
             return new EntityType(fieldDeclarationList, createRange(ctx), sourceFile);
         }
-        // 类型引用：User（后续 LinkingPass 解析）
-        else if (identifier != null) {
-            return new EntityType(createSingleReference(identifier, ctx, EntityFile.class), createRange(ctx), sourceFile);
-        }
 
         throw new IllegalStateException("Invalid entity type at " + ctx.getStart().getLine());
     }
@@ -856,13 +860,12 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
     /**
      * 解析枚举类型。
      * <p>
-     * G4 语法：enumType : Identifier enumBody | enumBody | Identifier
+     * G4 语法：enumType : Identifier enumBody | enumBody
      * <p>
-     * 三种形式：
+     * 两种形式：
      * <ol>
      *   <li>具名内联：Status [ ACTIVE, INACTIVE ]</li>
      *   <li>匿名内联：[ ACTIVE, INACTIVE ]</li>
-     *   <li>类型引用：OrderStatus（后续 LinkingPass 解析）</li>
      * </ol>
      */
     private Type parseEnumType(FlowaidDSLParser.EnumTypeContext ctx) {
@@ -889,12 +892,20 @@ public class DiscoveringPass extends BaseDiscoveringPass<FlowaidFile> {
         else if (!enumValueList.isEmpty()) {
             return new EnumType(enumValueList, createRange(ctx), sourceFile);
         }
-        // 类型引用：OrderStatus（后续 LinkingPass 解析）
-        else if (identifier != null) {
-            return new EnumType(createSingleReference(identifier, ctx, EnumFile.class), createRange(ctx), sourceFile);
-        }
 
         throw new IllegalStateException("Invalid enum type at " + ctx.getStart().getLine());
+    }
+
+    /**
+     * 解析定义的类型引用。
+     * <p>
+     * G4 语法：definedType : Identifier
+     * <p>
+     * 用于引用已定义的 Entity 或 Enum 类型。
+     */
+    private Type parseDefinedType(FlowaidDSLParser.DefinedTypeContext ctx) {
+        String identifier = ctx.Identifier().getText();
+        return new DefinedType(identifier, createRange(ctx), sourceFile);
     }
 
     /**

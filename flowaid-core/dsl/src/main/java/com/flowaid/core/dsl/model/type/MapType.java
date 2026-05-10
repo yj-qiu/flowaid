@@ -1,9 +1,9 @@
 package com.flowaid.core.dsl.model.type;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 
-import java.nio.file.Path;
 import java.util.List;
 
 /**
@@ -20,8 +20,8 @@ public class MapType extends Type {
     private final Type keyType;
     private final Type valueType;
 
-    public MapType(Type keyType, Type valueType, Range range, Path filePath) {
-        super(range, filePath);
+    public MapType(Type keyType, Type valueType, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.keyType = keyType;
         this.valueType = valueType;
     }

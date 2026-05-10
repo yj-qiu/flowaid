@@ -1,6 +1,7 @@
 package com.flowaid.core.dsl.model.core;
 
-import java.nio.file.Path;
+import com.flowaid.core.dsl.FileMeta;
+
 import java.util.Collections;
 import java.util.List;
 
@@ -29,7 +30,7 @@ public class Reference<T extends Node> extends Node {
     private final Class<T> expectedType;
     private T target;
 
-    protected Reference(String rawText, Path sourceFile, Range sourceRange, List<String> pathSegments, Class<T> expectedType) {
+    protected Reference(String rawText, FileMeta sourceFile, Range sourceRange, List<String> pathSegments, Class<T> expectedType) {
         super(sourceRange, sourceFile);
         this.rawText = rawText;
         this.pathSegments = List.copyOf(pathSegments);
@@ -41,22 +42,10 @@ public class Reference<T extends Node> extends Node {
         return Collections.emptyList();
     }
 
-//    危险的API，可能导致段数不正确
-//    /**
-//     * 创建通用引用（任意路径段数量）
-//     */
-//    public static <T extends Node> Reference<T> of(String rawText, Path sourceFile, Range sourceRange) {
-//        if (rawText.endsWith(".")) {
-//            throw new IllegalArgumentException("Reference cannot end with '.': '" + rawText + "'");
-//        }
-//        List<String> segments = List.of(rawText.split("\\."));
-//        return new Reference<>(rawText, sourceFile, sourceRange, segments);
-//    }
-
     /**
      * 创建单段引用（如仅一个标识符）
      */
-    public static <T extends Node> Reference<T> single(String rawText, Path sourceFile, Range sourceRange, Class<T> expectedType) {
+    public static <T extends Node> Reference<T> single(String rawText, FileMeta sourceFile, Range sourceRange, Class<T> expectedType) {
         if (rawText.contains(".")) {
             throw new IllegalArgumentException("Expected single segment but got '.' in: '" + rawText + "'");
         }
@@ -66,7 +55,7 @@ public class Reference<T extends Node> extends Node {
     /**
      * 创建两段引用（如 "module.Entity"）
      */
-    public static <T extends Node> Reference<T> twoSegment(String rawText, Path sourceFile, Range sourceRange, Class<T> expectedType) {
+    public static <T extends Node> Reference<T> twoSegment(String rawText, FileMeta sourceFile, Range sourceRange, Class<T> expectedType) {
         if (rawText.endsWith(".")) {
             throw new IllegalArgumentException("Reference cannot end with '.': '" + rawText + "'");
         }
@@ -80,7 +69,7 @@ public class Reference<T extends Node> extends Node {
     /**
      * 创建两到三段引用（如 "module.service.Entity"）
      */
-    public static <T extends Node> Reference<T> twoOrThreeSegment(String rawText, Path sourceFile, Range sourceRange, Class<T> expectedType) {
+    public static <T extends Node> Reference<T> twoOrThreeSegment(String rawText, FileMeta sourceFile, Range sourceRange, Class<T> expectedType) {
         if (rawText.endsWith(".")) {
             throw new IllegalArgumentException("Reference cannot end with '.': '" + rawText + "'");
         }
@@ -130,7 +119,6 @@ public class Reference<T extends Node> extends Node {
      * 解析引用到目标节点
      *
      * @param target 目标节点
-     * @throws IllegalStateException 如果已被解析到不同目标
      */
     public void resolve(T target) {
         if (this.target != null && this.target != target) {

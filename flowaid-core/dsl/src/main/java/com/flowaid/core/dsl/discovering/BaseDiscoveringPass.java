@@ -1,5 +1,6 @@
 package com.flowaid.core.dsl.discovering;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.antlr4.FlowaidDSLBaseVisitor;
 import com.flowaid.core.dsl.model.core.Diagnostic;
 import com.flowaid.core.dsl.model.core.Range;
@@ -8,7 +9,6 @@ import com.flowaid.core.dsl.model.core.Node;
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.TerminalNode;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,10 +40,10 @@ import java.util.List;
  */
 public abstract class BaseDiscoveringPass<R extends Node> extends FlowaidDSLBaseVisitor<R> {
 
-    protected final Path sourceFile;
+    protected final FileMeta sourceFile;
     private final List<Diagnostic> errors = new ArrayList<>();
 
-    protected BaseDiscoveringPass(Path sourceFile) {
+    protected BaseDiscoveringPass(FileMeta sourceFile) {
         this.sourceFile = sourceFile;
     }
 
@@ -52,7 +52,7 @@ public abstract class BaseDiscoveringPass<R extends Node> extends FlowaidDSLBase
      */
     protected void addError(ParserRuleContext ctx, String message) {
         if (ctx != null) {
-            errors.add(Diagnostic.error(message, createRange(ctx), sourceFile.getFileName().toString()));
+            errors.add(Diagnostic.error(message, createRange(ctx), sourceFile));
         }
     }
 
@@ -61,7 +61,7 @@ public abstract class BaseDiscoveringPass<R extends Node> extends FlowaidDSLBase
      */
     protected void addError(TerminalNode node, String message) {
         if (node != null) {
-            errors.add(Diagnostic.error(message, createRange(node), sourceFile.getFileName().toString()));
+            errors.add(Diagnostic.error(message, createRange(node), sourceFile));
         }
     }
 
@@ -69,7 +69,7 @@ public abstract class BaseDiscoveringPass<R extends Node> extends FlowaidDSLBase
      * 添加错误信息（使用指定 Range）
      */
     protected void addError(Range range, String message) {
-        errors.add(Diagnostic.error(message, range, sourceFile.getFileName().toString()));
+        errors.add(Diagnostic.error(message, range, sourceFile));
     }
 
     /**

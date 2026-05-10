@@ -1,15 +1,14 @@
 package com.flowaid.core.engine.adapter;
 
 import com.flowaid.core.engine.GenerationConfig;
+import com.flowaid.core.engine.TestFileMetas;
 import com.flowaid.core.engine.adapter.component.TestDslFactory;
 import com.flowaid.core.engine.template.UtilData;
 import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.component.MethodDeclaration;
 import com.flowaid.core.dsl.model.definition.UtilFile;
-import com.flowaid.core.dsl.model.core.Range;
 import org.junit.Test;
 
-import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.Assert.*;
@@ -19,7 +18,7 @@ public class UtilAdapterTest {
     private final AdapterRegistry registry = new AdapterRegistry(new GenerationConfig("com.example"));
 
     private UtilFile createUtil(String name, List<MethodDeclaration> methods) {
-        return new UtilFile(name, null, null, methods, Range.of(1, 0), Path.of("test.fld"));
+        return new UtilFile(name, null, null, methods, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
     }
 
     @Test
@@ -40,8 +39,8 @@ public class UtilAdapterTest {
 
     @Test
     public void testAdaptUtilWithDescription() {
-        Description description = new Description("\"Date utility methods\"", Range.of(1, 0), Path.of("test.fld"));
-        UtilFile util = new UtilFile("DateUtils", null, description, List.of(), Range.of(1, 0), Path.of("test.fld"));
+        Description description = new Description("\"Date utility methods\"", TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
+        UtilFile util = new UtilFile("DateUtils", null, description, List.of(), TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
 
         UtilAdapter adapter = new UtilAdapter(registry);
         UtilData result = adapter.adapt("order", util);

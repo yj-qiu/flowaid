@@ -40,10 +40,12 @@ public class DefaultIndexingPass implements IndexingPass {
      * 索引节点
      *
      * @param node       节点
-     * @param moduleName 模块名称（由父目录确定）
+     * @param moduleName 模块名称
      */
     public void index(Node node, String moduleName) {
         if (node == null) return;
+
+        context.ensureModuleScope(moduleName);
 
         if (node instanceof ModuleFile module) {
             indexModule(module, moduleName);

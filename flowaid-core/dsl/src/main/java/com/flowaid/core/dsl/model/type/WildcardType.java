@@ -1,9 +1,9 @@
 package com.flowaid.core.dsl.model.type;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 
-import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,8 +22,8 @@ public class WildcardType extends Type {
     private final String kind;
     private final Type boundType;
 
-    public WildcardType(String kind, Type boundType, Range range, Path filePath) {
-        super(range, filePath);
+    public WildcardType(String kind, Type boundType, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.kind = kind;
         this.boundType = boundType;
     }

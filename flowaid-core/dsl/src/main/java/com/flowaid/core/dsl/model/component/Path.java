@@ -1,5 +1,6 @@
 package com.flowaid.core.dsl.model.component;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 
@@ -20,8 +21,8 @@ public class Path extends Node {
 
     private final List<PathSegment> segments;
 
-    public Path(List<PathSegment> segments, Range range, java.nio.file.Path filePath) {
-        super(range, filePath);
+    public Path(List<PathSegment> segments, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.segments = List.copyOf(segments);
     }
 

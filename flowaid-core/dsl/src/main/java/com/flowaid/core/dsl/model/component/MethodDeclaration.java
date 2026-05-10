@@ -1,10 +1,10 @@
 package com.flowaid.core.dsl.model.component;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.type.Type;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -32,8 +32,8 @@ public class MethodDeclaration extends Node {
 
     public MethodDeclaration(String identifier, List<Parameter> parameterList, Type returnType,
                             Description description, Business business, List<CallReference> callReferenceList,
-                            Range range, Path filePath) {
-        super(range, filePath);
+                            Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.identifier = identifier;
         this.parameterList = List.copyOf(parameterList);
         this.returnType = returnType;

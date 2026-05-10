@@ -1,9 +1,9 @@
 package com.flowaid.core.dsl.model.component;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 
-import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
 
@@ -28,8 +28,8 @@ public class PathSegment extends Node {
     private final String value;
     private final boolean isVariable;
 
-    public PathSegment(String value, boolean isVariable, Range range, Path filePath) {
-        super(range, filePath);
+    public PathSegment(String value, boolean isVariable, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.value = value;
         this.isVariable = isVariable;
     }

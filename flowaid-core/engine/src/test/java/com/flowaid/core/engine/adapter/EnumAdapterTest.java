@@ -1,12 +1,11 @@
 package com.flowaid.core.engine.adapter;
 
 import com.flowaid.core.engine.GenerationConfig;
+import com.flowaid.core.engine.TestFileMetas;
 import com.flowaid.core.engine.template.EnumData;
 import com.flowaid.core.dsl.model.definition.EnumFile;
-import com.flowaid.core.dsl.model.core.Range;
 import org.junit.Test;
 
-import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.Assert.*;
@@ -16,7 +15,7 @@ public class EnumAdapterTest {
     private final AdapterRegistry registry = new AdapterRegistry(new GenerationConfig("com.example"));
 
     private EnumFile createEnum(String name, List<String> values) {
-        return new EnumFile(name, values, Range.of(1, 0), Path.of("test.fld"));
+        return new EnumFile(name, values, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
     }
 
     @Test

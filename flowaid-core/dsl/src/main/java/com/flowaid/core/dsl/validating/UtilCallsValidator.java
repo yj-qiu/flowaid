@@ -51,7 +51,7 @@ public class UtilCallsValidator implements Validator {
                             "Util '" + util.identifier() + "' should not call a stateful component '" +
                                     call.file().rawText() + "'",
                             call.range(),
-                            context.getFilename(call.filePath())
+                            call.fileMeta()
                     );
                 }
             }

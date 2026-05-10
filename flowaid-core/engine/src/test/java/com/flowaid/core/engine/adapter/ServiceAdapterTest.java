@@ -1,15 +1,14 @@
 package com.flowaid.core.engine.adapter;
 
 import com.flowaid.core.engine.GenerationConfig;
+import com.flowaid.core.engine.TestFileMetas;
 import com.flowaid.core.engine.adapter.component.TestDslFactory;
 import com.flowaid.core.engine.template.ServiceData;
 import com.flowaid.core.dsl.model.component.Description;
 import com.flowaid.core.dsl.model.component.MethodDeclaration;
 import com.flowaid.core.dsl.model.definition.ServiceFile;
-import com.flowaid.core.dsl.model.core.Range;
 import org.junit.Test;
 
-import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.Assert.*;
@@ -19,7 +18,7 @@ public class ServiceAdapterTest {
     private final AdapterRegistry registry = new AdapterRegistry(new GenerationConfig("com.example"));
 
     private ServiceFile createService(String name, List<MethodDeclaration> methods) {
-        return new ServiceFile(name, null, null, methods, Range.of(1, 0), Path.of("test.fld"));
+        return new ServiceFile(name, null, null, methods, TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
     }
 
     @Test
@@ -40,8 +39,8 @@ public class ServiceAdapterTest {
 
     @Test
     public void testAdaptServiceWithDescription() {
-        Description description = new Description("\"Order core service\"", Range.of(1, 0), Path.of("test.fld"));
-        ServiceFile service = new ServiceFile("OrderService", null, description, List.of(), Range.of(1, 0), Path.of("test.fld"));
+        Description description = new Description("\"Order core service\"", TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
+        ServiceFile service = new ServiceFile("OrderService", null, description, List.of(), TestFileMetas.TEST_RANGE, TestFileMetas.TEST_META);
 
         ServiceAdapter adapter = new ServiceAdapter(registry);
         ServiceData result = adapter.adapt("order", service);

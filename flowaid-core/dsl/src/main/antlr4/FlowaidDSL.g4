@@ -352,6 +352,7 @@ parameterType
     : primitiveType
     | entityType
     | enumType
+    | definedType
     | listSetGeneric
     | mapGeneric
     ;
@@ -360,6 +361,7 @@ returnType
     : primitiveType
     | entityType
     | enumType
+    | definedType
     | listSetGeneric
     | mapGeneric
     | VOID
@@ -385,13 +387,15 @@ primitiveType
 entityType
     : Identifier entityBody
     | entityBody
-    | Identifier
     ;
 
 enumType
     : Identifier enumBody
     | enumBody
-    | Identifier
+    ;
+
+definedType
+    : Identifier
     ;
 
 genericType
@@ -429,6 +433,7 @@ fieldType
     : primitiveType
     | entityType
     | enumType
+    | definedType
     | genericType
     ;
 
@@ -436,6 +441,7 @@ type
     : primitiveType
     | entityType
     | enumType
+    | definedType
     | genericType
     ;
 

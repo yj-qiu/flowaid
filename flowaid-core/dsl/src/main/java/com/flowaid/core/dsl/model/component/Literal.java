@@ -1,11 +1,11 @@
 package com.flowaid.core.dsl.model.component;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.core.Reference;
 import com.flowaid.core.dsl.model.definition.EnumFile;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,8 +25,8 @@ public class Literal extends Node {
     private final Reference<EnumFile> enumFile;
     private final String value;
 
-    public Literal(Reference<EnumFile> enumFile, String value, Range range, Path filePath) {
-        super(range, filePath);
+    public Literal(Reference<EnumFile> enumFile, String value, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.enumFile = enumFile;
         this.value = value;
     }

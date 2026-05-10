@@ -1,8 +1,11 @@
 package com.flowaid.core.dsl.model.context;
 
+import com.flowaid.core.dsl.FileMeta;
+import com.flowaid.core.dsl.model.core.Diagnostic;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.definition.*;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -87,10 +90,55 @@ public class ModuleContext {
     private final SymbolTable globalSymbols = SymbolTable.newRoot();
 
     /**
+     * 所有文件元信息（用于 UndeclaredFileValidator）
+     */
+    private List<FileMeta> allFiles = List.of();
+
+    /**
+     * 所有诊断信息（WARNING 和 ERROR）
+     */
+    private final List<Diagnostic> diagnostics = new ArrayList<>();
+
+    /**
      * 获取全局符号表
      */
     public SymbolTable getGlobalSymbols() {
         return globalSymbols;
+    }
+
+    /**
+     * 添加诊断信息
+     */
+    public void addDiagnostic(Diagnostic diagnostic) {
+        diagnostics.add(diagnostic);
+    }
+
+    /**
+     * 添加诊断信息集合
+     */
+    public void addDiagnostics(List<Diagnostic> diagnostics) {
+        this.diagnostics.addAll(diagnostics);
+    }
+
+    /**
+     * 获取所有诊断信息
+     */
+    public List<Diagnostic> getDiagnostics() {
+        return List.copyOf(diagnostics);
+    }
+
+    /**
+     * 设置所有文件元信息
+     */
+    public void setAllFiles(List<FileMeta> allFiles) {
+        this.allFiles = allFiles != null ? List.copyOf(allFiles) : List.of();
+    }
+
+    /**
+     * 获取所有文件元信息
+     */
+    public List<FileMeta> getAllFiles() {
+        return allFiles;
     }
 
     /**
@@ -100,7 +148,15 @@ public class ModuleContext {
         String moduleName = module.identifier();
         modules.put(moduleName, module);
         globalSymbols.define(moduleName, module);
-        globalSymbols.createChildScope(moduleName);
+    }
+
+    /**
+     * 确保模块作用域已建立
+     */
+    public void ensureModuleScope(String moduleName) {
+        if (globalSymbols.getChildScope(moduleName).isEmpty()) {
+            globalSymbols.createChildScope(moduleName);
+        }
     }
 
     /**

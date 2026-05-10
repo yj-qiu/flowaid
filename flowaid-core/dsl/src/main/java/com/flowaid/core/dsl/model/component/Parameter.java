@@ -1,10 +1,10 @@
 package com.flowaid.core.dsl.model.component;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 import com.flowaid.core.dsl.model.type.Type;
 
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -25,8 +25,8 @@ public class Parameter extends Node {
     private final Literal defaultValue;
 
     public Parameter(String parameterAnnotation, String identifier, Type parameterType,
-                    Literal defaultValue, Range range, Path filePath) {
-        super(range, filePath);
+                    Literal defaultValue, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.parameterAnnotation = parameterAnnotation;
         this.identifier = identifier;
         this.parameterType = parameterType;

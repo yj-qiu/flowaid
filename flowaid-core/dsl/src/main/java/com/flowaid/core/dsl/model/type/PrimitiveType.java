@@ -1,8 +1,7 @@
 package com.flowaid.core.dsl.model.type;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Range;
-
-import java.nio.file.Path;
 
 /**
  * 基础类型（Primitive Type）。
@@ -27,8 +26,8 @@ public class PrimitiveType extends Type {
 
     private final String typeName;
 
-    public PrimitiveType(String typeName, Range range, Path filePath) {
-        super(range, filePath);
+    public PrimitiveType(String typeName, Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
         this.typeName = typeName;
     }
 

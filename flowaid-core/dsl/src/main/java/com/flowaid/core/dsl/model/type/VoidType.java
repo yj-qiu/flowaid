@@ -1,8 +1,7 @@
 package com.flowaid.core.dsl.model.type;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Range;
-
-import java.nio.file.Path;
 
 /**
  * void 类型。
@@ -11,8 +10,8 @@ import java.nio.file.Path;
  */
 public class VoidType extends Type {
 
-    public VoidType(Range range, Path filePath) {
-        super(range, filePath);
+    public VoidType(Range range, FileMeta fileMeta) {
+        super(range, fileMeta);
     }
 
     @Override

@@ -39,15 +39,28 @@ public class NamingValidator implements Validator {
     }
 
     private void validateModuleFileName(ModuleFile module, ValidatingContext context) {
-        String directoryName = module.filePath().getParent().getFileName().toString();
-        String moduleName = module.identifier();
-        if (!directoryName.equals(moduleName)) {
+        String identifier = module.identifier();
+        String moduleName = module.fileMeta().moduleName();
+        String relativePath = module.fileMeta().relativePath();
+        String pathFolderName = relativePath.split("/")[1];
+
+        if (!pathFolderName.equals(identifier)) {
             context.addWarning(
-                    "Directory name inconsistent with ModuleFile name:" +
-                            "directory name is '" + directoryName + "', " +
-                            "but module name is '" + moduleName + "'",
+                    "relativePath folder name inconsistent with ModuleFile identifier:" +
+                            "folder name is '" + pathFolderName + "', " +
+                            "but identifier is '" + identifier + "'",
                     module.range(),
-                    context.getFilename(module.filePath())
+                    module.fileMeta()
+            );
+        }
+
+        if (!moduleName.equals(identifier)) {
+            context.addWarning(
+                    "moduleName inconsistent with ModuleFile identifier:" +
+                            "moduleName is '" + moduleName + "', " +
+                            "but identifier is '" + identifier + "'",
+                    module.range(),
+                    module.fileMeta()
             );
         }
 
@@ -55,7 +68,11 @@ public class NamingValidator implements Validator {
     }
 
     private <T extends FlowaidFile> void validateFileName(T file, ValidatingContext context, Class<T> clazz) {
-        String actualFileName = file.filePath().getFileName().toString().split("\\.")[0];
+        String actualFileName = file.fileMeta().fileName();
+        int dotIndex = actualFileName.lastIndexOf('.');
+        if (dotIndex > 0) {
+            actualFileName = actualFileName.substring(0, dotIndex);
+        }
         String definitionFileName = file.identifier();
         if (!actualFileName.equals(definitionFileName)) {
             context.addError(
@@ -63,7 +80,7 @@ public class NamingValidator implements Validator {
                             "actual file name is '" + actualFileName + "', " +
                             "but definition file name is '" + definitionFileName + "'",
                     file.range(),
-                    context.getFilename(file.filePath())
+                    file.fileMeta()
             );
         }
     }

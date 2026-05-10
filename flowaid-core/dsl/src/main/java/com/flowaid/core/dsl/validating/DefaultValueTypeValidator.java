@@ -1,6 +1,9 @@
 package com.flowaid.core.dsl.validating;
 
 import com.flowaid.core.dsl.model.component.Literal;
+import com.flowaid.core.dsl.model.core.Node;
+import com.flowaid.core.dsl.model.definition.EntityFile;
+import com.flowaid.core.dsl.model.definition.EnumFile;
 import com.flowaid.core.dsl.model.type.*;
 
 import java.math.BigDecimal;
@@ -74,17 +77,30 @@ public class DefaultValueTypeValidator implements Validator {
 
         if (targetType instanceof PrimitiveType pt) {
             validatePrimitiveDefault(value, pt.getTypeName(), literal, context);
+        } else if (targetType instanceof DefinedType dt) {
+            var ref = dt.reference();
+            if (ref == null || !ref.isResolved()) {
+                return;
+            }
+            Node target = ref.target();
+            if (target instanceof EntityFile || target instanceof EnumFile) {
+                context.addError(
+                        "Default value cannot be assigned to entity/enum type",
+                        literal.range(),
+                        literal.fileMeta()
+                );
+            }
         } else if (targetType instanceof EntityType || targetType instanceof EnumType) {
             context.addError(
                     "Default value cannot be assigned to entity/enum type",
                     literal.range(),
-                    context.getFilename(literal.filePath())
+                    literal.fileMeta()
             );
         } else if (targetType instanceof ListSetType || targetType instanceof MapType) {
             context.addError(
                     "Default value cannot be assigned to generic type",
                     literal.range(),
-                    context.getFilename(literal.filePath())
+                    literal.fileMeta()
             );
         }
     }
@@ -102,7 +118,7 @@ public class DefaultValueTypeValidator implements Validator {
         };
 
         if (error != null) {
-            context.addError(error, literal.range(), context.getFilename(literal.filePath()));
+            context.addError(error, literal.range(), literal.fileMeta());
         }
     }
 

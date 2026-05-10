@@ -75,7 +75,7 @@ public class DuplicateDefinitionValidator implements Validator {
                 context.addError(
                         "Duplicate field name '" + field.identifier() + "' in entity '" + entity.identifier() + "'",
                         field.range(),
-                        context.getFilename(field.filePath())
+                        field.fileMeta()
                 );
             }
         }
@@ -95,7 +95,7 @@ public class DuplicateDefinitionValidator implements Validator {
                 context.addError(
                         "Duplicate enum value '" + value + "' in enum '" + enum_.identifier() + "'",
                         enum_.range(),
-                        context.getFilename(enum_.filePath())
+                        enum_.fileMeta()
                 );
             }
         }
@@ -108,7 +108,7 @@ public class DuplicateDefinitionValidator implements Validator {
                 context.addError(
                         "Duplicate param '" + param.identifier() + "'",
                         param.range(),
-                        context.getFilename(param.filePath())
+                        param.fileMeta()
                 );
             }
         }
@@ -123,14 +123,14 @@ public class DuplicateDefinitionValidator implements Validator {
     }
 
     private <T extends FlowaidFile> void validateArrayNoDuplicate(List<Reference<T>> elements,
-                                                                  String arrayName, ValidatingContext context) {
+                                                                 String arrayName, ValidatingContext context) {
         Set<String> seen = new HashSet<>();
         for (var element : elements) {
             if (!seen.add(element.rawText())) {
                 context.addWarning(
                         "Duplicate element '" + element.rawText() + "' in module." + arrayName,
                         element.range(),
-                        context.getFilename(null)
+                        element.fileMeta()
                 );
             }
         }
@@ -147,7 +147,7 @@ public class DuplicateDefinitionValidator implements Validator {
                 context.addWarning(
                         "Duplicate call reference '" + key + "'",
                         call.range(),
-                        context.getFilename(call.filePath())
+                        call.fileMeta()
                 );
             }
         }
@@ -161,7 +161,7 @@ public class DuplicateDefinitionValidator implements Validator {
                 context.addError(
                         "Duplicate method definition '" + key + "'",
                         method.range(),
-                        context.getFilename(method.filePath())
+                        method.fileMeta()
                 );
             }
         }
@@ -186,7 +186,7 @@ public class DuplicateDefinitionValidator implements Validator {
                 context.addError(
                         "Duplicate endpoint '" +  key + "'",
                         endpoint.range(),
-                        context.getFilename(endpoint.filePath())
+                        endpoint.fileMeta()
                 );
             }
         }

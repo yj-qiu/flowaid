@@ -1,9 +1,9 @@
 package com.flowaid.core.dsl.model.definition;
 
+import com.flowaid.core.dsl.FileMeta;
 import com.flowaid.core.dsl.model.core.Node;
 import com.flowaid.core.dsl.model.core.Range;
 
-import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
 
@@ -19,8 +19,8 @@ public class EnumFile extends FlowaidFile {
 
     private final List<String> enumBody;
 
-    public EnumFile(String identifier, List<String> enumBody, Range range, Path filePath) {
-        super(identifier, range, filePath);
+    public EnumFile(String identifier, List<String> enumBody, Range range, FileMeta fileMeta) {
+        super(identifier, range, fileMeta);
         this.enumBody = List.copyOf(enumBody);
     }
 
