@@ -1,3 +1,16 @@
 spring:
   application:
     name: flowaid-server
+
+flowaid:
+  filesystem:
+    root-path: E:\Code\flowaid\flowaid-server\src\main\resources
+
+logging:
+  level:
+    root: INFO
+    com.flowaid.server: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/flowaid-server.log
