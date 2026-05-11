@@ -3,5 +3,8 @@
 .idea/
 .trae/
 
-#Claude Code
+# Claude Code
 .claude/
+
+# build
+build/
