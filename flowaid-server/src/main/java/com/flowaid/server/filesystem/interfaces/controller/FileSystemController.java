@@ -30,7 +30,7 @@ import java.util.List;
  * @see FileSystemService
  */
 @RestController
-@RequestMapping("/api/files")
+@RequestMapping("/files")
 @RequiredArgsConstructor
 @Tag(name = "文件系统", description = "文件系统 REST API")
 public class FileSystemController {

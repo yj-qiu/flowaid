@@ -1,8 +1,6 @@
 package com.flowaid.server.filesystem.domain.model;
 
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.util.List;
 
