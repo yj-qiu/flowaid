@@ -1,0 +1,14 @@
+util OrderUtil {
+    description: "订单相关工具方法";
+
+    method calculateDiscount(amount: BigDecimal, level: Integer): BigDecimal;
+
+    method formatOrderNo(id: Long): String;
+
+    method isExpired(createTime: LocalDateTime): Boolean;
+
+    method calculateTotal(items: List<OrderItem>): BigDecimal {
+        description: "计算订单总金额";
+        business: "遍历订单项，计算小计之和，减去优惠金额";
+    }
+}

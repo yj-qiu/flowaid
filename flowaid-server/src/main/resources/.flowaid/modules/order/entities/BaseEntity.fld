@@ -1,0 +1,9 @@
+entity BaseEntity {
+    id: Long;
+    createdAt: LocalDateTime;
+    updatedAt: LocalDateTime;
+    createdBy: String;
+    updatedBy: String;
+    deleted: Boolean = false;
+    version: Long = 0;
+}

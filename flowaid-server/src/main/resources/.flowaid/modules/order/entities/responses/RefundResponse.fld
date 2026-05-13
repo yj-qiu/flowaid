@@ -1,0 +1,7 @@
+entity RefundResponse {
+    success: Boolean;
+    refundId: Long;
+    refundNo: String;
+    amount: BigDecimal;
+    message: String;
+}

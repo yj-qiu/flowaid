@@ -1,0 +1,6 @@
+entity RefundRequest {
+    orderId: Long;
+    amount: BigDecimal;
+    reason: String;
+    applyUserId: String;
+}

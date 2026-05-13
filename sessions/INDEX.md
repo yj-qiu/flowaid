@@ -65,6 +65,7 @@ sessions/{序号}_{主题}_{日期}.md
 | 18_Phase1_Task3_CodeGenerator设计_20260509.md | Phase 1 Task 3 - CodeGenerator 接口设计 | 2026-05-09 |
 | 19_Phase1_Task3_完成_20260509.md | Phase 1 Task 3 - Engine 模块完成总结 | 2026-05-09 |
 | 20_Phase2开发计划_20260509.md | Phase 2 Server 服务开发计划 | 2026-05-09 |
+| 23_Phase2_Task3_版本冲突设计_20260512.md | Phase 2 Task 3 版本冲突与 Compiler 设计 | 2026-05-12 |
 
 ---
 
@@ -90,20 +91,22 @@ Flowaid 是一款面向中小型公司的**业务逻辑建模与代码生成工�
 
 | Task | 内容 | 状态 |
 | --- | --- | --- |
-| Task 1 | 项目初始化 | ⏳ 待开始 |
-| Task 2 | 建模服务层 | ⏳ 待开始 |
-| Task 3 | 文件管理层 | ⏳ 待开始 |
-| Task 4 | REST API 层 | ⏳ 待开始 |
-| Task 5 | 集成测试 | ⏳ 待开始 |
+| Task 1 | 项目初始化 | ✅ 完成 |
+| Task 2 | 文件管理层 | ✅ 完成 |
+| Task 3 | 建模服务层（Editor + Compiler） | 🔄 设计中 |
+| Task 4 | 冲突检测 | ⏳ 待开始 |
+| Task 5 | CLI 框架 | ⏳ 待开始 |
 
 ---
 
 ## 项目状态
 
-当前处于 **Phase 2: Server 服务** 开发阶段（Task 1 待开始）。
+当前处于 **Phase 2: Server 服务** 开发阶段（Task 3 设计中）。
 
 核心原则：flowaid-core 是纯库，被 server 依赖，不独立运行。
 
 详细进度见 [20_Phase2开发计划_20260509.md](20_Phase2开发计划_20260509.md)
 
 核心设计决策见 [01_项目整体设计_20260426.md](01_项目整体设计_20260426.md)
+
+本次 Task 3 设计见 [23_Phase2_Task3_版本冲突设计_20260512.md](23_Phase2_Task3_版本冲突设计_20260512.md)

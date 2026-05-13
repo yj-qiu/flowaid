@@ -1,0 +1,4 @@
+module user {
+    description: "用户模块 - 处理支付、退款等业务流程";
+    services: [UserService];
+}

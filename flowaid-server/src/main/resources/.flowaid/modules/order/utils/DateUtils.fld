@@ -1,0 +1,15 @@
+util DateUtils {
+    description: "日期时间工具类";
+
+    method now(): LocalDateTime;
+
+    method today(): LocalDate;
+
+    method format(dateTime: LocalDateTime, pattern: String): String;
+
+    method parse(dateStr: String, pattern: String): LocalDateTime;
+
+    method addDays(date: LocalDate, days: Integer): LocalDate;
+
+    method diffDays(start: LocalDate, end: LocalDate): Long;
+}

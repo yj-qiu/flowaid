@@ -4,13 +4,16 @@ spring:
 
 flowaid:
   filesystem:
-    root-path: E:\Code\flowaid\flowaid-server\src\main\resources
+    root-path: E:\Code\flowaid\flowaid-server\src\main\resources\.flowaid
+  compiler:
+    base-package: com.example
+    template-path: templates
 
-logging:
-  level:
-    root: INFO
-    com.flowaid.server: DEBUG
-  pattern:
-    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
-  file:
-    name: logs/flowaid-server.log
+# logging:
+#   level:
+#     root: INFO
+#     com.flowaid.server: DEBUG
+#   pattern:
+#     console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+#   file:
+#     name: logs/flowaid-server.log

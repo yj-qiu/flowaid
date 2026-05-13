@@ -1,0 +1,10 @@
+entity Coupon {
+    id: Long;
+    code: String;
+    discountType: String;
+    discountAmount: BigDecimal;
+    minOrderAmount: BigDecimal;
+    validFrom: LocalDateTime;
+    validUntil: LocalDateTime;
+    status: String;
+}
