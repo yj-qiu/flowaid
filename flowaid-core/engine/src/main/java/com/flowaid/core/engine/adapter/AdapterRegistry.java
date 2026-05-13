@@ -21,12 +21,20 @@ public class AdapterRegistry {
 
     @SuppressWarnings("unchecked")
     public <T extends TemplateAdapter<?, ?>> T get(Class<T> adapterClass) {
-        return (T) instances.computeIfAbsent(adapterClass, clazz -> {
-            try {
-                return (T) clazz.getDeclaredConstructor(AdapterRegistry.class).newInstance(this);
-            } catch (Exception e) {
-                throw new GenerationException("Failed to create adapter: " + clazz.getName(), e);
+        T instance = (T) instances.get(adapterClass);
+        if (instance == null) {
+            synchronized (this) {
+                instance = (T) instances.get(adapterClass);
+                if (instance == null) {
+                    try {
+                        instance = adapterClass.getDeclaredConstructor(AdapterRegistry.class).newInstance(this);
+                    } catch (Exception e) {
+                        throw new GenerationException("Failed to create adapter: " + adapterClass.getName(), e);
+                    }
+                    instances.put(adapterClass, instance);
+                }
             }
-        });
+        }
+        return instance;
     }
 }
