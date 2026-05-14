@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -36,9 +37,11 @@ public class CompilerController {
             @ApiResponse(responseCode = "200", description = "生成完成"),
             @ApiResponse(responseCode = "400", description = "没有可用的编译结果")
     })
-    @PostMapping("/generate")
-    public ResponseEntity<GenerateResult> generate() {
-        GenerateResult result = compilationAppService.generate();
+    @PostMapping("/generate/{fileId}")
+    public ResponseEntity<GenerateResult> generate(
+            @PathVariable(required = false) String fileId
+    ) {
+        GenerateResult result = compilationAppService.generate(fileId);
         if (!result.success()) {
             return ResponseEntity.badRequest().body(result);
         }

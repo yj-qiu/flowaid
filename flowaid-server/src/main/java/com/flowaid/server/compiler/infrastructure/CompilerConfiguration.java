@@ -49,7 +49,7 @@ public class CompilerConfiguration {
             cfg.setClassLoaderForTemplateLoading(
                     Thread.currentThread().getContextClassLoader(),
                     "/" + compilerConfig.getTemplatePath()
-            );
+            ); // TODO: 修正为从filesystem读取
             cfg.setDefaultEncoding("UTF-8");
 
             for (String name : TEMPLATE_NAMES) {

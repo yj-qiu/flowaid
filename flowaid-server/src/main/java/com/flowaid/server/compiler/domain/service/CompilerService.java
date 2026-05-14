@@ -11,7 +11,7 @@ public interface CompilerService {
 
     CompileResult compile(List<String> dslPaths, Map<String, String> fileContents);
 
-    GenerationPlanResult plan(String basePackage);
+    GenerationPlanResult plan();
 
-    GenerateResult generate(String basePackage);
+    GenerateResult generate();
 }
