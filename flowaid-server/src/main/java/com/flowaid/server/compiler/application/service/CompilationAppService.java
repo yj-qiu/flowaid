@@ -23,6 +23,10 @@ public class CompilationAppService {
         throw new UnsupportedOperationException("Not implemented yet.");
     }
 
+    public GenerationPlanResult plan() {
+        throw new UnsupportedOperationException("Not implemented yet.");
+    }
+
     public GenerateResult generate(String fileId) {
         throw new UnsupportedOperationException("Not implemented yet.");
 
@@ -31,9 +35,5 @@ public class CompilationAppService {
     public GenerateResult compileAndGenerate() {
         throw new UnsupportedOperationException("Not implemented yet.");
 
-    }
-
-    public GenerationPlanResult plan() {
-        throw new UnsupportedOperationException("Not implemented yet.");
     }
 }

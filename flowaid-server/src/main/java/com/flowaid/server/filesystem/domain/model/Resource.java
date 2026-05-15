@@ -1,35 +1,35 @@
 package com.flowaid.server.filesystem.domain.model;
 
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableId;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 
-import java.util.List;
-
 @Data
+@AllArgsConstructor
 public class Resource {
-    private final String path;
-    private final ResourceType type;
-    private byte[] content;
-    private List<ResourceRef> children;
-    private boolean dirty;
+    @TableId(type = IdType.ASSIGN_ID)
+    private long id;
 
-    public Resource(String path, ResourceType type) {
+    /** 父文件夹ID */
+    private long parentId;
+
+    /** 映射物理路径 */
+    private String path;
+
+    /** 资源类型 */
+    private ResourceType type;
+
+    public Resource(long parentId, String path) {
+        this.parentId = parentId;
         this.path = path;
-        this.type = type;
+        this.type = ResourceType.FILE;
     }
 
-    public boolean isDirectory() {
-        return type == ResourceType.DIRECTORY;
-    }
-
-    public boolean isFile() {
-        return type == ResourceType.FILE;
-    }
-
-    public boolean hasContent() {
-        return content != null;
-    }
-
-    public void markClean() {
-        this.dirty = false;
+    public Resource(Resource resource) {
+        this.id = resource.getId();
+        this.parentId = resource.getParentId();
+        this.path = resource.getPath();
+        this.type = resource.getType();
     }
 }

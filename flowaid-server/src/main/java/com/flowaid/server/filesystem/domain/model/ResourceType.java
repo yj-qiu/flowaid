@@ -1,9 +1,14 @@
 package com.flowaid.server.filesystem.domain.model;
 
-import org.springframework.modulith.NamedInterface;
+import com.baomidou.mybatisplus.annotation.EnumValue;
+import lombok.AllArgsConstructor;
 
-@NamedInterface("ResourceType")
+@AllArgsConstructor
 public enum ResourceType {
-    FILE,
-    DIRECTORY
+    FILE(0, "文件"),
+    DIRECTORY(1, "目录");
+
+    @EnumValue
+    private final int code;
+    private final String desc;
 }

@@ -32,6 +32,20 @@ public class CompilerController {
         return ResponseEntity.ok(compilationAppService.compile());
     }
 
+    @Operation(summary = "查询生成计划", description = "编译后查询将要生成哪些文件，不实际执行生成")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "计划生成成功"),
+            @ApiResponse(responseCode = "400", description = "编译失败")
+    })
+    @PostMapping("/plan")
+    public ResponseEntity<GenerationPlanResult> plan() {
+        GenerationPlanResult result = compilationAppService.plan();
+        if (!result.success()) {
+            return ResponseEntity.badRequest().body(result);
+        }
+        return ResponseEntity.ok(result);
+    }
+
     @Operation(summary = "生成代码", description = "基于上一次编译结果生成代码")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "生成完成"),
@@ -56,20 +70,6 @@ public class CompilerController {
     @PostMapping("/compile-and-generate")
     public ResponseEntity<GenerateResult> compileAndGenerate() {
         GenerateResult result = compilationAppService.compileAndGenerate();
-        if (!result.success()) {
-            return ResponseEntity.badRequest().body(result);
-        }
-        return ResponseEntity.ok(result);
-    }
-
-    @Operation(summary = "查询生成计划", description = "编译后查询将要生成哪些文件，不实际执行生成")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "计划生成成功"),
-            @ApiResponse(responseCode = "400", description = "编译失败")
-    })
-    @PostMapping("/plan")
-    public ResponseEntity<GenerationPlanResult> plan() {
-        GenerationPlanResult result = compilationAppService.plan();
         if (!result.success()) {
             return ResponseEntity.badRequest().body(result);
         }

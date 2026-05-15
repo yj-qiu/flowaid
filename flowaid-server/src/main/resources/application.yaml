@@ -1,6 +1,10 @@
 spring:
   application:
     name: flowaid-server
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: org.sqlite.JDBC
+    url: jdbc:sqlite:D:\sqlite\flwoaid.db
 
 flowaid:
   filesystem:
