@@ -5,8 +5,8 @@
 ### compiler
 | 待办 | 来源 | 优先级 | 状态 |
 |------|------|--------|------|
-| Compiler 注入 VersioningAppService 替换直接读文件 | Session 23/25 | **高** | ⏳ |
-| Compiler 引入 Compilation 聚合根 | Session 23/25 | 中 | ⏳ |
+| Compiler 注入 VersioningAppService 替换直接读文件 | Session 23/25 | **高** | ✅ |
+| Compiler 引入 Compilation 聚合根 | Session 23/25 | 中 | ✅ |
 
 ### versioning
 | 待办 | 来源 | 优先级 | 状态 |
@@ -41,12 +41,11 @@
 ### 高
 | 待办 | 模块 | 来源 |
 |------|------|------|
-| Compiler 注入 VersioningAppService | compiler | 23/25 |
+| （暂无高优先级待办） | | |
 
 ### 中
 | 待办 | 模块 | 来源 |
 |------|------|------|
-| Compiler 引入 Compilation 聚合根 | compiler | 23/25 |
 | 三路合并算法 | versioning | 23/25 |
 
 ### 低
@@ -54,6 +53,7 @@
 |------|------|------|
 | Client 层（REST API 封装） | cli | 27 |
 | 悲观锁 | versioning | 23/25 |
+| plan 路径解析（`resolveGenerationPath()` 返回空字符串） | compiler | 26 |
 | Web 端 | ui | 02/25 |
 | 用户认证系统 | auth | 23/25 |
 | 图形化建模 + 三端实现 | ui | 02 |

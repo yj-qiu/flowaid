@@ -17,6 +17,8 @@
 | [ADR-005](./ADR-005-4Pass-Pipeline.md) | DSL 编译采用 4-Pass Pipeline | Session 12 | 2026-04-29 |
 | [ADR-006](./ADR-006-CLI分层架构.md) | CLI 采用 Manager + Client 两层架构 | Session 27 | 2026-05-16 |
 | [ADR-007](./ADR-007-三层配置体系.md) | CLI/Server 三层配置体系 | Session 27 | 2026-05-16 |
+| [ADR-008](./ADR-008-Compilation聚合根状态机.md) | Compiler 引入 Compilation 聚合根状态机 | Session 26 | 2026-05-16 |
+| [ADR-009](./ADR-009-Server三层测试策略.md) | Server 模块三层测试策略 | Session 28 | 2026-05-17 |
 
 ## 按模块分类
 
@@ -33,6 +35,16 @@
 | ADR-002 | BLOB 字段类型 |
 | ADR-003 | MyBatis-Plus 选型 |
 | ADR-004 | MVP 不用悲观锁 |
+
+### Compiler
+| 编号 | 决策 |
+|------|------|
+| ADR-008 | Compilation 聚合根状态机 |
+
+### 测试
+| 编号 | 决策 |
+|------|------|
+| ADR-009 | 三层测试策略 |
 
 ### DSL / Core
 | 编号 | 决策 |

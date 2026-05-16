@@ -90,6 +90,7 @@ docs/sessions/{序号}_{主题}_{日期}.md
 | [22_Phase2_Task2_完成_20260511.md](./22_Phase2_Task2_完成_20260511.md) | Phase 2 Task 2 - 文件管理层完成 | 2026-05-11 |
 | [24_Phase2_Task3_完成_20260516.md](./24_Phase2_Task3_完成_20260516.md) | Phase 2 Task 3 - Server Compiler 模块完成 | 2026-05-16 |
 | [25_Phase2_Task4_完成_20260516.md](./25_Phase2_Task4_完成_20260516.md) | Phase 2 Task 4 - Versioning 模块实现 | 2026-05-16 |
+| [28_Server模块测试覆盖完成_20260517.md](./28_Server模块测试覆盖完成_20260517.md) | 恢复误删文件 + Resource.id 类型修复 | 2026-05-17 |
 
 ### review（代码审查、重构建议）
 （当前无此类型 session）
@@ -114,7 +115,7 @@ Flowaid 是一款面向中小型公司的**业务逻辑建模与代码生成工�
 | Task 2 | DSL 解析器 | ✅ 完成 |
 | Task 3 | 代码生成器 | ✅ 完成 |
 
-### Phase 2: Server 服务 🔄 进行中
+### Phase 2: Server 服务 ✅ 完成
 
 | Task | 内容 | 状态 |
 | --- | --- | --- |
@@ -122,13 +123,13 @@ Flowaid 是一款面向中小型公司的**业务逻辑建模与代码生成工�
 | Task 2 | 文件管理层 | ✅ 完成 |
 | Task 3 | 建模服务层（Editor + Compiler） | ✅ 完成 |
 | Task 4 | Versioning 模块 | ✅ 完成 |
-| Task 5 | CLI 框架 | ⏳ 待开始 |
+| Task 5 | CLI 框架 | ✅ 完成 |
 
 ---
 
 ## 项目状态
 
-当前处于 **Phase 2: Server 服务** 开发阶段（Task 4 已完成）。
+当前处于 **Phase 2 已完成**，所有 Task 全部完成。
 
 核心原则：flowaid-core 是纯库，被 server 依赖，不独立运行。
 
@@ -139,3 +140,5 @@ Flowaid 是一款面向中小型公司的**业务逻辑建模与代码生成工�
 Task 3 实现见 [24_Phase2_Task3_完成_20260516.md](./24_Phase2_Task3_完成_20260516.md)
 
 Task 4 实现见 [25_Phase2_Task4_完成_20260516.md](./25_Phase2_Task4_完成_20260516.md)
+
+Task 5 实现见 [27_Phase2_Task5_CLI框架完成_20260516.md](./27_Phase2_Task5_CLI框架完成_20260516.md)

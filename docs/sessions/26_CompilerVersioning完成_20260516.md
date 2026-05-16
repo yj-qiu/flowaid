@@ -1,7 +1,7 @@
 # Session 26: Compiler 注入 VersioningAppService + Compilation 聚合根
 
 **日期**: 2026-05-16
-**关键决策**: [ADR-006](../adr/ADR-006-Compilation聚合根.md)
+**关键决策**: [ADR-008](../adr/ADR-008-Compilation聚合根状态机.md)
 
 ---
 
@@ -82,6 +82,5 @@ Compilation generate(Compilation compilation);
 
 ## 交叉引用
 
-- ADR: [ADR-006](./docs/adr/ADR-006-Compilation聚合根.md)
-- 设计文档: [spec](./docs/superpowers/specs/2026-05-16-compiler-versioning-design.md)
+- ADR: [ADR-008](../adr/ADR-008-Compilation聚合根状态机.md)
 - 知识库: [DDD架构约定](../knowledge/DDD架构约定.md)
