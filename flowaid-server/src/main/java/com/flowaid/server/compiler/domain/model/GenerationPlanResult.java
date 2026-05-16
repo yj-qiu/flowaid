@@ -4,8 +4,8 @@ import java.util.List;
 
 public record GenerationPlanResult(
     boolean success,
-    List<PlanTask> tasks,
-    List<DiagnosticInfo> diagnostics
+    String message,
+    List<PlanTask> tasks
 ) {
     public record PlanTask(
         String fileId,
@@ -15,11 +15,11 @@ public record GenerationPlanResult(
         String relativePath
     ) {}
 
-    public static GenerationPlanResult failed(List<DiagnosticInfo> diagnostics) {
-        return new GenerationPlanResult(false, List.of(), diagnostics);
+    public static GenerationPlanResult failed(String message) {
+        return new GenerationPlanResult(false , message, List.of());
     }
 
     public static GenerationPlanResult succeeded(List<PlanTask> tasks) {
-        return new GenerationPlanResult(true, tasks, List.of());
+        return new GenerationPlanResult(true, "OK", tasks);
     }
 }

@@ -1,5 +1,7 @@
 package com.flowaid.server.filesystem.domain.model;
 
+import com.flowaid.server.filesystem.domain.model.vo.ResourceRef;
+
 import java.util.List;
 
 public class Folder extends Resource {

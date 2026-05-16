@@ -2,10 +2,10 @@ package com.flowaid.server.compiler.application.service;
 
 import com.flowaid.server.compiler.domain.model.CompileResult;
 import com.flowaid.server.compiler.domain.model.GenerateResult;
-import com.flowaid.server.compiler.domain.model.GenerationPlanResult;
 import com.flowaid.server.compiler.domain.service.CompilerService;
-import com.flowaid.server.compiler.infrastructure.CompilerConfig;
-import com.flowaid.server.filesystem.application.service.FileSystemService;
+import com.flowaid.server.compiler.interfaces.dto.CompileResultDto;
+import com.flowaid.server.compiler.interfaces.dto.GenerateResultDto;
+import com.flowaid.server.compiler.interfaces.dto.GenerationPlanResultDto;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -16,24 +16,28 @@ import org.springframework.stereotype.Service;
 public class CompilationAppService {
 
     private final CompilerService compilerService;
-    private final FileSystemService fileSystemService;
-    private final CompilerConfig compilerConfig;
 
-    public CompileResult compile() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public CompileResultDto compile() {
+        return CompileResultDto.from(compilerService.compile());
     }
 
-    public GenerationPlanResult plan() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public GenerationPlanResultDto plan() {
+        return GenerationPlanResultDto.from(compilerService.plan());
     }
 
-    public GenerateResult generate(String fileId) {
-        throw new UnsupportedOperationException("Not implemented yet.");
-
+    public GenerateResultDto generate() {
+        return GenerateResultDto.from(compilerService.generate());
     }
 
-    public GenerateResult compileAndGenerate() {
-        throw new UnsupportedOperationException("Not implemented yet.");
+    public GenerateResultDto generate(String fileId) {
+        return GenerateResultDto.from(compilerService.generate(fileId));
+    }
 
+    public GenerateResultDto compileAndGenerate() {
+        CompileResult compileResult = compilerService.compile();
+        if (!compileResult.success()) {
+            return GenerateResultDto.from(GenerateResult.failed("编译失败"));
+        }
+        return GenerateResultDto.from(compilerService.generate());
     }
 }

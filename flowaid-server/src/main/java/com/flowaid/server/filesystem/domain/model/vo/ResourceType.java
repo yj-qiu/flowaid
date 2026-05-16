@@ -1,4 +1,4 @@
-package com.flowaid.server.filesystem.domain.model;
+package com.flowaid.server.filesystem.domain.model.vo;
 
 import com.baomidou.mybatisplus.annotation.EnumValue;
 import lombok.AllArgsConstructor;

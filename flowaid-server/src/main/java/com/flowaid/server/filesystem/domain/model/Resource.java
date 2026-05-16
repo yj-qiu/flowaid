@@ -2,6 +2,7 @@ package com.flowaid.server.filesystem.domain.model;
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
+import com.flowaid.server.filesystem.domain.model.vo.ResourceType;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 

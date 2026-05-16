@@ -1,23 +1,32 @@
 package com.flowaid.server.compiler.domain.model;
 
-import com.flowaid.core.dsl.model.core.Diagnostic;
-
 import java.util.List;
 
 public record CompileResult(
-    boolean success,
-    List<String> moduleNames,
-    List<DiagnosticInfo> diagnostics
+        boolean success,
+        List<String> modules,
+        List<String> services,
+        List<String> controllers,
+        List<String> entities,
+        List<String> enums,
+        List<String> utils,
+        List<String> components,
+        List<DiagnosticInfo> diagnostics
 ) {
-    public static CompileResult failed() {
-        return new CompileResult(false, List.of(), List.of());
+    public static CompileResult success(
+            List<String> modules,
+            List<String> services,
+            List<String> controllers,
+            List<String> entities,
+            List<String> enums,
+            List<String> utils,
+            List<String> components,
+            List<DiagnosticInfo> diagnostics
+    ) {
+        return new CompileResult(true,  modules, services, controllers, entities, enums, utils, components, diagnostics);
     }
 
     public static CompileResult failed(List<DiagnosticInfo> diagnostics) {
-        return new CompileResult(false, List.of(), diagnostics);
-    }
-
-    public static CompileResult succeeded(List<String> moduleNames, List<DiagnosticInfo> diagnostics) {
-        return new CompileResult(true, moduleNames, diagnostics);
+        return new CompileResult(false, null, null, null, null, null, null, null, diagnostics);
     }
 }

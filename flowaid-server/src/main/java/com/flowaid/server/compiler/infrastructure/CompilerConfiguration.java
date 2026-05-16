@@ -1,30 +1,45 @@
 package com.flowaid.server.compiler.infrastructure;
 
+import com.flowaid.core.dsl.DslProcessor;
+import com.flowaid.core.dsl.FlowaidDslProcessor;
+import com.flowaid.core.engine.GenerationConfig;
 import com.flowaid.core.engine.renderer.FreeMarkerTemplateProvider;
 import com.flowaid.core.engine.renderer.TemplateProvider;
 import com.flowaid.server.compiler.domain.service.CodeGeneratorFactory;
-import com.flowaid.server.compiler.domain.service.CompilerService;
 import freemarker.template.Configuration;
 import freemarker.template.Template;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 
 import java.util.List;
 
 @org.springframework.context.annotation.Configuration
-@EnableConfigurationProperties(CompilerConfig.class)
 @Slf4j
 @RequiredArgsConstructor
 public class CompilerConfiguration {
 
-    private final CompilerConfig compilerConfig;
+    @Value("flowaid.compiler.base-package")
+    private String basePackage = "com.example";
+
+    @Value("flowaid.compiler.template-path")
+    private String templatePath = "templates";
 
     private static final List<String> TEMPLATE_NAMES = List.of(
             "entity", "request", "response", "enum", "mapper", "mapperXml",
             "service", "serviceImpl", "controller", "util", "component"
     );
+
+    @Bean
+    public DslProcessor dslProcessor() {
+        return new FlowaidDslProcessor();
+    }
+
+    @Bean
+    public GenerationConfig getGenerationConfig() {
+        return new GenerationConfig(basePackage); // TODO: 之后改为动态读取
+    }
 
     @Bean
     public TemplateProvider<Template> templateProvider() {
@@ -38,17 +53,12 @@ public class CompilerConfiguration {
         return new FreeMarkerCodeGeneratorFactory(templateProvider);
     }
 
-    @Bean
-    public CompilerService compilerService(CodeGeneratorFactory codeGeneratorFactory) {
-        return new CoreDslCompiler(codeGeneratorFactory);
-    }
-
     private void loadTemplates(FreeMarkerTemplateProvider provider) {
         try {
             Configuration cfg = new Configuration(Configuration.VERSION_2_3_33);
             cfg.setClassLoaderForTemplateLoading(
                     Thread.currentThread().getContextClassLoader(),
-                    "/" + compilerConfig.getTemplatePath()
+                    "/" + templatePath
             ); // TODO: 修正为从filesystem读取
             cfg.setDefaultEncoding("UTF-8");
 

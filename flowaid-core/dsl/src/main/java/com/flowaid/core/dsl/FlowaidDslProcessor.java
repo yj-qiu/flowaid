@@ -22,8 +22,8 @@ import java.util.*;
  * <h2>处理流程</h2>
  * <pre>
  *     输入: List&lt;FileMeta&gt; allFiles, Map&lt;FileMeta, String&gt; fileContents
- *            │
- *            ▼
+ *                  │
+ *                  ▼
  *     ┌─────────────────────────┐
  *     │ 1. DiscoveringPass      │  ANTLR4 解析 → AST → Node 树
  *     └────────────┬────────────┘
@@ -44,7 +44,7 @@ import java.util.*;
  *     └────────────┬────────────┘
  *                  │
  *                  ▼
- *              ModuleContext
+ *            ModuleContext
  * </pre>
  */
 public class FlowaidDslProcessor implements DslProcessor {
@@ -154,16 +154,7 @@ public class FlowaidDslProcessor implements DslProcessor {
 
     private Node parseContent(FileMeta meta, String content) {
         try {
-            CharStream charStream = CharStreams.fromString(content, meta.relativePath());
-
-            FlowaidDSLLexer lexer = new FlowaidDSLLexer(charStream);
-            CommonTokenStream tokens = new CommonTokenStream(lexer);
-            FlowaidDSLParser parser = new FlowaidDSLParser(tokens);
-            ParseTree tree = parser.flowaidFile();
-
-            if (parser.getNumberOfSyntaxErrors() > 0) {
-                throw new CompilationException("Syntax errors in: " + meta.relativePath());
-            }
+            ParseTree tree = antlrParseTree(meta, content);
 
             DiscoveringPass discovery = new DiscoveringPass(meta);
             Node root = discovery.visit(tree);
@@ -177,6 +168,21 @@ public class FlowaidDslProcessor implements DslProcessor {
             throw new CompilationException("Failed to parse file: " + meta.relativePath(), e);
         }
     }
+
+    private ParseTree antlrParseTree(FileMeta meta, String content) {
+        CharStream charStream = CharStreams.fromString(content, meta.relativePath());
+
+        FlowaidDSLLexer lexer = new FlowaidDSLLexer(charStream);
+        CommonTokenStream tokens = new CommonTokenStream(lexer);
+        FlowaidDSLParser parser = new FlowaidDSLParser(tokens);
+        ParseTree tree = parser.flowaidFile();
+
+        if (parser.getNumberOfSyntaxErrors() > 0) {
+            throw new CompilationException("Syntax errors in: " + meta.relativePath());
+        }
+
+        return tree;
+    };
 
     /**
      * 收集所有节点树中的诊断信息（WARNING 和 ERROR）。
