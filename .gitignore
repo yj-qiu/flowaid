@@ -8,3 +8,9 @@
 
 # build
 build/
+
+# worktrees
+.worktrees/
+
+# design docs (local working artifacts)
+docs/
