@@ -25,7 +25,6 @@ import java.util.Map;
 // TODO: 以下全部是内存操作，以后考虑持久化
 @Slf4j
 @RequiredArgsConstructor
-@Service
 public class CoreDslCompiler implements CompilerService {
 
     private static final String MODULES_FOLDER = "modules";

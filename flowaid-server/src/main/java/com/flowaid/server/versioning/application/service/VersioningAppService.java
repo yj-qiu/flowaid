@@ -4,6 +4,7 @@ import com.flowaid.server.versioning.domain.model.FilePath;
 import com.flowaid.server.versioning.domain.model.FileVersion;
 import com.flowaid.server.versioning.domain.service.VersionGuardService;
 import com.flowaid.server.versioning.interfaces.dto.VersionChainDto;
+import com.flowaid.server.versioning.interfaces.dto.VersionItemDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -27,7 +28,17 @@ public class VersioningAppService {
         FilePath filePath = new FilePath(path);
         List<FileVersion> versions = versionGuardService.listVersions(filePath, page, size);
         long total = versionGuardService.countVersions(filePath);
-        return VersionChainDto.from(path, versions, page, size, total);
+
+        List<VersionItemDto> items = versions.stream()
+                .map(v -> new VersionItemDto(
+                        v.id().value(),
+                        v.versionNumber(),
+                        v.parentId().value(),
+                        v.contentHash(),
+                        v.createdAt().toEpochMilli()
+                ))
+                .toList();
+        return new VersionChainDto(path, page, size, total, items);
     }
 
     public String getCurrentHeadVersionId(String path) {

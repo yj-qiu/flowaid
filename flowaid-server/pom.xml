@@ -13,8 +13,8 @@
     <artifactId>flowaid-server</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     
-    <name>flowaid-server</name>
-    <description>Flowaid 应用服务</description>
+    <name>Flowaid Server</name>
+    <description>应用服务</description>
 
     <properties>
         <java.version>17</java.version>

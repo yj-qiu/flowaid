@@ -1,7 +1,5 @@
 package com.flowaid.server.versioning.interfaces.dto;
 
-import com.flowaid.server.versioning.domain.model.FileVersion;
-
 import java.util.List;
 
 public class VersionChainDto {
@@ -17,20 +15,6 @@ public class VersionChainDto {
         this.size = size;
         this.total = total;
         this.versions = versions;
-    }
-
-    public static VersionChainDto from(String path, List<FileVersion> fileVersions,
-                                        int page, int size, long total) {
-        List<VersionItemDto> items = fileVersions.stream()
-                .map(v -> new VersionItemDto(
-                        v.id().value(),
-                        v.versionNumber(),
-                        v.parentId().value(),
-                        v.contentHash(),
-                        v.createdAt().toEpochMilli()
-                ))
-                .toList();
-        return new VersionChainDto(path, page, size, total, items);
     }
 
     public String getPath() { return path; }

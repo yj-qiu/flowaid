@@ -15,7 +15,7 @@ public class FileVersion {
     private final boolean isSnapshot;
     private final Instant createdAt;
 
-    FileVersion(VersionId id, FilePath path, long versionNumber, VersionId parentId,
+    public FileVersion(VersionId id, FilePath path, long versionNumber, VersionId parentId,
                  byte[] content, String contentHash, boolean isSnapshot, Instant createdAt) {
         this.id = id;
         this.path = path;
@@ -27,7 +27,7 @@ public class FileVersion {
         this.createdAt = createdAt;
     }
 
-    static FileVersion createNew(FilePath path, VersionId parentId,
+    public static FileVersion createNew(FilePath path, VersionId parentId,
                                   long versionNumber, byte[] content) {
         return new FileVersion(
                 VersionId.generate(),
