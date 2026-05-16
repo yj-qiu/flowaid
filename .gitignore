@@ -12,5 +12,5 @@ build/
 # worktrees
 .worktrees/
 
-# design docs (local working artifacts)
-docs/
+# 设计/工作流产物（本地，不追踪）
+docs/superpowers/

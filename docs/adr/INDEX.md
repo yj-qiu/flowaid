@@ -1,0 +1,32 @@
+# 架构决策记录（ADR）索引
+
+## 关于 ADR
+
+架构决策记录（Architecture Decision Record）用于记录项目中**有选项对比的关键设计决策**，回答"为什么选 A 不选 B"。
+
+每条 ADR 对应一个具体的决策点，包含上下文、选项、决策理由和被否决选项的原因。
+
+## ADR 列表
+
+| 编号 | 决策 | 来源 | 日期 |
+|------|------|------|------|
+| [ADR-001](./ADR-001-守卫代理模式.md) | Versioning 采用守卫代理模式 | Session 25 | 2026-05-16 |
+| [ADR-002](./ADR-002-BLOB文件内容字段类型.md) | 文件版本内容使用 BLOB | Session 25 | 2026-05-16 |
+| [ADR-003](./ADR-003-MyBatis-Plus选型.md) | Versioning 持久化使用 MyBatis-Plus | Session 25 | 2026-05-16 |
+| [ADR-004](./ADR-004-MVP不引入悲观锁.md) | MVP 不引入悲观锁 | Session 23/25 | 2026-05-16 |
+| [ADR-005](./ADR-005-4Pass-Pipeline.md) | DSL 编译采用 4-Pass Pipeline | Session 12 | 2026-04-29 |
+
+## 按模块分类
+
+### Versioning
+| 编号 | 决策 |
+|------|------|
+| ADR-001 | 守卫代理模式 |
+| ADR-002 | BLOB 字段类型 |
+| ADR-003 | MyBatis-Plus 选型 |
+| ADR-004 | MVP 不用悲观锁 |
+
+### DSL / Core
+| 编号 | 决策 |
+|------|------|
+| ADR-005 | 4-Pass Pipeline |
