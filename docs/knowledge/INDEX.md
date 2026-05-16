@@ -15,4 +15,5 @@
 | [Engine 代码生成架构](./Engine代码生成架构.md) | Adapter → Template Data → FreeMarker 三层 | flowaid-core/engine |
 | [CLI 架构与配置约定](./CLI架构与配置约定.md) | CLI 两层架构、三层配置体系、跨平台路径 | flowaid-cli |
 | [Server 测试策略](./Server测试策略.md) | Mockito 单元 + SpringBootTest 集成 + 冒烟三层 | flowaid-server |
+| [AI 不参与测试](./AI不参与测试.md) | AI 可以写测试代码，但不参与测试执行与调试过程 | 工具链 |
 | [Git 合并后 Windows 文件系统未同步](./Git合并后Windows文件系统未同步.md) | 合并后大量 deleted 假阳性的原因、修复与预防 | 工具链 |
