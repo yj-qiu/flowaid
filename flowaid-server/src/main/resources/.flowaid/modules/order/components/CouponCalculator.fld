@@ -1,9 +1,0 @@
-component CouponCalculator {
-    description: "优惠券计算组件 - 有状态，支持依赖注入";
-
-    method calculate(orderId: Long, couponIds: List<Long>): BigDecimal;
-
-    method validate(couponId: Long, orderAmount: BigDecimal): Boolean;
-
-    method findAvailable(customerId: String, orderAmount: BigDecimal): List<Coupon>;
-}

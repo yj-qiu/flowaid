@@ -1,7 +1,0 @@
-entity CreateOrderRequest {
-    customerId: String;
-    items: List<OrderItem>;
-    shippingAddress: Address;
-    paymentMethod: PaymentMethod = PaymentMethod.WECHAT;
-    remark: String;
-}

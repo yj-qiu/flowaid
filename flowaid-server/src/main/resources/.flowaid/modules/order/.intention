@@ -1,7 +1,0 @@
-# order/.intention - 模块内方法映射
-# 格式：module.service.method 或 module.util.method
-"计算订单金额" -> order.OrderUtil.calculateTotal
-"计算折扣" -> order.OrderUtil.calculateDiscount
-"生成订单号" -> order.OrderUtil.formatOrderNo
-"检查库存" -> order.InventoryChecker.check
-"验证优惠券" -> order.CouponCalculator.validate

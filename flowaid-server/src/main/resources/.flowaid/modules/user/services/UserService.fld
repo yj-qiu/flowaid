@@ -1,5 +1,0 @@
-service UserService {
-    description: "用户服务 - 处理支付、退款等业务";
-
-    method refundNotify(orderId: Long): void;
-}

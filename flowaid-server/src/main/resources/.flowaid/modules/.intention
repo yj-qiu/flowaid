@@ -1,6 +1,0 @@
-# modules/.intention - 全局自然语言到 API 接口的映射
-"我要退款" -> order.OrderController.refund
-"查询订单" -> order.OrderController.getOrder
-"创建订单" -> order.OrderController.create
-"取消订单" -> order.OrderController.cancel
-"更新订单状态" -> order.OrderController.updateStatus

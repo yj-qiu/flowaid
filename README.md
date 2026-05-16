@@ -187,19 +187,13 @@ graph TB
     subgraph Core["flowaid-core"]
         DSL["DSL 解析"]
         Gen["代码生成"]
-        Rev["Java 反向解析"]
-    end
-
-    subgraph AI["flowaid-ai"]
-        LLM["LLM 调用"]
-        Prompt["Prompt 工程"]
     end
 
     subgraph Server["flowaid-server"]
-        API["REST API"]
+        Ver["Versioning 守卫层"]
         File["文件管理"]
+        Comp["Compiler 建模服务"]
         Collab["多人协作"]
-        Modeling["建模服务"]
     end
 
     Web["flowaid-web (浏览器前端)"]
@@ -210,14 +204,12 @@ graph TB
     IDE --> Server
     CLI --> Server
     Server --> Core
-    Server --> AI
 ```
 
 | 模块             | 主要技术栈       | 职责                         |
 | -------------- | ----------- | -------------------------- |
-| flowaid-core   | Antlr + FreeMaker        | DSL 解析、代码生成、Java 反向解析    |
-| flowaid-ai     | LangChain   | LLM 调用、Prompt 工程、对话管理      |
-| flowaid-server | Spring Boot | API、文件管理、多人协作、建模服务、消除其他模块副作用    |
+| flowaid-core   | ANTLR 4 + FreeMaker        | DSL 解析、代码生成    |
+| flowaid-server | Spring Boot + MyBatis-Plus + SQLite | **Versioning 守卫**、文件管理、Compiler 建模、多人协作    |
 | flowaid-web    | Vue.js      | 浏览器前端                      |
 | flowaid-ide    | WebView     | IDE 插件（IntelliJ / VS Code） |
 | flowaid-cli    | Node.js     | 命令行工具                      |
@@ -263,7 +255,7 @@ project/
 
 ## 状态
 
-当前处于 **Phase 2: Server 服务** 开发阶段。
+当前处于 **Phase 2: Server 服务** 开发阶段（Task 4 已完成）。
 
 ### Phase 1 进度 ✅ 完成
 
@@ -277,10 +269,11 @@ project/
 
 | Task | 内容 | 状态 |
 | --- | --- | --- |
-| Task 1 | 项目初始化 | ⏳ 待开始 |
-| Task 2 | 文件管理 + DSL + 生成 + 冲突检测 | ⏳ 待开始 |
-| Task 3 | REST API 层 | ⏳ 待开始 |
-| Task 4 | CLI 框架 | ⏳ 待开始 |
+| Task 1 | 项目初始化 | ✅ 完成 |
+| Task 2 | 文件管理（filesystem 模块） | ✅ 完成 |
+| Task 3 | 建模服务层（Editor + Compiler） | ✅ 完成 |
+| Task 4 | 版本控制（versioning 模块） | ✅ 完成 |
+| Task 5 | CLI 框架 | ⏳ 待开始 |
 
 ### Phase 3-5 进度
 

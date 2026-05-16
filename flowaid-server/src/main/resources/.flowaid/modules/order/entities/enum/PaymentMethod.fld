@@ -1,8 +1,0 @@
-enum PaymentMethod [
-    WECHAT, 
-    ALIPAY, 
-    BANK_CARD, 
-    CREDIT_CARD, 
-    POINTS, 
-    MIXED,
-];

@@ -1,5 +1,0 @@
-project:
-  name: flowaid
-  package: com.flowaid
-output:
-  path: src/main/java
