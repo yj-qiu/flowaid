@@ -1,5 +1,6 @@
 @ApplicationModule(
-        allowedDependencies = {"filesystem :: service", "filesystem :: dto", "filesystem :: vo"}
+        allowedDependencies = {"filesystem :: service", "filesystem :: dto", "filesystem :: vo",
+                               "versioning :: service", "versioning :: dto"}
 )
 package com.flowaid.server.compiler;
 

@@ -5,6 +5,10 @@ spring:
     type: com.zaxxer.hikari.HikariDataSource
     driver-class-name: org.sqlite.JDBC
     url: jdbc:sqlite:D:\sqlite\flwoaid.db
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
 
 flowaid:
   filesystem:
