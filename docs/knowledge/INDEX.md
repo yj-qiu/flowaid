@@ -13,3 +13,4 @@
 | [4-Pass Pipeline 架构](./4PassPipeline架构.md) | DSL 解析的四个阶段及每个 Pass 的职责 | flowaid-core/dsl |
 | [Versioning 模块](./Versioning模块.md) | 守卫代理模式、读写流程、数据库表、API | flowaid-server/versioning |
 | [Engine 代码生成架构](./Engine代码生成架构.md) | Adapter → Template Data → FreeMarker 三层 | flowaid-core/engine |
+| [Git 合并后 Windows 文件系统未同步](./Git合并后Windows文件系统未同步.md) | 合并后大量 deleted 假阳性的原因、修复与预防 | 工具链 |
