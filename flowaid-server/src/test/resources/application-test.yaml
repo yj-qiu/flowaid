@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:sqlite:file:flowaid-test-${random.uuid}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+flowaid:
+  compiler:
+    base-package: com.example
+    template-path: templates

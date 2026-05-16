@@ -10,7 +10,7 @@ import java.nio.file.Paths;
 @Configuration
 public class FileSystemConfiguration {
 
-    @Value("flowaid.filesystem.root-path")
+    @Value("${flowaid.filesystem.root-path}")
     private String rootPath;
 
     @Bean

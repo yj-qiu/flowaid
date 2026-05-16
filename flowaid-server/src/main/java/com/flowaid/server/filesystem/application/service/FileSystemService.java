@@ -59,7 +59,7 @@ public class FileSystemService {
         List<ResourceItemDto> result = new ArrayList<>();
 
         for (ResourceRef child : folder.listChildren()) {
-            String childPath = path + "/" + child.name();
+            String childPath = path.isEmpty() ? child.name() : path + "/" + child.name();
             result.add(new ResourceItemDto(
                 child.name(),
                 child.type(),
@@ -80,7 +80,7 @@ public class FileSystemService {
     }
 
     public void walk(String path, Consumer<ResourceItemDto> action) {
-        walkRecursive(path).forEach(action);
+        walk(path).forEach(action);
     }
 
     private List<ResourceItemDto> walkRecursive(String path) {
@@ -89,7 +89,7 @@ public class FileSystemService {
         Folder folder = folderRepository.read(path);
 
         for (ResourceRef child : folder.listChildren()) {
-            String childPath = path + "/" + child.name();
+            String childPath = path.isEmpty() ? child.name() : path + "/" + child.name();
 
             ResourceItemDto dto = new ResourceItemDto(
                 child.name(),

@@ -39,11 +39,12 @@ public class VersioningController {
         ),
         @ApiResponse(responseCode = "404", description = "文件不存在")
     })
-    @GetMapping("/files/{*path}/content")
+    @GetMapping("/files/content/{*path}")
     public ResponseEntity<byte[]> readContent(
-        @Parameter(description = "文件路径", example = "/modules/order/entities/Order.fld")
+        @Parameter(description = "文件路径", example = "modules/order/entities/Order.fld")
         @PathVariable String path
     ) {
+        path = normalizePath(path);
         byte[] content = versioningAppService.readContent(path);
         String versionId = versioningAppService.getCurrentHeadVersionId(path);
         return ResponseEntity.ok()
@@ -65,13 +66,14 @@ public class VersioningController {
             description = "版本冲突：baseVersionId 不是最新版本"
         )
     })
-    @PostMapping("/files/{*path}/content")
+    @PostMapping("/files/content/{*path}")
     public void writeContent(
-        @Parameter(description = "文件路径", example = "/modules/order/entities/Order.fld")
+        @Parameter(description = "文件路径", example = "modules/order/entities/Order.fld")
         @PathVariable String path,
 
         @Valid @RequestBody WriteContentRequest request
     ) {
+        path = normalizePath(path);
         byte[] decodedContent = Base64.getDecoder().decode(request.getContent());
         versioningAppService.writeContent(path, decodedContent, request.getBaseVersionId());
     }
@@ -91,9 +93,9 @@ public class VersioningController {
         ),
         @ApiResponse(responseCode = "404", description = "文件不存在")
     })
-    @GetMapping("/files/{*path}/versions")
+    @GetMapping("/files/versions/{*path}")
     public VersionChainDto listVersions(
-        @Parameter(description = "文件路径", example = "/modules/order/entities/Order.fld")
+        @Parameter(description = "文件路径", example = "modules/order/entities/Order.fld")
         @PathVariable String path,
 
         @Parameter(description = "页码（从 1 开始）")
@@ -102,7 +104,15 @@ public class VersioningController {
         @Parameter(description = "每页数量")
         @RequestParam(defaultValue = "20") int size
     ) {
+        path = normalizePath(path);
         return versioningAppService.getVersionHistory(path, page, size);
+    }
+
+    private static String normalizePath(String path) {
+        if (path != null && path.startsWith("/")) {
+            return path.substring(1);
+        }
+        return path;
     }
 
     @ExceptionHandler(VersionConflictException.class)

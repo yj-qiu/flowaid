@@ -4,7 +4,7 @@ spring:
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
     driver-class-name: org.sqlite.JDBC
-    url: jdbc:sqlite:D:\sqlite\flwoaid.db
+    url: jdbc:sqlite:D:\sqlite\flowaid.db
   sql:
     init:
       mode: always

@@ -20,10 +20,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CompilerConfiguration {
 
-    @Value("flowaid.compiler.base-package")
+    @Value("${flowaid.compiler.base-package}")
     private String basePackage = "com.example";
 
-    @Value("flowaid.compiler.template-path")
+    @Value("${flowaid.compiler.template-path}")
     private String templatePath = "templates";
 
     private static final List<String> TEMPLATE_NAMES = List.of(

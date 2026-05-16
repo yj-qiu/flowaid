@@ -7,7 +7,6 @@ public class WriteContentRequest {
     @NotBlank
     private String content;
 
-    @NotBlank
     private String baseVersionId;
 
     public String getContent() { return content; }

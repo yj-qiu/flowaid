@@ -14,6 +14,6 @@ import org.springframework.modulith.NamedInterface;
 public class CreateFolderRequest {
 
     @NotBlank(message = "文件夹路径不能为空")
-    @Schema(description = "文件夹路径", example = "/docs/new_folder", requiredMode = Schema.RequiredMode.REQUIRED)
+    @Schema(description = "文件夹路径", example = "docs/new_folder", requiredMode = Schema.RequiredMode.REQUIRED)
     private String path;
 }

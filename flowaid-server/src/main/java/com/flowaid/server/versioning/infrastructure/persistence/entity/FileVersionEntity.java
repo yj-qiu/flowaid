@@ -1,8 +1,10 @@
 package com.flowaid.server.versioning.infrastructure.persistence.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import org.apache.ibatis.type.ByteArrayTypeHandler;
 
 @TableName("file_versions")
 public class FileVersionEntity {
@@ -11,6 +13,7 @@ public class FileVersionEntity {
     private String path;
     private Long versionNumber;
     private String parentId;
+    @TableField(typeHandler = ByteArrayTypeHandler.class)
     private byte[] content;
     private String contentHash;
     private Integer isSnapshot;

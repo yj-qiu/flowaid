@@ -47,6 +47,7 @@ public class FileSystemController {
         @Parameter(description = "文件夹路径", example = "/docs")
         @PathVariable String path
     ) {
+        path = normalizePath(path);
         Folder folder = fileSystemService.readFolder(path);
         return toFolderDto(folder);
     }
@@ -92,6 +93,7 @@ public class FileSystemController {
         @Parameter(description = "文件夹路径", example = "/docs/old_folder")
         @PathVariable String path
     ) {
+        path = normalizePath(path);
         fileSystemService.deleteFolder(path);
     }
 
@@ -105,6 +107,7 @@ public class FileSystemController {
         @ApiResponse(responseCode = "404", description = "源文件夹不存在")
     })
     @PatchMapping("/directories/{*oldPath}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void moveDirectory(
         @Parameter(description = "原文件夹路径", example = "/docs/old_folder")
         @PathVariable String oldPath,
@@ -112,6 +115,7 @@ public class FileSystemController {
         @Valid
         @RequestBody MoveRequest request
     ) {
+        oldPath = normalizePath(oldPath);
         fileSystemService.moveFolder(oldPath, request.getNewPath());
     }
 
@@ -155,6 +159,7 @@ public class FileSystemController {
         @Parameter(description = "文件路径", example = "/docs/old_file.txt")
         @PathVariable String path
     ) {
+        path = normalizePath(path);
         fileSystemService.deleteFile(path);
     }
 
@@ -168,6 +173,7 @@ public class FileSystemController {
         @ApiResponse(responseCode = "404", description = "源文件不存在")
     })
     @PatchMapping("/files/{*oldPath}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void moveFile(
         @Parameter(description = "原文件路径", example = "/docs/old_file.txt")
         @PathVariable String oldPath,
@@ -175,7 +181,16 @@ public class FileSystemController {
         @Valid
         @RequestBody MoveRequest request
     ) {
-        fileSystemService.moveFile(oldPath, request.getNewPath());
+        oldPath = normalizePath(oldPath);
+        String newPath = normalizePath(request.getNewPath());
+        fileSystemService.moveFile(oldPath, newPath);
+    }
+
+    private static String normalizePath(String path) {
+        if (path != null && path.startsWith("/")) {
+            return path.substring(1);
+        }
+        return path;
     }
 
     private FolderDto toFolderDto(Folder folder) {

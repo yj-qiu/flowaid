@@ -10,10 +10,10 @@ import lombok.Data;
 @AllArgsConstructor
 public class Resource {
     @TableId(type = IdType.ASSIGN_ID)
-    private long id;
+    private Long id;
 
     /** 父文件夹ID */
-    private long parentId;
+    private Long parentId;
 
     /** 映射物理路径 */
     private String path;

@@ -222,14 +222,14 @@ public class LocalFileSystemFolderRepository implements FolderRepository {
     private String getParentPath(String path) {
         int lastSlash = path.lastIndexOf('/');
         if (lastSlash <= 0) {
-            return "/";
+            return "";
         }
         return path.substring(0, lastSlash);
     }
 
     private String getChildPath(String parentPath, String originalPath) {
-        if ("/".equals(parentPath)) {
-            return originalPath.startsWith("/") ? originalPath : "/" + originalPath;
+        if (parentPath.isEmpty()) {
+            return originalPath;
         }
         return parentPath + originalPath.substring(originalPath.lastIndexOf('/'));
     }
