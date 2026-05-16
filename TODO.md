@@ -17,7 +17,8 @@
 ### cli
 | 待办 | 来源 | 优先级 | 状态 |
 |------|------|--------|------|
-| CLI 框架（Phase 2 Task 5） | Session 20/25 | 中 | ⏳ |
+| CLI 框架（Phase 2 Task 5） | Session 20/25 | 中 | ✅ |
+| Client 层（REST API 封装，Phase 3+） | Session 27 | 低 | ⏳ |
 
 ### ui
 | 待办 | 来源 | 优先级 | 状态 |
@@ -47,11 +48,11 @@
 |------|------|------|
 | Compiler 引入 Compilation 聚合根 | compiler | 23/25 |
 | 三路合并算法 | versioning | 23/25 |
-| CLI 框架 | cli | 20/25 |
 
 ### 低
 | 待办 | 模块 | 来源 |
 |------|------|------|
+| Client 层（REST API 封装） | cli | 27 |
 | 悲观锁 | versioning | 23/25 |
 | Web 端 | ui | 02/25 |
 | 用户认证系统 | auth | 23/25 |

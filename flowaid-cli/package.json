@@ -1,0 +1,13 @@
+{
+  "name": "flowaid-cli",
+  "version": "1.0.0",
+  "description": "Flowaid 命令行工具与客户端",
+  "main": "index.js",
+  "type": "commonjs",
+  "bin": {
+    "flowaid": "./bin/flowaid"
+  },
+  "dependencies": {
+    "commander": "14.0.3"
+  }
+}

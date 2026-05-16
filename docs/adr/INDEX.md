@@ -15,8 +15,16 @@
 | [ADR-003](./ADR-003-MyBatis-Plus选型.md) | Versioning 持久化使用 MyBatis-Plus | Session 25 | 2026-05-16 |
 | [ADR-004](./ADR-004-MVP不引入悲观锁.md) | MVP 不引入悲观锁 | Session 23/25 | 2026-05-16 |
 | [ADR-005](./ADR-005-4Pass-Pipeline.md) | DSL 编译采用 4-Pass Pipeline | Session 12 | 2026-04-29 |
+| [ADR-006](./ADR-006-CLI分层架构.md) | CLI 采用 Manager + Client 两层架构 | Session 27 | 2026-05-16 |
+| [ADR-007](./ADR-007-三层配置体系.md) | CLI/Server 三层配置体系 | Session 27 | 2026-05-16 |
 
 ## 按模块分类
+
+### CLI
+| 编号 | 决策 |
+|------|------|
+| ADR-006 | Manager + Client 两层架构 |
+| ADR-007 | 三层配置体系 |
 
 ### Versioning
 | 编号 | 决策 |
