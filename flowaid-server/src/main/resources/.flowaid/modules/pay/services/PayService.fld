@@ -1,0 +1,15 @@
+service PayService {
+    description: "支付服务 - 处理支付、退款等业务";
+
+    method pay(orderId: Long, paymentMethod: String): Boolean {
+        description: "发起支付";
+        business: "||调用支付渠道||，||记录支付流水||";
+    }
+
+    method refund(orderId: Long, amount: BigDecimal): Boolean {
+        description: "处理退款";
+        business: "||验证退款金额||，||调用支付渠道退款||，||更新退款状态||";
+    }
+
+    method queryStatus(orderId: Long): String;
+}

@@ -1,0 +1,9 @@
+util IdGenerator {
+    description: "ID生成工具类";
+
+    method generateOrderNo(): String;
+
+    method generateRefundNo(): String;
+
+    method generateUUID(): String;
+}

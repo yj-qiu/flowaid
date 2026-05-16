@@ -1,0 +1,13 @@
+service BaseService {
+    description: "基础服务 - 提供通用的 CRUD 操作";
+
+    method findById(id: Long): BaseEntity;
+
+    method findAll(): List<BaseEntity>;
+
+    method save(ent: BaseEntity): Boolean;
+
+    method delete(id: Long): Boolean;
+
+    method count(): Long;
+}

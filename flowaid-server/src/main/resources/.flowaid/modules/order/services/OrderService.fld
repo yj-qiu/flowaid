@@ -1,0 +1,36 @@
+service OrderService {
+    description: "订单核心服务 - 处理订单全生命周期业务逻辑";
+
+    method create(request: {customerId: String; items: List<OrderItem>; paymentMethod: PaymentMethod;}): Order {
+        description: "创建新订单";
+        business: "检查商品库存，验证用户权限，||计算订单金额||，||发起支付||";
+    }
+
+    method findById(orderId: Long): Order;
+
+    method updateStatus(orderId: Long, status: OrderStatus): Boolean {
+        description: "更新订单状态";
+        business: "验证状态转换合法性，||记录状态变更日志||";
+    }
+
+    method cancel(orderId: Long, reason: String): Boolean {
+        description: "取消订单";
+        business: "检查订单状态，||退回库存||，||发送取消通知||";
+    }
+
+    method refund(orderId: Long, request: RefundRequest): RefundResponse {
+        description: "处理退款请求";
+        business: "
+            验证订单状态和退款金额
+            |检查退款资格|
+            ||调用支付服务退款||
+            |更新库存|
+            ||发送退款通知给用户||
+        ";
+        calls: [UserService.checkRefund, pay.PayService.refund, ProductService.refreshStock, user.UserService.refundNotify];
+    }
+
+    method findByStatus(status: OrderStatus): List<Order>;
+
+    method search(criteria: {customerId: String; status: OrderStatus; startDate: LocalDate; endDate: LocalDate;}): List<Order>;
+}
