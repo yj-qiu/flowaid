@@ -93,4 +93,14 @@ function handleError(err) {
   process.exit(1);
 }
 
+process.on('SIGINT', async () => {
+  console.log('\n正在关闭...');
+  try {
+    await serverManager.stop();
+  } catch {
+    // server may not be running, ignore
+  }
+  process.exit(0);
+});
+
 program.parse(process.argv);

@@ -28,7 +28,7 @@ class CoreVersionGuardServiceIntegrationTest {
 
     @BeforeEach
     void setup() {
-        String ns = UUID.randomUUID().toString().substring(0, 8);
+        String ns = UUID.randomUUID().toString();
         basePath = "/test-" + ns;
         testFilePath = basePath + "/hello.fld";
         filePath = new FilePath(testFilePath);

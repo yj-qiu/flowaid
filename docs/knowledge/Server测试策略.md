@@ -17,7 +17,7 @@
 
 1. **测试隔离**: 集成测试和冒烟测试使用 `@DirtiesContext(classMode = BEFORE_CLASS)` + `@DynamicPropertySource` 配置独立的 SQLite 文件和文件系统根目录
 2. **统一 Profile**: 所有 SpringBootTest 使用 `@ActiveProfiles("test")`
-3. **动态属性**: 使用 `UUID.randomUUID().toString().substring(0, 8)` 生成测试 ID，确保并行执行不冲突
+3. **动态属性**: 使用 `UUID.randomUUID().toString()` 生成测试 ID，确保并行执行不冲突
 4. **目录结构**: 测试类按被测层分包，与主代码包结构对齐
 
 ## 示例

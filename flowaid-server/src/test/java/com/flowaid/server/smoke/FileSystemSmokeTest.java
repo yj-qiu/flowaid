@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.annotation.DirtiesContext;
@@ -27,7 +28,7 @@ class FileSystemSmokeTest {
 
     @BeforeEach
     void setup() {
-        String ns = UUID.randomUUID().toString().substring(0, 8);
+        String ns = UUID.randomUUID().toString();
         dirNoSlash = "smoke-" + ns;
         fileNoSlash = dirNoSlash + "/hello.fld";
     }
@@ -46,7 +47,14 @@ class FileSystemSmokeTest {
                 "/files/directories/{path}", String.class, dirNoSlash);
         assertThat(readDir.getStatusCode()).isEqualTo(HttpStatus.OK);
 
-        rest.delete("/files/files/{path}", fileNoSlash);
-        rest.delete("/files/directories/{path}", dirNoSlash);
+        var deleteFile = rest.exchange(
+                "/files/files/" + fileNoSlash, HttpMethod.DELETE, null,
+                Void.class);
+        assertThat(deleteFile.getStatusCode()).isEqualTo(HttpStatus.NO_CONTENT);
+
+        var deleteDir = rest.exchange(
+                "/files/directories/" + dirNoSlash, HttpMethod.DELETE, null,
+                Void.class);
+        assertThat(deleteDir.getStatusCode()).isEqualTo(HttpStatus.NO_CONTENT);
     }
 }

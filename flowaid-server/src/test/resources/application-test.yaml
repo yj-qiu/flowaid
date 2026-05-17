@@ -1,12 +1,14 @@
 spring:
   datasource:
-    url: jdbc:sqlite:file:flowaid-test-${random.uuid}
+    url: jdbc:sqlite:target/flowaid-test-${random.uuid}
   sql:
     init:
       mode: always
       schema-locations: classpath:schema.sql
 
 flowaid:
+  filesystem:
+    root-path: target/test-filesystem
   compiler:
     base-package: com.example
     template-path: templates

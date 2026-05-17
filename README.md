@@ -255,7 +255,7 @@ project/
 
 ## 状态
 
-当前处于 **Phase 2: Server 服务** 开发阶段（Task 4 已完成）。
+当前处于 **Phase 2: Server 服务 ✅ 已完成**。
 
 ### Phase 1 进度 ✅ 完成
 
@@ -265,7 +265,7 @@ project/
 | Task 2 | DSL 解析器 | ✅ 完成 |
 | Task 3 | 代码生成器 | ✅ 完成 |
 
-### Phase 2 进度
+### Phase 2 进度 ✅ 完成
 
 | Task | 内容 | 状态 |
 | --- | --- | --- |
@@ -273,7 +273,7 @@ project/
 | Task 2 | 文件管理（filesystem 模块） | ✅ 完成 |
 | Task 3 | 建模服务层（Editor + Compiler） | ✅ 完成 |
 | Task 4 | 版本控制（versioning 模块） | ✅ 完成 |
-| Task 5 | CLI 框架 | ⏳ 待开始 |
+| Task 5 | CLI 框架 | ✅ 完成 |
 
 ### Phase 3-5 进度
 

@@ -24,13 +24,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 @DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_CLASS)
 class CoreDslCompilerIntegrationTest {
 
-    private static final String TEST_ID = UUID.randomUUID().toString().substring(0, 8);
-    private static final String ROOT_PATH = "target/flowaid-test-" + TEST_ID;
+    private static final String TEST_ID = UUID.randomUUID().toString();
+    private static final String ROOT_PATH = "target/flowaid-test-fs-" + TEST_ID;
 
     @DynamicPropertySource
     static void configureProperties(DynamicPropertyRegistry registry) {
         registry.add("flowaid.filesystem.root-path", () -> ROOT_PATH);
-        registry.add("spring.datasource.url", () -> "jdbc:sqlite:file:flowaid-test-" + TEST_ID);
+        registry.add("spring.datasource.url", () -> "jdbc:sqlite:target/flowaid-test-db-" + TEST_ID);
     }
 
     @Autowired private CompilationAppService appService;

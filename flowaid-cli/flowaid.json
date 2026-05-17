@@ -1,0 +1,6 @@
+{
+  "server": {
+    "jarPath": "../flowaid-server/target/flowaid-server-1.0.0-SNAPSHOT.jar",
+    "port": 8080
+  }
+}

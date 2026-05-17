@@ -11,6 +11,8 @@ const {
   FlowaidCliServerNotRunningError
 } = require('./errors');
 
+const GRACEFUL_TIMEOUT = 10000;
+
 function getStateDir() {
   const stateDir = getDefaultStateDir();
   fs.mkdirSync(stateDir, { recursive: true });
@@ -35,31 +37,45 @@ function checkPort(port) {
       server.close();
       resolve(true);
     });
-    server.listen(port, '127.0.0.1');
+    server.listen(port, 'localhost');
   });
 }
 
 function waitForHealth(url, timeout) {
   const startTime = Date.now();
+  let lastLog = 0;
+  let resolved = false;
   return new Promise((resolve, reject) => {
     function poll() {
+      if (resolved) return;
       const elapsed = (Date.now() - startTime) / 1000;
       if (elapsed >= timeout) {
+        console.log('  \u2716 等待超时，服务未能按时就绪');
         reject(new Error('timeout'));
         return;
       }
 
+      const seconds = Math.floor(elapsed);
+      if (seconds > lastLog) {
+        lastLog = seconds;
+        const dots = '.'.repeat(Math.min(seconds, 20));
+        process.stdout.write(`  \u231B 等待服务就绪... (${seconds}s)${dots}\r`);
+      }
+
       const req = http.get(url, (res) => {
         if (res.statusCode >= 200 && res.statusCode < 400) {
+          resolved = true;
           resolve();
         } else {
           setTimeout(poll, 1000);
         }
       });
-      req.on('error', () => setTimeout(poll, 1000));
+      req.on('error', () => {
+        if (!resolved) setTimeout(poll, 1000);
+      });
       req.setTimeout(3000, () => {
         req.destroy();
-        setTimeout(poll, 1000);
+        if (!resolved) setTimeout(poll, 1000);
       });
     }
     poll();
@@ -104,6 +120,24 @@ function isProcessRunning(pid) {
   }
 }
 
+function waitForProcessExit(pid, timeout) {
+  const startTime = Date.now();
+  return new Promise((resolve) => {
+    function poll() {
+      if (!isProcessRunning(pid)) {
+        resolve(true);
+        return;
+      }
+      if (Date.now() - startTime >= timeout) {
+        resolve(false);
+        return;
+      }
+      setTimeout(poll, 200);
+    }
+    poll();
+  });
+}
+
 async function start(options) {
   const { jarPath, port = 8080, javaOpts = '', timeout = 30 } = options;
 
@@ -116,9 +150,18 @@ async function start(options) {
     throw new FlowaidCliPortInUseError(port);
   }
 
+  console.log('正在启动 flowaid-server...');
+  console.log('');
+
   const logDir = getLogDir();
   const outLog = fs.openSync(path.join(logDir, 'server.log'), 'a');
   const errLog = fs.openSync(path.join(logDir, 'server-error.log'), 'a');
+
+  console.log(`  JAR: ${jarPath}`);
+  console.log(`  端口: ${port}`);
+  console.log(`  日志: ${path.join(logDir, 'server.log')}`);
+  console.log(`  健康检查: http://localhost:${port}/actuator/health`);
+  console.log('');
 
   const args = ['-jar', jarPath, `--server.port=${port}`];
   if (javaOpts) {
@@ -130,7 +173,7 @@ async function start(options) {
     detached: false
   });
 
-  const healthUrl = `http://127.0.0.1:${port}/api/swagger-ui/index.html`;
+  const healthUrl = `http://localhost:${port}/actuator/health`;
 
   try {
     await waitForHealth(healthUrl, timeout);
@@ -159,16 +202,29 @@ async function stop() {
     return true;
   }
 
+  const { pid, port } = info;
+  console.log(`正在停止 flowaid-server (PID ${pid})...`);
+
   try {
     if (os.platform() === 'win32') {
-      require('child_process').execSync(`taskkill /PID ${info.pid} /T /F`, {
+      require('child_process').execSync(`taskkill /PID ${pid} /T`, {
         stdio: 'ignore'
       });
     } else {
-      process.kill(info.pid, 'SIGTERM');
-      await new Promise((resolve) => setTimeout(resolve, 5000));
-      if (isProcessRunning(info.pid)) {
-        process.kill(info.pid, 'SIGKILL');
+      process.kill(pid, 'SIGTERM');
+    }
+
+    const exited = await waitForProcessExit(pid, GRACEFUL_TIMEOUT);
+    if (exited) {
+      console.log('  服务已正常停止');
+    } else {
+      console.log(`  等待超时 (${GRACEFUL_TIMEOUT / 1000}s)，强制执行...`);
+      if (os.platform() === 'win32') {
+        require('child_process').execSync(`taskkill /PID ${pid} /T /F`, {
+          stdio: 'ignore'
+        });
+      } else {
+        process.kill(pid, 'SIGKILL');
       }
     }
   } catch { /* process already stopped */ }

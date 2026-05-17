@@ -17,7 +17,7 @@ class LocalFileSystemRepositoryIntegrationTest {
     @Autowired private FileSystemService fileSystemService;
 
     private static String ns(String prefix) {
-        return prefix + "-" + UUID.randomUUID().toString().substring(0, 8);
+        return prefix + "-" + UUID.randomUUID();
     }
 
     @Test

@@ -33,7 +33,7 @@ class VersioningSmokeTest {
 
     @BeforeEach
     void setup() {
-        String ns = UUID.randomUUID().toString().substring(0, 8);
+        String ns = UUID.randomUUID().toString();
         dirNoSlash = "smoke-v-" + ns;
         fileNoSlash = dirNoSlash + "/test.fld";
         rest.postForEntity("/files/directories", Map.of("path", dirNoSlash), Void.class);
