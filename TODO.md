@@ -5,8 +5,7 @@
 ### compiler
 | 待办 | 来源 | 优先级 | 状态 |
 |------|------|--------|------|
-| Compiler 注入 VersioningAppService 替换直接读文件 | Session 23/25 | **高** | ✅ |
-| Compiler 引入 Compilation 聚合根 | Session 23/25 | 中 | ✅ |
+| plan 路径解析（`resolveGenerationPath()` 返回空字符串） | Session 26 | 低 | ⏳ |
 
 ### versioning
 | 待办 | 来源 | 优先级 | 状态 |
@@ -17,7 +16,6 @@
 ### cli
 | 待办 | 来源 | 优先级 | 状态 |
 |------|------|--------|------|
-| CLI 框架（Phase 2 Task 5） | Session 20/25 | 中 | ✅ |
 | Client 层（REST API 封装，Phase 3+） | Session 27 | 低 | ⏳ |
 
 ### ui
