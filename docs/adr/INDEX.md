@@ -19,6 +19,9 @@
 | [ADR-007](./ADR-007-三层配置体系.md) | CLI/Server 三层配置体系 | Session 27 | 2026-05-16 |
 | [ADR-008](./ADR-008-Compilation聚合根状态机.md) | Compiler 引入 Compilation 聚合根状态机 | Session 26 | 2026-05-16 |
 | [ADR-009](./ADR-009-Server三层测试策略.md) | Server 模块三层测试策略 | Session 28 | 2026-05-17 |
+| [ADR-011](./ADR-011-编辑器悬浮卡片布局.md) | 编辑器悬浮卡片布局 | Session 29 | 2026-05-17 |
+| [ADR-012](./ADR-012-PROVIDED模板生成策略.md) | PROVIDED 模板仅在 common 模块生成一次 | Session 30 | 2026-05-18 |
+| [ADR-013](./ADR-013-CallReference两段式自动提升.md) | CallReference 两段式引用自动提升为三段式 | Session 30 | 2026-05-18 |
 
 ## 按模块分类
 

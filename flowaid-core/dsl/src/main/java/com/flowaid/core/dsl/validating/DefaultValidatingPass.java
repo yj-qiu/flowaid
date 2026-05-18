@@ -100,8 +100,11 @@ public class DefaultValidatingPass implements ValidatingPass {
         UtilCallsValidator utilCallsValidator = new UtilCallsValidator(); // 工具类调用校验
         register(utilCallsValidator, ValidatingEvent.UtilVisited.class);
 
-        UndeclaredFileValidator undeclaredFileValidator = new UndeclaredFileValidator(); // 未声明文件校验
+        UndeclaredFileValidator undeclaredFileValidator = new UndeclaredFileValidator();
         register(undeclaredFileValidator, ValidatingEvent.ModuleVisited.class);
+
+        UnresolvedReferenceValidator unresolvedReferenceValidator = new UnresolvedReferenceValidator();
+        register(unresolvedReferenceValidator, ValidatingEvent.NodeVisited.class);
     }
 
     /**

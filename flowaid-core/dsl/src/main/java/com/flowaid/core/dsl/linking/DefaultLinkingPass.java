@@ -274,10 +274,23 @@ public class DefaultLinkingPass implements LinkingPass {
                 resolveInChildScope(fileRef, methodRef, moduleScope); // 解析方法
             }
         } else if (fileRef != null) {
-            // 2段引用：file.method，从当前 parent scope 查找
             SymbolTable moduleScope = currentScope.getParent() != null ? currentScope.getParent() : currentScope;
-            resolveInScope(fileRef, FlowaidFile.class, moduleScope); // 解析文件
-            resolveInChildScope(fileRef, methodRef, moduleScope); // 解析方法
+            resolveInScope(fileRef, FlowaidFile.class, moduleScope);
+            resolveInChildScope(fileRef, methodRef, moduleScope);
+            String currentModuleName = moduleScope.getScopeName().orElse(null);
+            if (currentModuleName != null) {
+                ModuleFile currentModule = context.getModule(currentModuleName).orElse(null);
+                if (currentModule != null) {
+                    Reference<ModuleFile> promotedModuleRef = Reference.single(
+                            currentModuleName,
+                            callRef.fileMeta(),
+                            callRef.range(),
+                            ModuleFile.class
+                    );
+                    promotedModuleRef.resolve(currentModule);
+                    callRef.setModule(promotedModuleRef);
+                }
+            }
         }
 
     }
