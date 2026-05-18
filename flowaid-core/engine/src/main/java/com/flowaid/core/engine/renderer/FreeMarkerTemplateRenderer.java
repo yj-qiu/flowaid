@@ -1,9 +1,9 @@
 package com.flowaid.core.engine.renderer;
 
+import com.flowaid.core.engine.template.ProvidedData;
 import freemarker.template.Template;
 
 import java.io.StringWriter;
-import java.util.HashMap;
 import java.util.Map;
 
 import com.flowaid.core.engine.GenerationException;
@@ -19,7 +19,12 @@ public class FreeMarkerTemplateRenderer implements TemplateRenderer {
 
     @Override
     public String render(Record data) {
-        String templateName = toTemplateId(data.getClass().getSimpleName());
+        String templateName;
+        if (data instanceof ProvidedData) {
+            templateName = ((ProvidedData) data).templateName();
+        } else {
+            templateName = toTemplateId(data.getClass().getSimpleName());
+        }
         Template template = templateProvider.get(templateName);
 
         Map<String, Object> dataModel = Map.of("data", data);

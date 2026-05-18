@@ -3,6 +3,7 @@
 <#include "shared/header.ftl" />
 package ${data.packageName};
 
+<#assign imports = data.imports />
 <#include "shared/imports.ftl" />
 
 <#assign description = data.description!"" />
@@ -14,5 +15,4 @@ public enum ${data.className} {
 
 </#sep>
     ;
-</#list>
 }

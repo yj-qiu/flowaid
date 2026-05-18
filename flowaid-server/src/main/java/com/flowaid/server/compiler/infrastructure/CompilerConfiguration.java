@@ -12,8 +12,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
+import org.springframework.core.io.support.ResourcePatternResolver;
 
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @org.springframework.context.annotation.Configuration
 @Slf4j
@@ -25,11 +29,6 @@ public class CompilerConfiguration {
 
     @Value("${flowaid.compiler.template-path}")
     private String templatePath = "templates";
-
-    private static final List<String> TEMPLATE_NAMES = List.of(
-            "entity", "request", "response", "enum", "mapper", "mapperXml",
-            "service", "serviceImpl", "controller", "util", "component"
-    );
 
     @Bean
     public DslProcessor dslProcessor() {
@@ -62,16 +61,40 @@ public class CompilerConfiguration {
             ); // TODO: 修正为从filesystem读取
             cfg.setDefaultEncoding("UTF-8");
 
-            for (String name : TEMPLATE_NAMES) {
+            ResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
+            Resource[] resources = resolver.getResources("classpath*:/" + templatePath + "/**/*.ftl");
+            Set<String> registered = new HashSet<>();
+            int loadedCount = 0;
+
+            for (Resource resource : resources) {
                 try {
-                    Template template = cfg.getTemplate(name + ".ftl");
-                    provider.provide(name, template);
-                    log.debug("Loaded template: {}.ftl", name);
+                    String url = resource.getURL().toString();
+                    String relativePath = extractRelativePath(url);
+                    Template template = cfg.getTemplate(relativePath);
+
+                    String fileName = relativePath.substring(relativePath.lastIndexOf('/') + 1).replace(".ftl", "");
+                    if (registered.add(fileName)) {
+                        provider.provide(fileName, template);
+                        loadedCount++;
+                        log.debug("Loaded template: {} ({})", fileName, relativePath);
+                    } else {
+                        log.debug("Skipped duplicate template: {} ({})", fileName, relativePath);
+                    }
                 } catch (Exception e) {
-                    log.warn("Failed to load template {}.ftl: {}", name, e.getMessage());
+                    log.warn("Failed to load template: {}", e.getMessage());
                 }
             }
-            log.info("FreeMarker templates loaded successfully");
+            // 注册核心所需的 "provided" 模板（renderer 通过 toTemplateId("ProvidedData")→"provided" 查找）
+            if (!registered.contains("provided")) {
+                Template providedTemplate = new Template("provided",
+                        "package ${data.basePackage};",
+                        cfg);
+                provider.provide("provided", providedTemplate);
+                loadedCount++;
+                log.debug("Loaded built-in template: provided (inline)");
+            }
+
+            log.info("FreeMarker templates loaded: {} templates", loadedCount);
         } catch (Exception e) {
             log.error("Failed to initialize FreeMarker configuration: {}", e.getMessage(), e);
         }

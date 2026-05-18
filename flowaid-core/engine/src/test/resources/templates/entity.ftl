@@ -3,6 +3,7 @@
 <#include "shared/header.ftl" />
 package ${data.packageName};
 
+<#assign imports = data.imports />
 <#include "shared/imports.ftl" />
 
 <#assign description = data.description!"" />
@@ -13,7 +14,7 @@ public class ${data.className} extends BaseEntity {
 
 <#list data.fields as field>
     /**
-     * ${field.description?trim}
+     * ${field.description!''}
      */
     @TableField("${field.columnName}")
     private ${field.type.typeName} ${field.name}<#if field.defaultValue??> = ${field.defaultValue}</#if>;

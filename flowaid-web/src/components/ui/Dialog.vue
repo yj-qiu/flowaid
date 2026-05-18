@@ -34,7 +34,7 @@ function onKeydown(e: KeyboardEvent) {
       <div class="dialog" role="dialog" :aria-label="title">
         <div class="dialog-header">
           <span class="dialog-title">{{ title }}</span>
-          <button class="dialog-close" @click="emit('close')">✕</button>
+          <button class="dialog-close" aria-label="关闭" @click="emit('close')">✕</button>
         </div>
         <div class="dialog-body">
           <slot />
@@ -56,6 +56,7 @@ function onKeydown(e: KeyboardEvent) {
   align-items: center;
   justify-content: center;
   z-index: 1000;
+  overscroll-behavior: contain;
 }
 
 .dialog {

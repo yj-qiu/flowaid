@@ -4,11 +4,8 @@ import { FolderOpen, Folder, File } from 'lucide-vue-next'
 import { useFileTreeStore } from '../stores/fileTree'
 import type { TreeNode } from '../api/filesystem'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   node: TreeNode
-}>()
-
-withDefaults(defineProps<{
   depth?: number
 }>(), { depth: 0 })
 
@@ -33,24 +30,24 @@ function onContextMenu(e: MouseEvent) {
 
 <template>
   <div class="tree-item">
-    <div
+    <button
       class="tree-item__row"
       :class="{ 'tree-item__row--selected': isSelected }"
       :style="{ paddingLeft: `${12 + depth * 16}px` }"
       @click="onClick"
       @contextmenu="onContextMenu"
     >
-      <span v-if="node.type === 'directory'" class="tree-item__arrow" :class="{ expanded: isExpanded }">
+      <span v-if="node.type === 'directory'" class="tree-item__arrow" :class="{ expanded: isExpanded }" aria-hidden="true">
         ▸
       </span>
       <span v-else class="tree-item__spacer"></span>
 
-      <FolderOpen v-if="node.type === 'directory' && isExpanded" :size="14" class="tree-item__icon folder-open" />
-      <Folder v-else-if="node.type === 'directory'" :size="14" class="tree-item__icon folder" />
-      <File v-else :size="14" class="tree-item__icon file" />
+      <FolderOpen v-if="node.type === 'directory' && isExpanded" :size="14" class="tree-item__icon folder-open" aria-hidden="true" />
+      <Folder v-else-if="node.type === 'directory'" :size="14" class="tree-item__icon folder" aria-hidden="true" />
+      <File v-else :size="14" class="tree-item__icon file" aria-hidden="true" />
 
       <span class="tree-item__name">{{ node.name }}</span>
-    </div>
+    </button>
     <div v-if="node.type === 'directory' && isExpanded && node.children" class="tree-item__children">
       <TreeItem
         v-for="child in node.children"
@@ -71,6 +68,18 @@ function onContextMenu(e: MouseEvent) {
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
+  width: 100%;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 0;
+}
+
+.tree-item__row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 
 .tree-item__row:hover {

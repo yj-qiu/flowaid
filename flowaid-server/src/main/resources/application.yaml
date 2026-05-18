@@ -12,7 +12,7 @@ spring:
 
 flowaid:
   filesystem:
-    root-path: E:\Code\flowaid\flowaid-server\src\main\resources\.flowaid
+    root-path: E:\Code\flowaid\flowaid-server\src\test\resources\.flowaid
   compiler:
     base-package: com.example
     template-path: templates

@@ -50,6 +50,8 @@ onUnmounted(() => {
   border: 1px solid var(--border);
   list-style: none;
   padding: 4px 0;
+  overscroll-behavior: contain;
+  touch-action: manipulation;
   border-radius: var(--radius);
 }
 </style>

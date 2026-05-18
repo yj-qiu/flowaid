@@ -1,8 +1,12 @@
 import client from './client'
 
+function buildPathUrl(path: string): string {
+  if (!path) return ''
+  return '/' + path.split('/').filter(Boolean).map(s => encodeURIComponent(s)).join('/')
+}
+
 export async function readContent(path: string): Promise<{ content: string; versionId: string }> {
-  const normalized = path.startsWith('/') ? path : `/${path}`
-  const response = await client.get<ArrayBuffer>(`/versioning/files/content${normalized}`, {
+  const response = await client.get<ArrayBuffer>(`/versioning/files/content${buildPathUrl(path)}`, {
     responseType: 'arraybuffer'
   })
   const decoder = new TextDecoder('utf-8')
@@ -12,10 +16,9 @@ export async function readContent(path: string): Promise<{ content: string; vers
 }
 
 export async function writeContent(path: string, content: string, baseVersionId: string): Promise<void> {
-  const normalized = path.startsWith('/') ? path : `/${path}`
   const encoder = new TextEncoder()
   const encoded = btoa(String.fromCharCode(...encoder.encode(content)))
-  await client.post(`/versioning/files/content${normalized}`, {
+  await client.post(`/versioning/files/content${buildPathUrl(path)}`, {
     content: encoded,
     baseVersionId
   })

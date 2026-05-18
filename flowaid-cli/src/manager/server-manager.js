@@ -139,7 +139,7 @@ function waitForProcessExit(pid, timeout) {
 }
 
 async function start(options) {
-  const { jarPath, port = 8080, javaOpts = '', timeout = 30 } = options;
+  const { jarPath, port = 8080, javaOpts = '', timeout = 30, debug = false } = options;
 
   if (!fs.existsSync(jarPath)) {
     throw new FlowaidCliJarNotFoundError(jarPath);
@@ -154,12 +154,13 @@ async function start(options) {
   console.log('');
 
   const logDir = getLogDir();
-  const outLog = fs.openSync(path.join(logDir, 'server.log'), 'a');
-  const errLog = fs.openSync(path.join(logDir, 'server-error.log'), 'a');
+  const logFile = path.join(logDir, 'server.log');
+  const errLogFile = path.join(logDir, 'server-error.log');
 
   console.log(`  JAR: ${jarPath}`);
   console.log(`  端口: ${port}`);
-  console.log(`  日志: ${path.join(logDir, 'server.log')}`);
+  console.log(`  日志: ${logFile}`);
+  if (debug) console.log('  调试模式: 日志将同时输出到控制台');
   console.log(`  健康检查: http://localhost:${port}/actuator/health`);
   console.log('');
 
@@ -168,10 +169,26 @@ async function start(options) {
     args.unshift(...javaOpts.split(/\s+/).filter(Boolean));
   }
 
-  const child = spawn('java', args, {
-    stdio: ['ignore', outLog, errLog],
-    detached: false
-  });
+  let child;
+  if (debug) {
+    const outStream = fs.createWriteStream(logFile, { flags: 'a' });
+    const errStream = fs.createWriteStream(errLogFile, { flags: 'a' });
+    child = spawn('java', args, {
+      stdio: ['ignore', 'pipe', 'pipe'],
+      detached: false
+    });
+    child.stdout.pipe(outStream);
+    child.stdout.pipe(process.stdout);
+    child.stderr.pipe(errStream);
+    child.stderr.pipe(process.stderr);
+  } else {
+    const outLog = fs.openSync(logFile, 'a');
+    const errLog = fs.openSync(errLogFile, 'a');
+    child = spawn('java', args, {
+      stdio: ['ignore', outLog, errLog],
+      detached: false
+    });
+  }
 
   const healthUrl = `http://localhost:${port}/actuator/health`;
 
@@ -185,8 +202,10 @@ async function start(options) {
     };
   } catch {
     child.kill('SIGKILL');
-    fs.closeSync(outLog);
-    fs.closeSync(errLog);
+    if (typeof outLog !== 'undefined') {
+      fs.closeSync(outLog);
+      fs.closeSync(errLog);
+    }
     throw new FlowaidCliStartTimeoutError(timeout, path.join(logDir, 'server.log'));
   }
 }

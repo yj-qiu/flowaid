@@ -24,12 +24,21 @@ export const useFileTreeStore = defineStore('fileTree', () => {
     return null
   }
 
+  function mapChildren(items: Array<{ name: string | null; type: string; path: string | null }>): TreeNode[] {
+    return items
+      .map(itemToTreeNode)
+      .sort((a, b) => {
+        if (a.type !== b.type) return a.type === 'directory' ? -1 : 1
+        return a.name.localeCompare(b.name)
+      })
+  }
+
   async function loadRoot() {
     loading.value = true
     try {
       const dir = await readDirectory('')
       root.value = treeNodeFromFolder(dir)
-      root.value.children = dir.children.map(itemToTreeNode)
+      root.value.children = mapChildren(dir.children)
     } finally {
       loading.value = false
     }
@@ -46,7 +55,7 @@ export const useFileTreeStore = defineStore('fileTree', () => {
       node.loading = true
       try {
         const dir = await readDirectory(path)
-        node.children = dir.children.map(itemToTreeNode)
+        node.children = mapChildren(dir.children)
       } finally {
         node.loading = false
       }
@@ -84,7 +93,7 @@ export const useFileTreeStore = defineStore('fileTree', () => {
     const node = root.value ? findNode(root.value, parentPath) : null
     if (node) {
       const dir = await readDirectory(parentPath)
-      node.children = dir.children.map(itemToTreeNode)
+      node.children = mapChildren(dir.children)
     } else {
       await loadRoot()
     }
@@ -95,14 +104,14 @@ export const useFileTreeStore = defineStore('fileTree', () => {
       name: folder.path.split('/').filter(Boolean).pop() || '.flowaid',
       path: folder.path,
       type: 'directory',
-      children: folder.children.map(itemToTreeNode)
+      children: mapChildren(folder.children)
     }
   }
 
-  function itemToTreeNode(item: { name: string; type: string; path: string }): TreeNode {
+  function itemToTreeNode(item: { name: string | null; type: string; path: string | null }): TreeNode {
     return {
-      name: item.name || item.path.split('/').pop() || '',
-      path: item.path,
+      name: item.name || (item.path ? item.path.split('/').pop() : '') || '',
+      path: item.path || '',
       type: item.type === 'DIRECTORY' ? 'directory' : 'file'
     }
   }

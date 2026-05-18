@@ -56,6 +56,7 @@ const hasErrors = computed(() => errorCount.value > 0)
   flex-shrink: 0;
   max-height: 200px;
   overflow-y: auto;
+  background: var(--bg-surface);
 }
 
 .compile-result__header {

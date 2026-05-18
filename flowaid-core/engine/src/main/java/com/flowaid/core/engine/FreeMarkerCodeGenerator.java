@@ -7,6 +7,7 @@ import com.flowaid.core.engine.renderer.FreeMarkerTemplateRenderer;
 import com.flowaid.core.engine.renderer.TemplateProvider;
 import com.flowaid.core.engine.renderer.TemplateRenderer;
 import com.flowaid.core.engine.template.*;
+import com.flowaid.core.engine.util.StringUtils;
 import com.flowaid.core.engine.util.TypeUtils;
 
 import freemarker.template.Template;
@@ -404,7 +405,8 @@ public class FreeMarkerCodeGenerator implements CodeGenerator {
     }
 
     private ProvidedData buildProvidedData(String moduleName, String fileName) {
-        return registry.get(ProvidedAdapter.class).adapt(moduleName, null);
+        String templateName = StringUtils.toCamelCase(fileName.split("\\.")[0]);
+        return registry.get(ProvidedAdapter.class).adapt(moduleName, templateName);
     }
 
     private EntityFile getEntity(String name, String moduleName) {

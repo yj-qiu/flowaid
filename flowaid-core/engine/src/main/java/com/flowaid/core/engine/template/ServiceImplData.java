@@ -7,14 +7,14 @@ import com.flowaid.core.engine.template.component.TypeData;
 import java.util.List;
 
 public record ServiceImplData(
-    String packageName,
-    String serviceName,
-    String serviceNameImpl,
-    String description,
-    TypeData extendsType,
-    TypeData implementsType,
-    List<MethodData> methods,
-    List<String> imports,
-    List<DependencyData> dependencies
+        String packageName,
+        String serviceName,
+        String serviceNameImpl,
+        String description,
+        TypeData extendsType,
+        TypeData implementsType,
+        List<MethodData> methods,
+        List<String> imports,
+        List<DependencyData> dependencies
 ) {
 }

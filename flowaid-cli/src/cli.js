@@ -39,12 +39,14 @@ server
   .description('Start the flowaid-server')
   .option('--config <path>', 'Path to flowaid.json')
   .option('--port <port>', 'Server port', parseInt)
+  .option('--debug', 'Output server logs to the console')
   .action(async (options) => {
     try {
       const config = loadConfig({ configPath: options.config });
       const result = await serverManager.start({
         jarPath: config.server.jarPath,
-        port: options.port || config.server.port || 8080
+        port: options.port || config.server.port || 8080,
+        debug: options.debug || false
       });
       console.log(`Server started on ${result.url} (PID ${result.pid})`);
     } catch (err) {

@@ -3,6 +3,7 @@
 <#include "shared/header.ftl" />
 package ${data.packageName};
 
+<#assign imports = data.imports />
 <#include "shared/imports.ftl" />
 
 <#assign description = data.description!"" />
@@ -11,7 +12,7 @@ package ${data.packageName};
 public class ${data.className} {
 
 <#list data.fields as field>
-<#assign fdesc = field.description!"" />
+<#assign description = field.description!"" />
 <#include "shared/fieldJavadoc.ftl" />
     private ${field.type.typeName} ${field.name}<#if field.defaultValue??> = ${field.defaultValue}</#if>;
 

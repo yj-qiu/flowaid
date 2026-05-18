@@ -16,24 +16,26 @@ const contextMenu = ref({ x: 0, y: 0, visible: false, targetPath: '' })
 const dialogVisible = ref(false)
 const dialogMode = ref<'file' | 'directory'>('file')
 const newName = ref('')
+const deleteConfirmVisible = ref(false)
 
 onMounted(() => {
   store.loadRoot()
 })
 
-function onContextMenu(e: MouseEvent, path: string) {
+function closeContextMenu() {
+  contextMenu.value.visible = false
+}
+
+function onTreeContextMenu(e: MouseEvent) {
   e.preventDefault()
-  e.stopPropagation()
+  const path = store.selectedPath
+  if (!path) return
   contextMenu.value = {
     x: e.clientX,
     y: e.clientY,
     visible: true,
     targetPath: path
   }
-}
-
-function closeContextMenu() {
-  contextMenu.value.visible = false
 }
 
 function showNewFileDialog() {
@@ -68,10 +70,17 @@ async function confirmDelete() {
   const node = store.selectedNode
   if (!node) return
   closeContextMenu()
+  deleteConfirmVisible.value = true
+}
+
+async function doDelete() {
+  const path = store.selectedPath
+  if (!path) return
+  const node = store.selectedNode
+  if (!node) return
+  deleteConfirmVisible.value = false
   await store.remove(path, node.type)
-  if (editorStore.currentFile === path) {
-    editorStore.closeFile()
-  }
+  editorStore.closeTab(path)
 }
 
 function openFile(path: string) {
@@ -92,15 +101,15 @@ watch(() => store.selectedPath, (path) => {
     <div class="file-tree__header">
       <span class="file-tree__title">文件</span>
       <div class="file-tree__actions">
-        <button class="file-tree__action-btn" title="新建文件" @click="showNewFileDialog">
-          <Plus :size="14" />
+        <button class="file-tree__action-btn" aria-label="新建文件" title="新建文件" @click="showNewFileDialog">
+          <Plus :size="14" aria-hidden="true" />
         </button>
-        <button class="file-tree__action-btn" title="新建文件夹" @click="showNewDirectoryDialog">
-          <FolderPlus :size="14" />
+        <button class="file-tree__action-btn" aria-label="新建文件夹" title="新建文件夹" @click="showNewDirectoryDialog">
+          <FolderPlus :size="14" aria-hidden="true" />
         </button>
       </div>
     </div>
-    <div class="file-tree__content">
+    <div class="file-tree__content" @contextmenu.prevent="onTreeContextMenu">
       <TreeItem
         v-if="store.root"
         :node="store.root"
@@ -115,10 +124,10 @@ watch(() => store.selectedPath, (path) => {
       :visible="contextMenu.visible"
       @close="closeContextMenu"
     >
-      <li class="context-item" @click="showNewFileDialog">新建文件</li>
-      <li class="context-item" @click="showNewDirectoryDialog">新建文件夹</li>
-      <li class="context-separator"></li>
-      <li class="context-item context-item--danger" @click="confirmDelete">删除</li>
+      <button class="context-item" @click="showNewFileDialog">新建文件</button>
+      <button class="context-item" @click="showNewDirectoryDialog">新建文件夹</button>
+      <div class="context-separator"></div>
+      <button class="context-item context-item--danger" @click="confirmDelete">删除</button>
     </ContextMenu>
 
     <Dialog
@@ -127,17 +136,31 @@ watch(() => store.selectedPath, (path) => {
       @close="dialogVisible = false"
     >
       <div class="dialog-field">
-        <label>{{ dialogMode === 'file' ? '文件名' : '文件夹名' }}</label>
+        <label for="newNameInput">{{ dialogMode === 'file' ? '文件名' : '文件夹名' }}</label>
         <input
+          id="newNameInput"
           v-model="newName"
           class="dialog-input"
-          placeholder="输入名称..."
+          placeholder="输入名称…"
+          autocomplete="off"
           @keyup.enter="confirmCreate"
         />
       </div>
       <template #footer>
         <Button variant="ghost" @click="dialogVisible = false">取消</Button>
         <Button variant="primary" @click="confirmCreate">创建</Button>
+      </template>
+    </Dialog>
+
+    <Dialog
+      :visible="deleteConfirmVisible"
+      title="确认删除"
+      @close="deleteConfirmVisible = false"
+    >
+      <p>确定删除 <strong>{{ store.selectedPath }}</strong> 吗？此操作不可撤销。</p>
+      <template #footer>
+        <Button variant="ghost" @click="deleteConfirmVisible = false">取消</Button>
+        <Button variant="danger" @click="doDelete">删除</Button>
       </template>
     </Dialog>
   </div>
@@ -207,9 +230,16 @@ watch(() => store.selectedPath, (path) => {
 }
 
 .context-item {
+  display: block;
+  width: 100%;
   padding: 6px 16px;
   font-size: 12px;
   cursor: pointer;
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
 }
 
 .context-item:hover {
@@ -245,10 +275,15 @@ watch(() => store.selectedPath, (path) => {
   font-family: var(--font-ui);
   font-size: 13px;
   border-radius: var(--radius);
-  outline: none;
 }
 
 .dialog-input:focus {
+  outline: none;
+}
+
+.dialog-input:focus-visible {
   border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 </style>

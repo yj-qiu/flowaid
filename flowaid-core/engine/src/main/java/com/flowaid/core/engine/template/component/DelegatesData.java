@@ -4,9 +4,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public record DelegatesData(
-    String serviceName,
-    String methodName,
-    DependencyData dependency
+        String serviceName,
+        String methodName,
+        DependencyData dependency
 ) {
     public String toInvokeExpression() {
         return serviceName + "." + methodName + "()";

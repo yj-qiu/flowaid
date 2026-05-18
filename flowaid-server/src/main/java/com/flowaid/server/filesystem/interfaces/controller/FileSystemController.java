@@ -195,7 +195,7 @@ public class FileSystemController {
 
     private FolderDto toFolderDto(Folder folder) {
         List<ResourceItemDto> children = folder.listChildren().stream()
-            .map(this::toResourceItemDto)
+            .map(ref -> toResourceItemDto(null, buildChildPath(folder.getPath(), ref.name()), ref.type()))
             .toList();
 
         return new FolderDto(
@@ -204,6 +204,13 @@ public class FileSystemController {
             folder.getParentId(),
             children
         );
+    }
+
+    private static String buildChildPath(String parentPath, String childName) {
+        if (parentPath == null || parentPath.isEmpty()) {
+            return childName;
+        }
+        return parentPath + "/" + childName;
     }
 
     private ResourceItemDto toResourceItemDto(ResourceRef ref) {

@@ -3,6 +3,7 @@
 <#include "shared/header.ftl" />
 package ${data.packageName};
 
+<#assign imports = data.imports />
 <#include "shared/imports.ftl" />
 
 <#assign description = data.description!"" />
@@ -18,7 +19,7 @@ public class ${data.className} {
 
 <#list data.endpoints as endpoint>
     /**
-     * ${endpoint.description?trim}
+     * ${endpoint.description!''}
 <#list endpoint.parameters as param>
      * @param ${param.name} ${param.description!''}
 </#list>

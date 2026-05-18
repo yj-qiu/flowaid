@@ -43,6 +43,11 @@ const emit = defineEmits<{
   border-radius: var(--radius);
 }
 
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;

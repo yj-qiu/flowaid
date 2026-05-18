@@ -7,13 +7,15 @@ import CodeEditor from './CodeEditor.vue'
 <template>
   <div class="app-layout">
     <Toolbar />
-    <div class="app-layout__main">
+    <div class="app-layout__body">
       <aside class="app-layout__sidebar">
         <FileTree />
       </aside>
-      <main class="app-layout__editor">
-        <CodeEditor />
-      </main>
+      <div class="app-layout__desk">
+        <main class="app-layout__editor">
+          <CodeEditor />
+        </main>
+      </div>
     </div>
   </div>
 </template>
@@ -23,10 +25,10 @@ import CodeEditor from './CodeEditor.vue'
   display: grid;
   grid-template-rows: auto 1fr;
   height: 100vh;
-  background: var(--bg-primary);
+  background: var(--bg-desktop);
 }
 
-.app-layout__main {
+.app-layout__body {
   display: grid;
   grid-template-columns: var(--sidebar-width) 1fr;
   overflow: hidden;
@@ -36,7 +38,15 @@ import CodeEditor from './CodeEditor.vue'
   overflow: hidden;
 }
 
+.app-layout__desk {
+  overflow: hidden;
+  background: var(--bg-desktop);
+  display: flex;
+  padding: 8px;
+}
+
 .app-layout__editor {
+  flex: 1;
   overflow: hidden;
 }
 </style>

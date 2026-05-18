@@ -3,6 +3,7 @@
 <#include "shared/header.ftl" />
 package ${data.packageName};
 
+<#assign imports = data.imports />
 <#include "shared/imports.ftl" />
 
 <#assign description = data.description!"" />
@@ -11,7 +12,7 @@ public interface ${data.className} extends ${data.extendsType.typeName}<${data.e
 
 <#list data.methods as method>
     /**
-     * ${method.description?trim}
+     * ${method.description!''}
 <#list method.parameters as param>
      * @param ${param.name} ${param.description!''}
 </#list>
