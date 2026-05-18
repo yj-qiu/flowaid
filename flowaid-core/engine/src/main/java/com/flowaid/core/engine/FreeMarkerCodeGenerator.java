@@ -42,6 +42,8 @@ public class FreeMarkerCodeGenerator implements CodeGenerator {
             tasks.addAll(buildModuleTasks(moduleName));
         }
 
+        tasks.addAll(buildProvidedTasks("common"));
+
         this.cachedPlan = new GenerationPlan(tasks);
         return cachedPlan;
     }
@@ -50,6 +52,9 @@ public class FreeMarkerCodeGenerator implements CodeGenerator {
         List<GenerationPlan.FileTask> tasks = new ArrayList<>();
 
         for (FileType type : FileType.values()) {
+            if (type == FileType.PROVIDED) {
+                continue;
+            }
             tasks.addAll(buildTasksByType(moduleName, type));
         }
 

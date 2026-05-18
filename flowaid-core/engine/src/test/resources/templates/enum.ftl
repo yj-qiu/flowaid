@@ -15,4 +15,5 @@ public enum ${data.className} {
 
 </#sep>
     ;
+</#list>
 }
