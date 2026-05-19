@@ -5,11 +5,7 @@
 ### compiler
 | 待办 | 来源 | 优先级 | 状态 |
 |------|------|--------|------|
-| 重构 core 模块的 ProvidedAdapter 和模板 | Session 30 | 高 | ⏳ |
-| 端到端编译测试 | Session 30 | 高 | ⏳ 进行中：LinkingPass 已修复，extends 引用解析完成 |
 | plan 路径解析（`resolveGenerationPath()` 返回空字符串） | Session 26 | 低 | ⏳ |
-| LinkingPass 作用域机制完善 | Session 31 | 高 | ✅ |
-| EndpointAdapter null 安全处理 | Session 31 | 高 | ✅ |
 
 ### versioning
 | 待办 | 来源 | 优先级 | 状态 |
@@ -44,10 +40,7 @@
 ### 高
 | 待办 | 模块 | 来源 |
 |------|------|------|
-| 端到端编译测试 | compiler | 30 |
-| 重构 core 模块的 ProvidedAdapter 和模板 | compiler | 30 |
-| LinkingPass 作用域机制完善 | compiler | 31 |
-| EndpointAdapter null 安全处理 | compiler | 31 |
+| 文件树 + 编辑器端到端 CRUD 测试 | ui | 29 |
 
 ### 中
 | 待办 | 模块 | 来源 |
@@ -62,7 +55,6 @@
 | Client 层（REST API 封装） | cli | 27 |
 | 悲观锁 | versioning | 23/25 |
 | plan 路径解析 | compiler | 26 |
-| 文件树 + 编辑器端到端 CRUD 测试 | ui | 29 |
 | 用户认证系统 | auth | 23/25 |
 | 图形化建模 + 三端实现 | ui | 02 |
 | AI 能力嵌入 | ai | 02 |

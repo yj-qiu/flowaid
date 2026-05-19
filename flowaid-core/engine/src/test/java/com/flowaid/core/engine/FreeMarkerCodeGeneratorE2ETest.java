@@ -27,7 +27,7 @@ public class FreeMarkerCodeGeneratorE2ETest {
 
     @Before
     public void setUp() throws Exception {
-        Path flowaidDir = Path.of("src/test/.flowaid");
+        Path flowaidDir = Path.of("src/test/resources/.flowaid");
         DslProcessor processor = new FlowaidDslProcessor();
         FileMetas fileMetas = scanFlowaidDir(flowaidDir);
         moduleContext = processor.process(fileMetas.allFiles(), fileMetas.fileContents());

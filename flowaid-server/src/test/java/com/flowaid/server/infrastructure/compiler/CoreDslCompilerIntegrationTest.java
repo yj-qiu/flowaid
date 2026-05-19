@@ -1,6 +1,7 @@
 package com.flowaid.server.infrastructure.compiler;
 
 import com.flowaid.server.compiler.application.service.CompilationAppService;
+import com.flowaid.server.testutil.TemplateTestHelper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,6 +48,9 @@ class CoreDslCompilerIntegrationTest {
         }
         Files.createDirectories(modulesPath);
         jdbcTemplate.execute("INSERT INTO resource (id, parent_id, path, type) VALUES (200, 1, 'modules', 0)");
+
+        // 初始化模板目录和资源
+        TemplateTestHelper.setupTemplates(jdbcTemplate, Paths.get(ROOT_PATH));
 
         Path testModPath = Paths.get(ROOT_PATH, "modules", "testmod");
         Files.createDirectories(testModPath);

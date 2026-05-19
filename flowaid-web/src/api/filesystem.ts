@@ -42,15 +42,18 @@ export async function deleteDirectory(path: string): Promise<void> {
 }
 
 export async function createFile(path: string): Promise<ResourceItemDto> {
-  const { data } = await client.post<ResourceItemDto>('/files', { path })
+  const { data } = await client.post<ResourceItemDto>('/files/files', { path })
   return data
 }
 
 export async function deleteFile(path: string): Promise<void> {
-  await client.delete(`/files${buildPathUrl(path)}`)
+  await client.delete(`/files/files${buildPathUrl(path)}`)
 }
 
 export async function moveResource(oldPath: string, newPath: string, type: 'file' | 'directory'): Promise<void> {
-  const endpoint = type === 'file' ? '/files' : '/directories'
-  await client.patch(`${endpoint}${buildPathUrl(oldPath)}`, { newPath })
+  if (type === 'file') {
+    await client.patch(`/files/files${buildPathUrl(oldPath)}`, { newPath })
+  } else {
+    await client.patch(`/files/directories${buildPathUrl(oldPath)}`, { newPath })
+  }
 }

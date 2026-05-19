@@ -1,5 +1,6 @@
 package com.flowaid.server.smoke;
 
+import com.flowaid.server.testutil.TemplateTestHelper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -38,6 +39,9 @@ class CompilerSmokeTest {
 
     @Test
     void compile_shouldReturn200() throws Exception {
+        // 初始化模板目录和资源
+        TemplateTestHelper.setupTemplates(jdbcTemplate, Paths.get(ROOT_PATH));
+
         jdbcTemplate.execute("DELETE FROM resource WHERE path LIKE 'modules%'");
         Path modulesPath = Paths.get(ROOT_PATH, "modules");
         if (Files.exists(modulesPath)) {

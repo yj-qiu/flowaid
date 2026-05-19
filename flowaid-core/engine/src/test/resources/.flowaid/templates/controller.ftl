@@ -1,13 +1,25 @@
 <#-- controller.ftl -->
 <#-- 生成 Controller 骨架 -->
-<#include "shared/header.ftl" />
+<#-- 由 Flowaid Code Generator 生成 -->
+<#-- 生成时间: ${.now?string("yyyy-MM-dd HH:mm:ss")} -->
+/*
+ * 由 Flowaid Code Generator 生成
+ * 生成时间: ${.now?string("yyyy-MM-dd HH:mm:ss")}
+ */
 package ${data.packageName};
 
-<#assign imports = data.imports />
-<#include "shared/imports.ftl" />
+<#list data.imports as import>
+import ${import};
+</#list>
 
 <#assign description = data.description!"" />
-<#include "shared/classJavadoc.ftl" />
+<#if description??>
+/**
+<#list description?split("\n") as line>
+ * ${line?trim}
+</#list>
+ */
+</#if>
 @RestController
 @RequestMapping("${data.basePath}")
 public class ${data.className} {

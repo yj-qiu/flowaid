@@ -11,4 +11,3 @@ flowaid:
     root-path: target/test-filesystem
   compiler:
     base-package: com.example
-    template-path: templates

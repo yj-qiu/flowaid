@@ -21,7 +21,7 @@ public class ResolverTest {
 
     @Test
     public void shouldResolveCrossModuleAndInlineTypes() throws IOException {
-        Path flowaidDir = Path.of("src/test/.flowaid");
+        Path flowaidDir = Path.of("src/test/resources/.flowaid");
         Path modulesDir = flowaidDir.resolve("modules");
         FileMetas fileMetas = scanTestFiles(flowaidDir, modulesDir);
 

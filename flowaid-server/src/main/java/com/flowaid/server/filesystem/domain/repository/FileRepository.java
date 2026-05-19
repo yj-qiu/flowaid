@@ -1,7 +1,9 @@
 package com.flowaid.server.filesystem.domain.repository;
 
 import com.flowaid.server.filesystem.domain.model.File;
+import org.springframework.modulith.NamedInterface;
 
+@NamedInterface("FileRepository")
 public interface FileRepository {
     // ====================== IO操作 ======================
 

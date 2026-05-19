@@ -1,15 +1,27 @@
-<#-- serviceImpl.ftl -->
-<#-- 生成 Service 实现类骨架 -->
-<#include "shared/header.ftl" />
+<#-- component.ftl -->
+<#-- 生成 Component 组件类 -->
+<#-- 由 Flowaid Code Generator 生成 -->
+<#-- 生成时间: ${.now?string("yyyy-MM-dd HH:mm:ss")} -->
+/*
+ * 由 Flowaid Code Generator 生成
+ * 生成时间: ${.now?string("yyyy-MM-dd HH:mm:ss")}
+ */
 package ${data.packageName};
 
-<#assign imports = data.imports />
-<#include "shared/imports.ftl" />
+<#list data.imports as import>
+import ${import};
+</#list>
 
 <#assign description = data.description!"" />
-<#include "shared/classJavadoc.ftl" />
-@Service
-public class ${data.serviceNameImpl} extends ${data.extendsType.typeName} implements ${data.implementsType.typeName} {
+<#if description??>
+/**
+<#list description?split("\n") as line>
+ * ${line?trim}
+</#list>
+ */
+</#if>
+@Component
+public class ${data.className} {
 
 <#list data.dependencies as dep>
     @Autowired
@@ -26,7 +38,6 @@ public class ${data.serviceNameImpl} extends ${data.extendsType.typeName} implem
      * @return
 </#if>
      */
-    @Override
     public ${method.returnType.typeName} ${method.name}(<#list method.parameters as param>${param.type.typeName} ${param.name}<#sep>, </#sep></#list>) {
 <#if method.business??>
 <#list method.business?split("\n") as line>

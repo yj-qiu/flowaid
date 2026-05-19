@@ -10,12 +10,15 @@ spring:
       mode: always
       schema-locations: classpath:schema.sql
 
+server:
+  servlet:
+    context-path: /api
+
 flowaid:
   filesystem:
-    root-path: E:\Code\flowaid\flowaid-server\src\test\resources\.flowaid
+    root-path: E:\Code\flowaid\flowaid-server\src\test\.flowaid
   compiler:
     base-package: com.example
-    template-path: templates
 
 # logging:
 #   level:

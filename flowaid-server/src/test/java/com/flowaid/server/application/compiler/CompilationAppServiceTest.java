@@ -26,7 +26,6 @@ import static org.mockito.Mockito.*;
 class CompilationAppServiceTest {
 
     @Mock private FileSystemService fileSystemService;
-    @Mock private VersioningAppService versioningAppService;
     @Mock private CompilerService compilerService;
     @InjectMocks private CompilationAppService appService;
 

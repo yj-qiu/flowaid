@@ -1,13 +1,25 @@
 <#-- service.ftl -->
 <#-- 生成 Service 接口 -->
-<#include "shared/header.ftl" />
+<#-- 由 Flowaid Code Generator 生成 -->
+<#-- 生成时间: ${.now?string("yyyy-MM-dd HH:mm:ss")} -->
+/*
+ * 由 Flowaid Code Generator 生成
+ * 生成时间: ${.now?string("yyyy-MM-dd HH:mm:ss")}
+ */
 package ${data.packageName};
 
-<#assign imports = data.imports />
-<#include "shared/imports.ftl" />
+<#list data.imports as import>
+import ${import};
+</#list>
 
 <#assign description = data.description!"" />
-<#include "shared/classJavadoc.ftl" />
+<#if description??>
+/**
+<#list description?split("\n") as line>
+ * ${line?trim}
+</#list>
+ */
+</#if>
 public interface ${data.className} extends ${data.extendsType.typeName}<${data.entityType.typeName}> {
 
 <#list data.methods as method>
