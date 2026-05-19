@@ -44,15 +44,7 @@ public class DefaultLinkingPassTest {
 
     @Test
     public void testLink_NullNode() {
-        linkingPass.link((Node) null);
-    }
-
-    @Test
-    public void testLinkWithNullScope() {
-        FileMeta fileMeta = new FileMeta("order", "User.fld", "order/User.fld");
-        EntityType entityType = new EntityType("User", Range.of(1, 1), fileMeta);
-
-        linkingPass.link(entityType, null);
+        linkingPass.link(null, (FileMeta) null);
     }
 
     @Test

@@ -42,7 +42,7 @@ public class EndpointAdapter implements TemplateAdapter<EndpointDeclaration, End
         return new EndpointData(
                 endpoint.identifier(), // TODO: 语义化方法名
                 endpoint.httpMethod().titleCase(),
-                endpoint.path().toString(),
+                endpoint.path() != null ? endpoint.path().toString() : null,
                 typeAdapter.adapt(moduleName, endpoint.returnType()),
                 parameters,
                 description,

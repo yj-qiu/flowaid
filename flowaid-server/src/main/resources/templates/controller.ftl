@@ -27,7 +27,7 @@ public class ${data.className} {
      * @return
 </#if>
      */
-    @${endpoint.httpMethod}Mapping("${endpoint.path}")
+    @${endpoint.httpMethod}Mapping(<#if endpoint.path??>"${endpoint.path}"</#if>)
     public ${endpoint.returnType.typeName} ${endpoint.identifier}(<#list endpoint.parameters as param>${param.type.typeName} ${param.name}<#sep>, </#sep></#list>) {
 <#if endpoint.delegates??>
         <#assign delegate = endpoint.delegates />

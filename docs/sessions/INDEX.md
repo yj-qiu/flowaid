@@ -93,6 +93,7 @@ docs/sessions/{序号}_{主题}_{日期}.md
 | [28_Server模块测试覆盖完成_20260517.md](./28_Server模块测试覆盖完成_20260517.md) | 恢复误删文件 + Resource.id 类型修复 | 2026-05-17 |
 | [29_B_Phase3_Web端主题系统与编辑器重构_20260517.md](./29_B-Phase3-Web端主题系统与编辑器重构.md) | Web 端主题系统与编辑器悬浮卡片重构 | 2026-05-17 |
 | [30_Core模块ProvidedAdapter与Reference解析修复_20260518.md](./30_Core模块ProvidedAdapter与Reference解析修复_20260518.md) | Provided 模板修复 + CallReference NPE 修复 + E2E 测试 | 2026-05-18 |
+| [31_DSL_LinkingPass修复与作用域机制完善_20260519.md](./31_DSL_LinkingPass修复与作用域机制完善_20260519.md) | LinkingPass 作用域机制完善 + extends 引用解析 | 2026-05-19 |
 
 ### review（代码审查、重构建议）
 （当前无此类型 session）

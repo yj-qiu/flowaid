@@ -74,14 +74,32 @@ public class SymbolTable {
     }
 
     /**
-     * 解析符号到节点
+     * 解析符号到节点，向上递归查找父作用域
      *
      * @param name 标识符名称
      * @return 对应的节点（如果存在）
      */
     public Optional<Node> resolve(String name) {
+        return resolveWithParent(name, true);
+    }
+
+    /**
+     * 解析符号到节点
+     *
+     * @param name 标识符名称
+     * @param searchParent 是否向上查找父作用域
+     * @return 对应的节点（如果存在）
+     */
+    public Optional<Node> resolve(String name, boolean searchParent) {
+        return resolveWithParent(name, searchParent);
+    }
+
+    private Optional<Node> resolveWithParent(String name, boolean searchParent) {
         if (symbols.containsKey(name)) {
             return Optional.ofNullable(symbols.get(name));
+        }
+        if (searchParent && parent != null) {
+            return parent.resolve(name, true);
         }
         return Optional.empty();
     }

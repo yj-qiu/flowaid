@@ -6,12 +6,10 @@
 | 待办 | 来源 | 优先级 | 状态 |
 |------|------|--------|------|
 | 重构 core 模块的 ProvidedAdapter 和模板 | Session 30 | 高 | ⏳ |
-| 端到端编译测试 | Session 30 | 高 | ⏳ 进行中：发现大量 Reference 未解析，需排查 LinkingPass |
+| 端到端编译测试 | Session 30 | 高 | ⏳ 进行中：LinkingPass 已修复，extends 引用解析完成 |
 | plan 路径解析（`resolveGenerationPath()` 返回空字符串） | Session 26 | 低 | ⏳ |
-| CallReference 两段式提升 module 字段（修复 NPE） | Session 30 | 高 | ✅ |
-| UnresolvedReferenceValidator 递归校验所有 Reference | Session 30 | 高 | ✅ |
-| ProvidedAdapterTest 推倒重写 | Session 30 | 高 | ✅ |
-| FreeMarkerCodeGeneratorE2ETest 新建 | Session 30 | 高 | ✅ |
+| LinkingPass 作用域机制完善 | Session 31 | 高 | ✅ |
+| EndpointAdapter null 安全处理 | Session 31 | 高 | ✅ |
 
 ### versioning
 | 待办 | 来源 | 优先级 | 状态 |
@@ -46,8 +44,10 @@
 ### 高
 | 待办 | 模块 | 来源 |
 |------|------|------|
+| 端到端编译测试 | compiler | 30 |
 | 重构 core 模块的 ProvidedAdapter 和模板 | compiler | 30 |
-| 端到端编译测试 + Reference 未解析排查 | compiler | 30 |
+| LinkingPass 作用域机制完善 | compiler | 31 |
+| EndpointAdapter null 安全处理 | compiler | 31 |
 
 ### 中
 | 待办 | 模块 | 来源 |

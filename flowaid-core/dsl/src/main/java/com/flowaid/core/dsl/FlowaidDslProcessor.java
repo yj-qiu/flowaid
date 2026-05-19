@@ -104,8 +104,8 @@ public class FlowaidDslProcessor implements DslProcessor {
         // 解析 Reference，建立节点间连接
         // ========================================
         LinkingPass linkingPass = LinkingPass.create(context);
-        for (Node node : fileToNode.values()) {
-            linkingPass.link(node);
+        for (Map.Entry<FileMeta, Node> entry : fileToNode.entrySet()) {
+            linkingPass.link(entry.getValue(), entry.getKey());
         }
 
         // ========================================

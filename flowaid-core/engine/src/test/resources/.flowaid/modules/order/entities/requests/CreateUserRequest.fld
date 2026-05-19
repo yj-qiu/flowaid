@@ -1,0 +1,8 @@
+entity CreateUserRequest {
+    username: String;
+    password: String;
+    email: String;
+    phone: String;
+    realName: String;
+    gender: [MALE, FEMALE, UNKNOWN];
+}

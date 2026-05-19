@@ -70,11 +70,11 @@ public class DefaultLinkingPass implements LinkingPass {
      * </ul>
      */
     private final Map<Class<?>, BiFunction<Node, SymbolTable, SymbolTable>> HANDLERS = Map.ofEntries(
-            Map.entry(EntityFile.class, (node, scope) -> linkFile((EntityFile) node, scope)),
-            Map.entry(ServiceFile.class, (node, scope) -> linkFile((ServiceFile) node, scope)),
-            Map.entry(ControllerFile.class, (node, scope) -> linkFile((ControllerFile) node, scope)),
-            Map.entry(UtilFile.class, (node, scope) -> linkFile((UtilFile) node, scope)),
-            Map.entry(ComponentFile.class, (node, scope) -> linkFile((ComponentFile) node, scope)),
+            Map.entry(EntityFile.class, (node, scope) -> linkEntityFile((EntityFile) node, scope)),
+            Map.entry(ServiceFile.class, (node, scope) -> linkServiceFile((ServiceFile) node, scope)),
+            Map.entry(ControllerFile.class, (node, scope) -> linkControllerFile((ControllerFile) node, scope)),
+            Map.entry(UtilFile.class, (node, scope) -> linkUtilFile((UtilFile) node, scope)),
+            Map.entry(ComponentFile.class, (node, scope) -> linkComponentFile((ComponentFile) node, scope)),
             Map.entry(ModuleFile.class, (node, scope) -> linkModule((ModuleFile) node, scope)),
             Map.entry(EntityType.class, (node, scope) -> {
                 linkEntityType((EntityType) node, scope);
@@ -111,15 +111,23 @@ public class DefaultLinkingPass implements LinkingPass {
     /**
      * 链接节点及其子树的引用
      */
-    public void link(Node node) {
-        link(node, context.getGlobalSymbols());
+    @Override
+    public void link(Node node, FileMeta fileMeta) {
+        if (node == null) return;
+
+        String moduleName = fileMeta.moduleName();
+        SymbolTable moduleScope = context.getGlobalSymbols()
+                .getChildScope(moduleName)
+                .orElse(context.getGlobalSymbols());
+        link(node, moduleScope);
     }
 
     /**
      * 链接节点及其子树，带当前作用域上下文
      */
+    @Override
     public void link(Node node, SymbolTable currentScope) {
-        if (node == null || currentScope == null) return;
+        if (node == null) return;
 
         Class<?> nodeType = node.getClass();
         BiFunction<Node, SymbolTable, SymbolTable> handler = HANDLERS.get(nodeType);
@@ -134,10 +142,42 @@ public class DefaultLinkingPass implements LinkingPass {
     }
 
     /**
-     * 链接文件节点，进入其 child scope
+     * 链接实体文件，解析 extends 引用后进入 child scope
      */
-    private <T extends FlowaidFile> SymbolTable linkFile(T file, SymbolTable currentScope) {
-        return currentScope.getChildScope(file.identifier()).orElse(null);
+    private SymbolTable linkEntityFile(EntityFile entity, SymbolTable currentScope) {
+        entity.extends_().ifPresent(ref -> resolveInScope(ref, EntityFile.class, currentScope));
+        return currentScope.getChildScope(entity.identifier()).orElse(null);
+    }
+
+    /**
+     * 链接服务文件，解析 extends 引用后进入 child scope
+     */
+    private SymbolTable linkServiceFile(ServiceFile service, SymbolTable currentScope) {
+        service.extends_().ifPresent(ref -> resolveInScope(ref, ServiceFile.class, currentScope));
+        return currentScope.getChildScope(service.identifier()).orElse(null);
+    }
+
+    /**
+     * 链接控制器文件，进入 child scope
+     */
+    private SymbolTable linkControllerFile(ControllerFile controller, SymbolTable currentScope) {
+        return currentScope.getChildScope(controller.identifier()).orElse(null);
+    }
+
+    /**
+     * 链接工具文件，解析 extends 引用后进入 child scope
+     */
+    private SymbolTable linkUtilFile(UtilFile util, SymbolTable currentScope) {
+        util.extends_().ifPresent(ref -> resolveInScope(ref, UtilFile.class, currentScope));
+        return currentScope.getChildScope(util.identifier()).orElse(null);
+    }
+
+    /**
+     * 链接组件文件，解析 extends 引用后进入 child scope
+     */
+    private SymbolTable linkComponentFile(ComponentFile component, SymbolTable currentScope) {
+        component.extends_().ifPresent(ref -> resolveInScope(ref, ComponentFile.class, currentScope));
+        return currentScope.getChildScope(component.identifier()).orElse(null);
     }
 
     /**
@@ -252,7 +292,7 @@ public class DefaultLinkingPass implements LinkingPass {
         });
 
         if (!definedType.reference().isResolved()) {
-            definedType.addError("Cannot resolve type '" + identifier + "'");
+            definedType.addError("Could not resolve type '" + identifier + "'");
         }
     }
 
@@ -354,7 +394,7 @@ public class DefaultLinkingPass implements LinkingPass {
                 .ifPresent(ref::resolve);
 
         if (!ref.isResolved()) {
-            String errorMsg = String.format("Cannot resolve %s '%s' in scope '%s'",
+            String errorMsg = String.format("Could not resolve %s '%s' in scope '%s'",
                     expectedType.getSimpleName(),
                     ref.rawText(),
                     scope.getScopeName().orElse("unknown"));
@@ -374,7 +414,7 @@ public class DefaultLinkingPass implements LinkingPass {
                 .ifPresent(ref::resolve);
 
         if (!ref.isResolved()) {
-            String errorMsg = String.format("Cannot resolve %s: %s",
+            String errorMsg = String.format("Could not resolve %s: %s",
                     expectedType.getSimpleName(),
                     ref.rawText());
             ref.addError(errorMsg);
