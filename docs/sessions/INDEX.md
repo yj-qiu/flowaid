@@ -91,8 +91,10 @@ docs/sessions/{序号}_{主题}_{日期}.md
 | [24_Phase2_Task3_完成_20260516.md](./24_Phase2_Task3_完成_20260516.md) | Phase 2 Task 3 - Server Compiler 模块完成 | 2026-05-16 |
 | [25_Phase2_Task4_完成_20260516.md](./25_Phase2_Task4_完成_20260516.md) | Phase 2 Task 4 - Versioning 模块实现 | 2026-05-16 |
 | [28_Server模块测试覆盖完成_20260517.md](./28_Server模块测试覆盖完成_20260517.md) | 恢复误删文件 + Resource.id 类型修复 | 2026-05-17 |
-| [29_B_Phase3_Web端主题系统与编辑器重构_20260517.md](./29_B-Phase3-Web端主题系统与编辑器重构.md) | Web 端主题系统与编辑器悬浮卡片重构 | 2026-05-17 |
+| [29_B_Phase3_Web端主题系统与编辑器重构_20260517.md](./Session-029-B-Phase3-Web端主题系统与编辑器重构.md) | Web 端主题系统与编辑器悬浮卡片重构 | 2026-05-17 |
 | [30_Core模块ProvidedAdapter与Reference解析修复_20260518.md](./30_Core模块ProvidedAdapter与Reference解析修复_20260518.md) | Provided 模板修复 + CallReference NPE 修复 + E2E 测试 | 2026-05-18 |
+| [31_DSL_LinkingPass修复与作用域机制完善_20260519.md](./31_DSL_LinkingPass修复与作用域机制完善_20260519.md) | DSL LinkingPass 修复与作用域机制完善 | 2026-05-19 |
+| [32_CodeMirror6集成完成_20260519.md](./32_CodeMirror6集成完成_20260519.md) | CodeMirror 6 集成替代 textarea | 2026-05-19 |
 
 ### review（代码审查、重构建议）
 （当前无此类型 session）
@@ -131,7 +133,9 @@ Flowaid 是一款面向中小型公司的**业务逻辑建模与代码生成工�
 
 ## 项目状态
 
-当前处于 **Phase 2 已完成**，所有 Task 全部完成。
+当前处于 **Phase 3 Web 端持续完善中**，正在进行：
+- CodeMirror 6 编辑器集成 ✅ 完成
+- 下一步：LSP 支持、ThemeManager 重构
 
 核心原则：flowaid-core 是纯库，被 server 依赖，不独立运行。
 

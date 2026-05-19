@@ -22,6 +22,7 @@
 | [ADR-011](./ADR-011-编辑器悬浮卡片布局.md) | 编辑器悬浮卡片布局 | Session 29 | 2026-05-17 |
 | [ADR-012](./ADR-012-PROVIDED模板生成策略.md) | PROVIDED 模板仅在 common 模块生成一次 | Session 30 | 2026-05-18 |
 | [ADR-013](./ADR-013-CallReference两段式自动提升.md) | CallReference 两段式引用自动提升为三段式 | Session 30 | 2026-05-18 |
+| [ADR-014](./ADR-014-CodeMirror6编辑器选型.md) | CodeMirror 6 编辑器选型 | Session 32 | 2026-05-19 |
 
 ## 按模块分类
 
@@ -48,6 +49,13 @@
 | 编号 | 决策 |
 |------|------|
 | ADR-009 | 三层测试策略 |
+
+### Web UI
+| 编号 | 决策 |
+|------|------|
+| ADR-010 | Web 主题系统 |
+| ADR-011 | 编辑器悬浮卡片布局 |
+| ADR-014 | CodeMirror 6 编辑器选型 |
 
 ### DSL / Core
 | 编号 | 决策 |

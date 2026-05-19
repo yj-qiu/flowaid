@@ -1,5 +1,5 @@
 CREATE TABLE IF NOT EXISTS resource (
-    id          INTEGER PRIMARY KEY,
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
     parent_id   INTEGER NOT NULL DEFAULT 0,
     path        TEXT    NOT NULL,
     type        INTEGER NOT NULL DEFAULT 0

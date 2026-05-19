@@ -7,9 +7,10 @@ import { themeManager } from '../theme/ThemeManager'
 
 const store = useEditorStore()
 const activeMenu = ref<string | null>(null)
+const activeSubmenu = ref<string | null>(null)
 
 interface MenuItem {
-  label: string
+  label?: string
   action?: () => void
   checked?: boolean | (() => boolean)
   divider?: boolean
@@ -81,6 +82,7 @@ function handleItemClick(item: MenuItem) {
   if (item.action && !item.children) {
     item.action()
     activeMenu.value = null
+    activeSubmenu.value = null
   }
 }
 
@@ -118,10 +120,12 @@ onUnmounted(() => {
             <div
               v-else-if="item.children"
               class="menubar__dropdown-item menubar__dropdown-item--sub"
+              @mouseenter="activeSubmenu = item.label ?? null"
+              @mouseleave="activeSubmenu = null"
             >
               <span>{{ item.label }}</span>
               <ChevronRight :size="10" class="menubar__arrow-icon" />
-              <div class="menubar__submenu">
+              <div v-if="activeSubmenu === item.label" class="menubar__submenu">
                 <template v-for="sub in item.children" :key="sub.label">
                   <div v-if="sub.divider" class="menubar__divider"></div>
                   <div

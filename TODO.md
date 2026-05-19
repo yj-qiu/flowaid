@@ -21,8 +21,9 @@
 ### ui (Web)
 | 待办 | 来源 | 优先级 | 状态 |
 |------|------|--------|------|
-| CodeMirror 6 集成替代 textarea | Session 29 | 中 | ⏳ |
-| 文件树 + 编辑器端到端 CRUD 测试 | Session 29 | 低 | ⏳ |
+| LSP 支持（Language Server Protocol） | Session 32 | 中 | ⏳ |
+| ThemeManager 重构为观察者模式 | Session 32 | 低 | ⏳ |
+| 自建扩展 API（参考 VSCode 风格） | Session 32 | 低 | ⏳ |
 | 图形化建模 + 三端实现（Phase 4） | Session 02 | 低 | ⏳ |
 
 ### auth
@@ -40,14 +41,12 @@
 ### 高
 | 待办 | 模块 | 来源 |
 |------|------|------|
-| 文件树 + 编辑器端到端 CRUD 测试 | ui | 29 |
 
 ### 中
 | 待办 | 模块 | 来源 |
 |------|------|------|
 | 三路合并算法 | versioning | 23/25 |
-| CodeMirror 6 集成 | ui | 29 |
-| Web Interface Guidelines 合规检查 | ui | 29 |
+| LSP 支持 | ui | 32 |
 
 ### 低
 | 待办 | 模块 | 来源 |
@@ -55,6 +54,8 @@
 | Client 层（REST API 封装） | cli | 27 |
 | 悲观锁 | versioning | 23/25 |
 | plan 路径解析 | compiler | 26 |
+| ThemeManager 重构 | ui | 32 |
+| 自建扩展 API | ui | 32 |
 | 用户认证系统 | auth | 23/25 |
 | 图形化建模 + 三端实现 | ui | 02 |
 | AI 能力嵌入 | ai | 02 |

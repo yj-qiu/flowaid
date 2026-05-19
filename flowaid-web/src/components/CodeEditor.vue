@@ -1,8 +1,13 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, shallowRef, watch } from 'vue'
 import { X, Plus } from 'lucide-vue-next'
+import { Codemirror } from 'vue-codemirror'
+import { EditorView, keymap, lineNumbers } from '@codemirror/view'
+import { defaultKeymap, history, historyKeymap } from '@codemirror/commands'
 import { useEditorStore } from '../stores/editor'
 import { useFileTreeStore } from '../stores/fileTree'
+import { flowaidLanguage, flowaidTheme } from '../editor'
+import { themeManager } from '../theme/ThemeManager'
 import CompileResult from './CompileResult.vue'
 import Dialog from './ui/Dialog.vue'
 import Button from './ui/Button.vue'
@@ -12,22 +17,33 @@ const fileTree = useFileTreeStore()
 
 const newFileDialogVisible = ref(false)
 const newFileName = ref('')
-const textareaRef = ref<HTMLTextAreaElement | null>(null)
-const gutterRef = ref<HTMLDivElement | null>(null)
+const cmView = shallowRef<EditorView | null>(null)
 
-const lineNumbers = computed(() => {
-  const count = (store.content.match(/\n/g) || []).length + 1
-  return Array.from({ length: count }, (_, i) => i + 1)
+const isDark = computed(() => themeManager.current === 'dark')
+
+const extensions = computed(() => [
+  lineNumbers(),
+  flowaidLanguage,
+  flowaidTheme(isDark.value),
+  EditorView.lineWrapping,
+  keymap.of([...defaultKeymap, ...historyKeymap]),
+  history(),
+])
+
+// 当 store.content 变化时同步到 Codemirror（外部变化如 tab 切换）
+watch(() => store.content, (newContent) => {
+  if (cmView.value) {
+    const current = cmView.value.state.doc.toString()
+    if (current !== newContent) {
+      cmView.value.dispatch({
+        changes: { from: 0, to: current.length, insert: newContent }
+      })
+    }
+  }
 })
 
-function onScroll() {
-  if (textareaRef.value && gutterRef.value) {
-    gutterRef.value.scrollTop = textareaRef.value.scrollTop
-  }
-}
-
-function onUpdate(value: string) {
-  store.setContent(value)
+function onCodemirrorReady(payload: { view: EditorView }) {
+  cmView.value = payload.view
 }
 
 function onKeydown(e: KeyboardEvent) {
@@ -114,23 +130,11 @@ async function confirmNewFile() {
           <span v-if="saveLabel" class="code-editor__save-hint">{{ saveLabel }}</span>
         </div>
         <div class="code-editor__body">
-          <div class="code-editor__gutter" ref="gutterRef">
-            <div
-              v-for="n in lineNumbers"
-              :key="n"
-              class="code-editor__line-number"
-            >{{ n }}</div>
-          </div>
-          <textarea
-            ref="textareaRef"
-            class="code-editor__textarea"
-            :value="store.content"
-            @input="onUpdate(($event.target as HTMLTextAreaElement).value)"
-            @scroll="onScroll"
-            spellcheck="false"
-            aria-label="代码编辑区"
-            autocomplete="off"
-          ></textarea>
+          <Codemirror
+            v-model="store.content"
+            :extensions="extensions"
+            @ready="onCodemirrorReady"
+          />
         </div>
         <CompileResult />
       </template>
@@ -289,52 +293,7 @@ async function confirmNewFile() {
 
 .code-editor__body {
   flex: 1;
-  overflow: hidden;
-  background: var(--bg-surface);
-  display: flex;
-}
-
-.code-editor__gutter {
-  padding: 12px 0 0 0;
-  overflow: hidden;
-  min-width: 44px;
-  text-align: right;
-  user-select: none;
-  flex-shrink: 0;
-  background: var(--bg-sidebar)
-}
-
-.code-editor__line-number {
-  padding: 0 10px 0 8px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
-.code-editor__textarea {
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  background: var(--bg-surface);
-  color: var(--text-primary);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.6;
-  border: none;
-  resize: none;
-  padding: 12px 16px;
-  tab-size: 2;
-}
-
-.code-editor__textarea:focus,
-.code-editor__textarea:focus-visible {
-  outline: none;
-}
-
-.code-editor__textarea::selection {
-  background: var(--accent);
-  color: #fff;
+  min-height: 0;
 }
 
 .code-editor__default {

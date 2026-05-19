@@ -88,3 +88,44 @@ card-on-desk 模式：
 
 - [ADR-010](../docs/adr/ADR-010-Web主题系统.md)
 - [ADR-011](../docs/adr/ADR-011-编辑器悬浮卡片布局.md)
+- [ADR-014](../docs/adr/ADR-014-CodeMirror6编辑器选型.md)
+
+---
+
+## CodeMirror 6 集成
+
+### 架构
+
+```
+editor/
+├── index.ts                   # 统一导出
+├── languages/flowaid.ts       # DSL 语法高亮（StreamLanguage）
+└── themes/flowaidTheme.ts     # CodeMirror 主题 + 语法高亮（HighlightStyle）
+```
+
+### 关键规则
+
+1. **语法高亮使用 `HighlightStyle.define()`**，不是 `EditorView.theme({'.cm-keyword': ...})`
+   - `HighlightStyle` 将 StreamLanguage 的 token 类型映射到 lezer tag，再决定颜色
+   - `EditorView.theme()` 对 `.cm-keyword` 这类语法 CSS 类不一定生效
+
+2. **语法颜色硬编码在 HighlightStyle 配置中**，不能通过 CSS 变量动态切换
+   - CodeMirror 6 的 HighlightStyle 不支持 CSS `var()` 引用
+   - 暗色/亮色通过 `flowaidTheme(isDark)` 切换两组 HighlightStyle
+
+3. **UI 样式（背景/边框/gutter）仍使用 `EditorView.theme()` + CSS 变量**
+   - 这些样式不涉及语法 token，可以通过 CSS 变量实现主题切换
+
+4. **暗色主题配色参考 IntelliJ IDEA Darcula**
+   - Keyword: `#e2b0ff` (亮紫) → code: `tags.keyword`
+   - Type: `#ffe484` (亮黄) → code: `tags.typeName`
+   - String: `#d4f0b0` (亮绿) → code: `tags.string`
+   - Number: `#ffe484` (亮黄) → code: `tags.number`
+   - Comment: `#a3b8d6` (亮灰蓝) → code: `tags.comment`, fontStyle italic
+
+### 行号对齐规则
+
+- `.cm-gutters` 不设 padding，因为 padding 会对每一行生效
+- `.cm-content` 的 `padding: 12px 0px` 只对第一行生效
+- `.cm-lineNumbers .cm-gutterElement` 只保留水平 padding，不设垂直 padding
+- `.cm-gutters` 使用 `paddingTop: '12px'` 匹配 content 顶部 padding
