@@ -2,14 +2,21 @@
 import Toolbar from './Toolbar.vue'
 import FileTree from './FileTree.vue'
 import CodeEditor from './CodeEditor.vue'
+import ActivityBar from './ActivityBar.vue'
+import CompileStatusPanel from './CompileStatusPanel.vue'
+import { useCompilerStore } from '../stores/compiler'
+
+const compilerStore = useCompilerStore()
 </script>
 
 <template>
   <div class="app-layout">
     <Toolbar />
     <div class="app-layout__body">
+      <ActivityBar />
       <aside class="app-layout__sidebar">
-        <FileTree />
+        <FileTree v-if="compilerStore.sidebarView === 'files'" />
+        <CompileStatusPanel v-else />
       </aside>
       <div class="app-layout__desk">
         <main class="app-layout__editor">
@@ -30,7 +37,7 @@ import CodeEditor from './CodeEditor.vue'
 
 .app-layout__body {
   display: grid;
-  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-columns: 48px var(--sidebar-width) 1fr;
   overflow: hidden;
 }
 
@@ -48,5 +55,6 @@ import CodeEditor from './CodeEditor.vue'
 .app-layout__editor {
   flex: 1;
   overflow: hidden;
+  background: transparent;
 }
 </style>

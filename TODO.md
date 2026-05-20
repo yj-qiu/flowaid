@@ -25,6 +25,7 @@
 | ThemeManager 重构为观察者模式 | Session 32 | 低 | ⏳ |
 | 自建扩展 API（参考 VSCode 风格） | Session 32 | 低 | ⏳ |
 | 图形化建模 + 三端实现（Phase 4） | Session 02 | 低 | ⏳ |
+| 提取视图Composables | 手动添加 | 中 | ⏳ |
 
 ### auth
 | 待办 | 来源 | 优先级 | 状态 |
@@ -47,6 +48,7 @@
 |------|------|------|
 | 三路合并算法 | versioning | 23/25 |
 | LSP 支持 | ui | 32 |
+| 提取视图Composables | ui | 手动添加 |
 
 ### 低
 | 待办 | 模块 | 来源 |

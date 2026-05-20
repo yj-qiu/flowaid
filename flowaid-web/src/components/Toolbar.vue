@@ -2,10 +2,12 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { Play, Sparkles, ChevronRight, Check } from 'lucide-vue-next'
 import Button from './ui/Button.vue'
-import { useEditorStore } from '../stores/editor'
+import { useCompilerStore } from '../stores/compiler'
+import { useCompiler } from '../composables/useCompiler'
 import { themeManager } from '../theme/ThemeManager'
 
-const store = useEditorStore()
+const compilerStore = useCompilerStore()
+const { compile: doCompile, plan: doPlan, generate: doGenerate, compileAndGenerate: doCompileAndGenerate } = useCompiler()
 const activeMenu = ref<string | null>(null)
 const activeSubmenu = ref<string | null>(null)
 
@@ -27,18 +29,27 @@ const menus: MenuGroup[] = [
   { label: '编辑', items: [] },
   { label: '视图', items: [] },
   {
-    label: '编译',
-    items: [
-      {
-        label: '编译',
-        action: () => store.runCompile()
-      },
-      {
-        label: '编译并生成',
-        action: () => store.runCompileAndGenerate()
-      }
-    ]
-  },
+      label: '编译',
+      items: [
+        {
+          label: '编译',
+          action: () => doCompile()
+        },
+        {
+          label: '计划',
+          action: () => doPlan()
+        },
+        {
+          label: '生成',
+          action: () => doGenerate()
+        },
+        { divider: true },
+        {
+          label: '编译并生成',
+          action: () => doCompileAndGenerate()
+        }
+      ]
+    },
   {
     label: '设置',
     items: [
@@ -104,6 +115,7 @@ onUnmounted(() => {
 
 <template>
   <div class="menubar">
+    <div class="menubar__spacer"></div>
     <div class="menubar__left">
       <div
         v-for="menu in menus"
@@ -157,8 +169,8 @@ onUnmounted(() => {
       <Button
         variant="ghost"
         size="sm"
-        :loading="store.isCompiling"
-        @click="store.runCompile()"
+        :loading="compilerStore.isCompiling"
+        @click="doCompile"
       >
         <Play :size="13" />
         编译
@@ -166,8 +178,8 @@ onUnmounted(() => {
       <Button
         variant="success"
         size="sm"
-        :loading="store.isGenerating"
-        @click="store.runCompileAndGenerate()"
+        :loading="compilerStore.isGenerating"
+        @click="doCompileAndGenerate"
       >
         <Sparkles :size="13" />
         编译并生成
@@ -178,24 +190,29 @@ onUnmounted(() => {
 
 <style scoped>
 .menubar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 48px var(--sidebar-width) 1fr auto;
   height: var(--toolbar-height);
-  padding: 0 4px;
   background: var(--bg-primary);
   border-bottom: 1px solid var(--border);
   flex-shrink: 0;
   user-select: none;
+  padding-right: 48px;
+}
+
+.menubar__spacer {
+  grid-column: 1;
 }
 
 .menubar__left {
+  grid-column: 2;
   display: flex;
   align-items: center;
   height: 100%;
 }
 
 .menubar__right {
+  grid-column: 4;
   display: flex;
   align-items: center;
   gap: 4px;

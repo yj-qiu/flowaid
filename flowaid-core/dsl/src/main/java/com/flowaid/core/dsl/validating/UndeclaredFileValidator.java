@@ -39,7 +39,7 @@ public class UndeclaredFileValidator implements Validator {
         List<FileMeta> allFiles = context.moduleContext().getAllFiles();
 
         for (FileMeta fileMeta : allFiles) {
-            if (!moduleName.equals(fileMeta.moduleName())) {
+            if (!moduleName.equals(fileMeta.moduleName()) || fileMeta.fileName().endsWith(".module")) {
                 continue;
             }
 

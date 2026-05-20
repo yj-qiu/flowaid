@@ -8,7 +8,6 @@ import { useEditorStore } from '../stores/editor'
 import { useFileTreeStore } from '../stores/fileTree'
 import { flowaidLanguage, flowaidTheme } from '../editor'
 import { themeManager } from '../theme/ThemeManager'
-import CompileResult from './CompileResult.vue'
 import Dialog from './ui/Dialog.vue'
 import Button from './ui/Button.vue'
 
@@ -136,7 +135,6 @@ async function confirmNewFile() {
             @ready="onCodemirrorReady"
           />
         </div>
-        <CompileResult />
       </template>
       <div v-else class="code-editor__default">
         <p class="code-editor__default-hint">新建文本文件开始编辑</p>

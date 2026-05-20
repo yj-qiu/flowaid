@@ -1,8 +1,8 @@
 import client from './client'
 
 export interface DiagnosticInfo {
+  level: 'ERROR' | 'WARNING' | 'INFO'
   message: string
-  severity: 'ERROR' | 'WARNING' | 'INFO'
   source: string
   line: number
   column: number
@@ -10,18 +10,27 @@ export interface DiagnosticInfo {
 
 export interface CompileResult {
   success: boolean
+  modules: string[]
+  services: string[]
+  controllers: string[]
+  entities: string[]
+  enums: string[]
+  utils: string[]
+  components: string[]
   diagnostics: DiagnosticInfo[]
-  moduleCount: number
 }
 
 export interface GenerationPlanTask {
   fileId: string
-  fileType: string
-  outputPath: string
+  fileName: string
+  moduleName: string
+  type: string
+  relativePath: string
 }
 
 export interface GenerationPlanResult {
   success: boolean
+  message: string
   tasks: GenerationPlanTask[]
 }
 
@@ -48,5 +57,10 @@ export async function generate(): Promise<GenerateResult> {
 
 export async function compileAndGenerate(): Promise<GenerateResult> {
   const { data } = await client.post<GenerateResult>('/compiler/compile-and-generate')
+  return data
+}
+
+export async function generateByFileId(fileId: string): Promise<GenerateResult> {
+  const { data } = await client.post<GenerateResult>(`/compiler/generate/${fileId}`)
   return data
 }
