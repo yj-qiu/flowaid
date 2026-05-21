@@ -64,3 +64,79 @@ export async function generateByFileId(fileId: string): Promise<GenerateResult> 
   const { data } = await client.post<GenerateResult>(`/compiler/generate/${fileId}`)
   return data
 }
+
+// ============ Graph API ============
+
+export interface ModuleGraphNode {
+  id: string
+  name: string
+}
+
+export interface ModuleGraphEdge {
+  source: string
+  target: string
+  type: string
+}
+
+export interface ModuleGraphResponse {
+  nodes: ModuleGraphNode[]
+  edges: ModuleGraphEdge[]
+}
+
+export interface EntityGraphNode {
+  id: string
+  module: string
+  name: string
+  fields: Array<{ name: string; type: string; optional: boolean }>
+  extends?: string
+}
+
+export interface EntityGraphEdge {
+  source: string
+  target: string
+  type: string
+  label?: string
+}
+
+export interface EntityGraphResponse {
+  nodes: EntityGraphNode[]
+  edges: EntityGraphEdge[]
+}
+
+export interface ServiceGraphNode {
+  id: string
+  module: string
+  name: string
+  methods: Array<{
+    name: string
+    params: Array<{ name: string; type: string; optional: boolean }>
+    returnType: string
+    calls: Array<{ module: string; service: string; method: string; fullId: string }>
+  }>
+}
+
+export interface ServiceGraphEdge {
+  source: string
+  target: string
+  type: string
+}
+
+export interface ServiceGraphResponse {
+  nodes: ServiceGraphNode[]
+  edges: ServiceGraphEdge[]
+}
+
+export async function fetchModuleGraph(): Promise<ModuleGraphResponse> {
+  const { data } = await client.get<ModuleGraphResponse>('/compiler/graph/module')
+  return data
+}
+
+export async function fetchEntityGraph(module: string): Promise<EntityGraphResponse> {
+  const { data } = await client.get<EntityGraphResponse>(`/compiler/graph/entity/${module}`)
+  return data
+}
+
+export async function fetchServiceGraph(module: string): Promise<ServiceGraphResponse> {
+  const { data } = await client.get<ServiceGraphResponse>(`/compiler/graph/service/${module}`)
+  return data
+}
