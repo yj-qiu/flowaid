@@ -4,6 +4,7 @@ import FileTree from './FileTree.vue'
 import CodeEditor from './CodeEditor.vue'
 import ActivityBar from './ActivityBar.vue'
 import CompileStatusPanel from './CompileStatusPanel.vue'
+import GraphView from './graph/GraphView.vue'
 import { useCompilerStore } from '../stores/compiler'
 
 const compilerStore = useCompilerStore()
@@ -16,10 +17,13 @@ const compilerStore = useCompilerStore()
       <ActivityBar />
       <aside class="app-layout__sidebar">
         <FileTree v-if="compilerStore.sidebarView === 'files'" />
-        <CompileStatusPanel v-else />
+        <CompileStatusPanel v-else-if="compilerStore.sidebarView === 'compile'" />
       </aside>
       <div class="app-layout__desk">
-        <main class="app-layout__editor">
+        <!-- 图形视图模式 -->
+        <GraphView v-if="compilerStore.graphViewEnabled" />
+        <!-- 编辑器模式 -->
+        <main v-else class="app-layout__editor">
           <CodeEditor />
         </main>
       </div>

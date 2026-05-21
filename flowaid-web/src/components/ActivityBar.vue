@@ -1,16 +1,22 @@
 <script setup lang="ts">
-import { Files, Info } from 'lucide-vue-next'
+import { Files, Info, LayoutGrid } from 'lucide-vue-next'
 import { useCompilerStore } from '../stores/compiler'
 
 const store = useCompilerStore()
 
 const items = [
   { id: 'files' as const, icon: Files, label: '文件' },
-  { id: 'compile' as const, icon: Info, label: '编译状态' }
+  { id: 'compile' as const, icon: Info, label: '编译状态' },
+  { id: 'graph' as const, icon: LayoutGrid, label: '图形视图' }
 ]
 
-function switchView(id: 'files' | 'compile') {
-  store.sidebarView = id
+function switchView(id: 'files' | 'compile' | 'graph') {
+  if (id === 'graph') {
+    store.graphViewEnabled = true
+  } else {
+    store.sidebarView = id
+    store.graphViewEnabled = false
+  }
 }
 </script>
 
@@ -21,7 +27,7 @@ function switchView(id: 'files' | 'compile') {
         v-for="item in items"
         :key="item.id"
         class="activity-bar__item"
-        :class="{ 'activity-bar__item--active': store.sidebarView === item.id }"
+        :class="{ 'activity-bar__item--active': item.id === 'graph' ? store.graphViewEnabled : store.sidebarView === item.id }"
         :title="item.label"
         @click="switchView(item.id)"
       >

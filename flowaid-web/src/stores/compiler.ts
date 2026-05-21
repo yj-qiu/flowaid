@@ -22,6 +22,7 @@ export const useCompilerStore = defineStore('compiler', () => {
   const generateResult = ref<GenerateResult | null>(null)
   const phase = ref<CompilationPhase>('idle')
   const sidebarView = ref<'files' | 'compile'>('files')
+  const graphViewEnabled = ref(false)
 
   function reset() {
     compileResult.value = null
@@ -38,6 +39,7 @@ export const useCompilerStore = defineStore('compiler', () => {
     generateResult,
     phase,
     sidebarView,
+    graphViewEnabled,
     reset
   }
 })
