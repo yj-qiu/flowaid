@@ -49,9 +49,9 @@ function isServiceNode(node: EntityNode | ServiceNode): node is ServiceNode {
             </tbody>
           </table>
         </div>
-        <div v-if="node.extends" class="node-panel__section">
+        <div v-if="node.extends_" class="node-panel__section">
           <h4>继承</h4>
-          <span class="node-panel__extends">{{ node.extends }}</span>
+          <span class="node-panel__extends">{{ node.extends_ }}</span>
         </div>
       </template>
 

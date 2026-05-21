@@ -88,7 +88,7 @@ export interface EntityGraphNode {
   module: string
   name: string
   fields: Array<{ name: string; type: string; optional: boolean }>
-  extends?: string
+  extends_?: string
 }
 
 export interface EntityGraphEdge {

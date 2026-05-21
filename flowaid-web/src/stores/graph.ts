@@ -118,7 +118,7 @@ export const useGraphStore = defineStore('graph', () => {
         module: n.module,
         name: n.name,
         fields: n.fields,
-        extends: n.extends
+        extends_: n.extends_
       })),
       edges: entityData.edges.map(e => ({
         type: e.type as 'extends' | 'has',

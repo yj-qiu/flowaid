@@ -34,7 +34,7 @@
 | LSP 支持（Language Server Protocol） | Session 32 | 中 | ⏳ |
 | ThemeManager 重构为观察者模式 | Session 32 | 低 | ⏳ |
 | 自建扩展 API（参考 VSCode 风格） | Session 32 | 低 | ⏳ |
-| 图形化建模 + 三端实现（Phase 4） | Session 02 | 低 | ⏳ |
+| 图形化建模（Web 端） | Session 02 | 低 | ⏳ |
 | 提取视图Composables | 手动添加 | 中 | ⏳ |
 | Web Interface Guidelines 合规检查 | Session 29 | 低 | ⏳ |
 
@@ -76,5 +76,5 @@
 | ThemeManager 重构 | ui | 32 |
 | 自建扩展 API | ui | 32 |
 | 用户认证系统 | auth | 23/25 |
-| 图形化建模 + 三端实现 | ui | 02 |
+| 图形化建模（Web 端） | Session 35 | 中 | ⏳ |
 | AI 能力嵌入 | ai | 02 |

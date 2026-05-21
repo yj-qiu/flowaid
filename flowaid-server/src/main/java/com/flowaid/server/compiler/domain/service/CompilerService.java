@@ -10,6 +10,8 @@ public interface CompilerService {
 
     Compilation compile(List<FileMeta> files, Map<FileMeta, String> fileContents);
 
+    Compilation compile();
+
     Compilation plan(Compilation compilation);
 
     Compilation generate(Compilation compilation);

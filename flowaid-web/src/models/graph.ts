@@ -14,7 +14,7 @@ export interface EntityNode {
   module: string
   name: string
   fields: Field[]
-  extends?: string
+  extends_?: string
 }
 
 export interface ServiceNode {

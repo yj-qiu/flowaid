@@ -27,6 +27,14 @@ public class CoreDslCompiler implements CompilerService {
     private final DslProcessor dslProcessor;
     private final CodeGeneratorFactory codeGeneratorFactory;
     private final GenerationConfig generationConfig;
+    private final DslFileScanner dslFileScanner;
+
+    @Override
+    public Compilation compile() {
+        var files = dslFileScanner.scanModules();
+        var contents = dslFileScanner.readContents(files);
+        return compile(files, contents);
+    }
 
     @Override
     public Compilation compile(List<FileMeta> files, Map<FileMeta, String> fileContents) {
