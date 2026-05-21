@@ -7,6 +7,16 @@
 |------|------|--------|------|
 | plan 路径解析（`resolveGenerationPath()` 返回空字符串） | Session 26 | 低 | ⏳ |
 
+### server
+| 待办 | 来源 | 优先级 | 状态 |
+|------|------|--------|------|
+| 启动初始化逻辑实现（扫描 .flowaid/ 建立 Resource 元数据和初始版本） | Session 33 | 高 | ⏳ |
+| `.head` 文件格式和同步策略 | Session 33 | 中 | ⏳ |
+| 外部修改检测和 merge 策略 | Session 33 | 中 | ⏳ |
+| 大目录异步初始化 | Session 33 | 低 | ⏳ |
+| 失败策略（skip vs abort） | Session 33 | 低 | ⏳ |
+| 用户直接在 IDE 修改文件时是否保留修改 | Session 33 | 低 | ⏳ |
+
 ### versioning
 | 待办 | 来源 | 优先级 | 状态 |
 |------|------|--------|------|
@@ -42,11 +52,14 @@
 ### 高
 | 待办 | 模块 | 来源 |
 |------|------|------|
+| 启动初始化逻辑实现 | server | 33 |
 
 ### 中
 | 待办 | 模块 | 来源 |
 |------|------|------|
 | 三路合并算法 | versioning | 23/25 |
+| `.head` 文件格式和同步策略 | server | 33 |
+| 外部修改检测和 merge 策略 | server | 33 |
 | LSP 支持 | ui | 32 |
 | 提取视图Composables | ui | 手动添加 |
 
@@ -56,6 +69,9 @@
 | Client 层（REST API 封装） | cli | 27 |
 | 悲观锁 | versioning | 23/25 |
 | plan 路径解析 | compiler | 26 |
+| 大目录异步初始化 | server | 33 |
+| 失败策略 | server | 33 |
+| 用户直接在 IDE 修改文件时是否保留修改 | server | 33 |
 | ThemeManager 重构 | ui | 32 |
 | 自建扩展 API | ui | 32 |
 | 用户认证系统 | auth | 23/25 |

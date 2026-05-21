@@ -23,6 +23,7 @@
 | [ADR-012](./ADR-012-PROVIDED模板生成策略.md) | PROVIDED 模板仅在 common 模块生成一次 | Session 30 | 2026-05-18 |
 | [ADR-013](./ADR-013-CallReference两段式自动提升.md) | CallReference 两段式引用自动提升为三段式 | Session 30 | 2026-05-18 |
 | [ADR-014](./ADR-014-CodeMirror6编辑器选型.md) | CodeMirror 6 编辑器选型 | Session 32 | 2026-05-19 |
+| [ADR-015](./ADR-015-工程文件与服务器实例分离模型.md) | 工程文件与服务器实例分离模型 | Session 33 | 2026-05-20 |
 
 ## 按模块分类
 
@@ -31,6 +32,11 @@
 |------|------|
 | ADR-006 | Manager + Client 两层架构 |
 | ADR-007 | 三层配置体系 |
+
+### Server
+| 编号 | 决策 |
+|------|------|
+| ADR-015 | 工程文件与服务器实例分离模型 |
 
 ### Versioning
 | 编号 | 决策 |

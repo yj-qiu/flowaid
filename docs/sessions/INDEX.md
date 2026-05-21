@@ -97,7 +97,7 @@ docs/sessions/{序号}_{主题}_{日期}.md
 | [32_CodeMirror6集成完成_20260519.md](./32_CodeMirror6集成完成_20260519.md) | CodeMirror 6 集成替代 textarea | 2026-05-19 |
 
 ### review（代码审查、重构建议）
-（当前无此类型 session）
+| [33_FileSystem模块架构重构_20260520.md](./33_FileSystem模块架构重构_20260520.md) | FileSystem 模块架构重构 | 2026-05-20 |
 
 ---
 
