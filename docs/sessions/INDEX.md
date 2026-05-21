@@ -95,9 +95,11 @@ docs/sessions/{序号}_{主题}_{日期}.md
 | [30_Core模块ProvidedAdapter与Reference解析修复_20260518.md](./30_Core模块ProvidedAdapter与Reference解析修复_20260518.md) | Provided 模板修复 + CallReference NPE 修复 + E2E 测试 | 2026-05-18 |
 | [31_DSL_LinkingPass修复与作用域机制完善_20260519.md](./31_DSL_LinkingPass修复与作用域机制完善_20260519.md) | DSL LinkingPass 修复与作用域机制完善 | 2026-05-19 |
 | [32_CodeMirror6集成完成_20260519.md](./32_CodeMirror6集成完成_20260519.md) | CodeMirror 6 集成替代 textarea | 2026-05-19 |
+| [33_FileSystem模块架构重构_20260520.md](./33_FileSystem模块架构重构_20260520.md) | FileSystem 模块架构重构 | 2026-05-20 |
+| [34_Phase3完成收尾_20260520.md](./34_Phase3完成收尾_20260520.md) | Phase 3 Web 端完成收尾 | 2026-05-20 |
 
 ### review（代码审查、重构建议）
-| [33_FileSystem模块架构重构_20260520.md](./33_FileSystem模块架构重构_20260520.md) | FileSystem 模块架构重构 | 2026-05-20 |
+（当前无此类型 session）
 
 ---
 
@@ -129,13 +131,21 @@ Flowaid 是一款面向中小型公司的**业务逻辑建模与代码生成工�
 | Task 4 | Versioning 模块 | ✅ 完成 |
 | Task 5 | CLI 框架 | ✅ 完成 |
 
+### Phase 3: Web 端 ✅ 完成
+
+| Task | 内容 | 状态 |
+| --- | --- | --- |
+| Task 1 | 主题系统与菜单栏 | ✅ 完成 |
+| Task 2 | 编辑器重构 | ✅ 完成 |
+| Task 3 | CodeMirror 6 集成 | ✅ 完成 |
+
 ---
 
 ## 项目状态
 
-当前处于 **Phase 3 Web 端持续完善中**，正在进行：
-- CodeMirror 6 编辑器集成 ✅ 完成
-- 下一步：LSP 支持、ThemeManager 重构
+当前处于 **Phase 3 完成，架构完善阶段**
+
+核心功能已完整实现，MVP 达成。详见 [Session 34](./34_Phase3完成收尾_20260520.md)
 
 核心原则：flowaid-core 是纯库，被 server 依赖，不独立运行。
 
