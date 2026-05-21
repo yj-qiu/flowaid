@@ -34,7 +34,7 @@
 | LSP 支持（Language Server Protocol） | Session 32 | 中 | ⏳ |
 | ThemeManager 重构为观察者模式 | Session 32 | 低 | ⏳ |
 | 自建扩展 API（参考 VSCode 风格） | Session 32 | 低 | ⏳ |
-| 图形化建模（Web 端） | Session 02 | 低 | ⏳ |
+| 图形化建模前端完善（节点拖拽、编辑） | Session 35 | 中 | ⏳ |
 | 提取视图Composables | 手动添加 | 中 | ⏳ |
 | Web Interface Guidelines 合规检查 | Session 29 | 低 | ⏳ |
 
@@ -63,6 +63,7 @@
 | 外部修改检测和 merge 策略 | server | 33 |
 | LSP 支持 | ui | 32 |
 | 提取视图Composables | ui | 手动添加 |
+| 图形化建模前端完善（节点拖拽、编辑） | ui | 35 |
 
 ### 低
 | 待办 | 模块 | 来源 |
@@ -75,6 +76,7 @@
 | 用户直接在 IDE 修改文件时是否保留修改 | server | 33 |
 | ThemeManager 重构 | ui | 32 |
 | 自建扩展 API | ui | 32 |
+| 模块图跨模块联合展示 | ui | 35 |
 | 用户认证系统 | auth | 23/25 |
-| 图形化建模（Web 端） | Session 35 | 中 | ⏳ |
 | AI 能力嵌入 | ai | 02 |
+| Web Interface Guidelines 合规检查 | ui | 29 |

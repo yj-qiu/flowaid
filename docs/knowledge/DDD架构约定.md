@@ -71,12 +71,29 @@ interfaces → application → domain ← infrastructure
 4. **领域服务接口在 domain 层**：定义在 domain/service/，实现在 infrastructure/service/
 5. **每个子包都有 package-info.java**：虽不强制，但项目中遵循此惯例
 
+## 额外约束
+
+### 应用服务之间不得互相依赖
+
+应用服务（Application Service）是编排层，不应依赖另一个应用服务。如果多个应用服务需要相同的领域操作，它们应共同依赖领域层的服务接口。
+
+正确：
+```
+GraphAppService → CompilerService (domain)  ✅
+CompilationAppService → CompilerService (domain)  ✅
+```
+
+错误：
+```
+GraphAppService → CompilationAppService  ❌
+```
+
 ## 当前模块状态
 
 | 模块 | DDD 状态 | 说明 |
 |------|---------|------|
 | versioning | ✅ 完整四层 | 47 个文件，严格遵循上述约定 |
-| compiler | ⏳ 单层 | 仅 infrastructure/CoreDslCompiler.java，待引入 Compilation 聚合根重构 |
+| compiler | ✅ 完整四层 | Compilation 聚合根 + Graph 领域模型 + GraphicService 领域接口 + CoreDslCompiler 实现 + DslFileScanner 基础设施 |
 | filesystem | — | 非 DDD 结构，作为底层基础设施 |
 
-**相关参考**: [ADR-001](../adr/ADR-001-守卫代理模式.md), [Session 20](../sessions/20_Phase2_开发计划_20260509.md), [Session 25](../sessions/25_Phase2_Task4_完成_20260516.md)
+**相关参考**: [ADR-001](../adr/ADR-001-守卫代理模式.md), [ADR-008](../adr/ADR-008-Compilation聚合根状态机.md), [ADR-016](../adr/ADR-016-Graph作为Compilation聚合根衍生视图.md), [Session 20](../sessions/20_Phase2_开发计划_20260509.md), [Session 25](../sessions/25_Phase2_Task4_完成_20260516.md), [Session 35](../sessions/35_Phase4_Graph后端实现与DDD重构_20260521.md)

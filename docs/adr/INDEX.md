@@ -24,6 +24,7 @@
 | [ADR-013](./ADR-013-CallReference两段式自动提升.md) | CallReference 两段式引用自动提升为三段式 | Session 30 | 2026-05-18 |
 | [ADR-014](./ADR-014-CodeMirror6编辑器选型.md) | CodeMirror 6 编辑器选型 | Session 32 | 2026-05-19 |
 | [ADR-015](./ADR-015-工程文件与服务器实例分离模型.md) | 工程文件与服务器实例分离模型 | Session 33 | 2026-05-20 |
+| [ADR-016](./ADR-016-Graph作为Compilation聚合根衍生视图.md) | Graph 作为 Compilation 聚合根衍生视图 | Session 35 | 2026-05-21 |
 
 ## 按模块分类
 
@@ -50,6 +51,7 @@
 | 编号 | 决策 |
 |------|------|
 | ADR-008 | Compilation 聚合根状态机 |
+| ADR-016 | Graph 作为 Compilation 聚合根衍生视图 |
 
 ### 测试
 | 编号 | 决策 |

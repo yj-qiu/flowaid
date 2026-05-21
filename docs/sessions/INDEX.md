@@ -97,6 +97,7 @@ docs/sessions/{序号}_{主题}_{日期}.md
 | [32_CodeMirror6集成完成_20260519.md](./32_CodeMirror6集成完成_20260519.md) | CodeMirror 6 集成替代 textarea | 2026-05-19 |
 | [33_FileSystem模块架构重构_20260520.md](./33_FileSystem模块架构重构_20260520.md) | FileSystem 模块架构重构 | 2026-05-20 |
 | [34_Phase3完成收尾_20260520.md](./34_Phase3完成收尾_20260520.md) | Phase 3 Web 端完成收尾 | 2026-05-20 |
+| [35_Phase4_Graph后端实现与DDD重构_20260521.md](./35_Phase4_Graph后端实现与DDD重构_20260521.md) | Phase 4 Graph 后端实现与 DDD 重构 | 2026-05-21 |
 
 ### review（代码审查、重构建议）
 （当前无此类型 session）
@@ -143,9 +144,9 @@ Flowaid 是一款面向中小型公司的**业务逻辑建模与代码生成工�
 
 ## 项目状态
 
-当前处于 **Phase 3 完成，架构完善阶段**
+当前处于 **Phase 4 进行中**
 
-核心功能已完整实现，MVP 达成。详见 [Session 34](./34_Phase3完成收尾_20260520.md)
+Phase 4 目标是 Web 端图形化 DSL 建模。后端 Graph API 已完成，前端可展示模块图/实体图/服务图。详见 [Session 35](./35_Phase4_Graph后端实现与DDD重构_20260521.md)
 
 核心原则：flowaid-core 是纯库，被 server 依赖，不独立运行。
 
